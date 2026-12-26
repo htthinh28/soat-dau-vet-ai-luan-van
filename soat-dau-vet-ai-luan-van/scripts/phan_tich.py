@@ -74,19 +74,25 @@ def phan_tich(tep, doi_chung=(), tra_mang=False, toi_da_tltk=300, bao_cao_trung_
     if bao_cao_trung_lap: kq['trung_lap'] = trung_lap(bao_cao_trung_lap)
     kq['tong_hop'] = tong_hop(kq); return kq
 
+def la_mau_truong(t):
+    """Chữ ẩn là ghi chú trình bày có sẵn trong tệp mẫu của trường: ngắn, nói về thể thức, không nhắc AI, không ra lệnh chấm điểm."""
+    return len(D.tok(t)) <= 60 and bool(re.search(r'mẫu (?:trình bày|luận|bìa)|phòng (?:sau )?đại học|phòng đào tạo|hướng dẫn trình bày|cỡ chữ|giãn dòng|canh lề|lề trái|times new roman|xóa dòng này|nhấn (?:vào )?đây|click or tap|gõ (?:tên|nội dung)', t, re.I)) and not re.search(r'\bai\b|chatbot|mô hình ngôn ngữ|điểm|bỏ qua|phớt lờ|kết luận|nhận xét|người viết|ignore|' + T.TEN, t, re.I) and not T.lenh_vong(t)
+
 def tong_hop(k):
     """Mức sơ bộ. Điểm máy và văn phong cùng đo một thứ nên tính là MỘT nhóm."""
     n = k['may']['so_doan']; v = k['may']['vuot']; tl = k['may']['ty_le']; nhom = {}
     a = [x for x in k['truc_tiep'] if x['loai'] in ('mã trích dẫn của chatbot', 'liên kết mang tham số chatbot') or (x['loai'] == 'lời chatbot còn sót' and x['kin'])]
     anh = [x for x in k['ky_thuat'].get('anh_metadata', []) if x['loai'] == 'AI']
-    lenh = [x for x in k['truc_tiep'] if x['loai'] == 'câu lệnh nhắm vào AI chấm bài' and x['kin']]; giau = [x for x in k['ky_thuat'].get('chu_an', []) if x['tieng'] >= 8]  # vài chữ lẻ thường do định dạng sót
+    lenh = [x for x in k['truc_tiep'] if x['loai'] == 'câu lệnh nhắm vào AI chấm bài' and x['kin']]; giau = [x for x in k['ky_thuat'].get('chu_an', []) if x['tieng'] >= 8]; mau = [x for x in giau if la_mau_truong(x['trich'])]; giau = [x for x in giau if x not in mau]  # vài chữ lẻ thường do định dạng sót
+    the = k['ky_tu'].get('the_an', [])
     ng = [x for x in k['truc_tiep'] if x['loai'] == 'trích dẫn AI làm nguồn']; xem = sum(x['loai'] == T.XEM for x in k['truc_tiep'])
     gt = [x for x in k['truc_tiep'] if x['loai'] in ('dấu định dạng markdown', 'chỗ trống mẫu chưa điền')]; an = [x for x in k['ky_tu']['an'] if x['giua_chu']]
     if a or anh: nhom['Dấu vết trực tiếp'] = '; '.join(([f'{len(a)} chỗ trong chữ hoặc liên kết'] if a else []) + ([f'{len(anh)} hình có metadata của công cụ tạo ảnh AI'] if anh else []))
-    if lenh or giau: nhom['Thao túng kỹ thuật cố ý (nhóm A+)'] = '; '.join(([f'{len(lenh)} câu lệnh nhắm vào AI chấm bài'] if lenh else []) + ([f'{len(giau)} đoạn chữ bị giấu'] if giau else []))
+    if lenh or giau or the: nhom['Thao túng kỹ thuật cố ý (nhóm A+)'] = '; '.join(([f'{len(lenh)} câu lệnh nhắm vào AI chấm bài'] if lenh else []) + ([f'{len(giau)} đoạn chữ bị giấu'] if giau else []) + ([f'{len(the)} chuỗi chữ vô hình bằng thẻ Unicode'] if the else []))
     # câu chữ nhìn thấy được, thiếu yếu tố chắc chắn (xem CHAC_LOI, CHAC_LENH) có thể là lời phỏng vấn, phiếu hỏi, câu ví dụ: chỉ là một nhóm, người đọc xác nhận thì mới nâng mức
-    cau = [x for x in k['truc_tiep'] if x['loai'] in ('lời chatbot còn sót', 'câu lệnh nhắm vào AI chấm bài') and not x['kin']]
+    cau = [x for x in k['truc_tiep'] if x['loai'] in ('lời chatbot còn sót', 'câu lệnh nhắm vào AI chấm bài', 'liên kết phiên trò chuyện được dẫn làm dữ liệu') and not x['kin']]
     if cau: nhom['Câu giống lời chatbot hoặc câu lệnh, chờ người đọc xác nhận'] = f'{len(cau)} câu nhìn thấy được trong bài'
+    if mau: nhom['Chữ ẩn giống ghi chú của mẫu trường, chờ người đọc xác nhận'] = f'{len(mau)} đoạn; đối chiếu với tệp mẫu gốc của trường'
     if ng: nhom['Trích dẫn AI làm nguồn'] = f'{len(ng)} chỗ (chuẩn xuất bản quốc tế không chấp nhận nội dung do AI tạo làm nguồn sơ cấp)'
     if len(gt) >= 3 or len(an) >= 3 or len(k['ky_tu']['gia_dang']) >= 5: nhom['Dấu vết gián tiếp trong tệp'] = f"{len(gt)} dấu markdown/chỗ trống, {len(an)} ký tự ẩn giữa chữ, {len(k['ky_tu']['gia_dang'])} chữ giả dạng"
     # mốc đặt lại từ 25 luận văn, luận án y khoa trước ChatGPT (xem references/hieu-chuan-va-bang-chung.md)
@@ -107,9 +113,9 @@ def tong_hop(k):
         if len(lech) == 2: nhom['Lệch so với bài cũ của chính tác giả'] = ', '.join(lech)
     hong = 'canh_bao' in k['ky_thuat']
     if hong: nhom.pop('Văn phong (điểm máy + danh mục)', None); may = 'không đo được'
-    m = 3 if a or anh or lenh or giau else 2 if len(nhom) >= 2 else 1 if nhom else 0
+    giau = giau or the; m = 3 if a or anh or lenh or giau else 2 if len(nhom) >= 2 else 1 if nhom else 0
     if m == 0 and (n < 8 or hong): ten = 'Chưa đủ dữ liệu để xếp mức'
-    else: ten = ['Mức 0: không thấy dấu hiệu vượt nền', 'Mức 1: có một nhóm dấu hiệu, cần đọc lại các đoạn được chỉ ra', 'Mức 2: từ hai nhóm dấu hiệu độc lập, cần làm rõ với tác giả', 'Mức 3: ' + ('có dấu vết trực tiếp của công cụ AI trong tệp, cần làm rõ phạm vi sử dụng' if a or anh else '') + ('; ' if (a or anh) and (lenh or giau) else '') + ('có thao túng kỹ thuật trong tệp (chữ giấu hoặc câu lệnh nhắm vào AI), cần giải trình; việc này không tự chứng minh bài do AI viết' if lenh or giau else '')][m]
+    else: ten = ['Mức 0: không thấy dấu hiệu vượt nền (không loại trừ việc có dùng AI)', 'Mức 1: có một nhóm dấu hiệu, cần đọc lại các đoạn được chỉ ra', 'Mức 2: từ hai nhóm dấu hiệu độc lập, cần làm rõ với tác giả', 'Mức 3: ' + ('có dấu vết trực tiếp của công cụ AI ở những chỗ được chỉ ra, cần làm rõ đã dùng vào việc gì; dấu vết này không cho biết ai viết các phần khác' if a or anh else '') + ('; ' if (a or anh) and (lenh or giau) else '') + ('có thao túng kỹ thuật trong tệp (chữ giấu hoặc câu lệnh nhắm vào AI), cần giải trình; việc này không tự chứng minh bài do AI viết' if lenh or giau else '')][m]
     # cảnh báo số liệu: độc lập với mức AI, vì lỗi số học gặp cả ở bài người viết
     s = k['so_lieu']; pt = s['phan_tram']; ro = [x for x in s['ktc_p']['lech'] if x['muc'] == 'rõ']; sl = []
     if len(pt['sai']) >= 3 and len(pt['sai']) >= .1 * pt['da_kiem']: sl.append(f"{len(pt['sai'])}/{pt['da_kiem']} chỗ n/N (%) không khớp")
@@ -119,34 +125,43 @@ def tong_hop(k):
     r = k['trich_dan']; xau = bool(tl_nghi); rut = [z for z in k.get('tltk', []) if z.get('rut')]
     vp1 = nhom.get('Văn phong (điểm máy + danh mục)'); dc = 'Lệch so với bài cũ của chính tác giả' in nhom; loi_tl = r['khong_co_trong_danh_muc'] or len(r['khong_duoc_trich']) >= max(3, .1 * r['so_tai_lieu']) or r.get('canh_bao') or r['trung']
     lech_sl = len(pt['sai']) + len(s['ktc_p']['lech']) + len(s['tong_phan_tram']['lech']) + len(s['bang']['lech']); kiem_sl = pt['da_kiem'] + s['ktc_p']['da_kiem'] + s['tong_phan_tram']['da_kiem'] + s['bang']['da_kiem']
-    sau = [('Dấu vết trực tiếp của công cụ AI', 'Cảnh báo' if a or anh or ng or cau else 'Đạt', '; '.join(nhom[z] for z in ('Dấu vết trực tiếp', 'Câu giống lời chatbot hoặc câu lệnh, chờ người đọc xác nhận', 'Trích dẫn AI làm nguồn') if z in nhom) or (f'{xem} câu giống lời chatbot, chưa tính vào mức; xem ngữ cảnh ở mục 2.1' if xem else 'Không ghi nhận')),
-           ('Thao túng kỹ thuật và ký tự', 'Vi phạm kỹ thuật' if lenh or giau else 'Cảnh báo' if 'Dấu vết gián tiếp trong tệp' in nhom else 'Đạt', '; '.join(nhom[z] for z in ('Thao túng kỹ thuật cố ý (nhóm A+)', 'Dấu vết gián tiếp trong tệp') if z in nhom) or 'Không ghi nhận'),
-           ('Văn phong', 'Chưa kiểm' if hong or n < 8 else 'Cảnh báo' if vp1 else 'Đạt', vp1 or ('Không đủ dữ liệu đo' if hong or n < 8 else 'Không vượt mức nền')),
-           ('Đồng nhất với bài cũ của tác giả', 'Chưa kiểm' if 'doi_chung' not in k else 'Cảnh báo' if dc else 'Đạt', nhom.get('Lệch so với bài cũ của chính tác giả') or ('Chưa có bài cũ để đối chiếu' if 'doi_chung' not in k else 'Không lệch rõ')),
-           ('Tài liệu tham khảo và trích dẫn', 'Cảnh báo' if xau or rut or loi_tl else 'Chưa kiểm' if not k.get('tra_mang') or not r['so_tai_lieu'] else 'Đạt', '; '.join(([tl_nghi + ' không xác minh được'] if xau else []) + ([f'{len(rut)} bài đã bị rút'] if rut else []) + (['trích dẫn và danh mục không khớp'] if loi_tl else []) + (['chưa tra trên mạng'] if not k.get('tra_mang') else [])) or ('Không thấy danh mục' if not r['so_tai_lieu'] else 'Không ghi nhận')),
-           ('Số liệu và thống kê', 'Cảnh báo' if sl or lech_sl else 'Chưa kiểm' if not kiem_sl else 'Đạt', '; '.join(sl) + (' (yêu cầu giải trình bằng dữ liệu gốc)' if sl else '') if sl else f'{lech_sl} chỗ lệch lẻ, cần sửa' if lech_sl else 'Không ghi nhận' if kiem_sl else 'Không có chỗ nào đúng dạng để kiểm tự động')]
+    lac = len(k['ky_tu']['gia_dang']) + len(an) + sum(x['tieng'] < 8 for x in k['ky_thuat'].get('chu_an', []))
+    sau = [('Dấu vết trực tiếp của công cụ AI', 'Cảnh báo' if a or anh or ng or cau else 'Không ghi nhận', '; '.join(nhom[z] for z in ('Dấu vết trực tiếp', 'Câu giống lời chatbot hoặc câu lệnh, chờ người đọc xác nhận', 'Trích dẫn AI làm nguồn') if z in nhom) or (f'{xem} câu giống lời chatbot, chưa tính vào mức; xem ngữ cảnh ở mục 2.1' if xem else 'Không ghi nhận')),
+           ('Thao túng kỹ thuật và ký tự', 'Cần giải trình' if lenh or giau else 'Cần xem' if mau or lac else 'Cảnh báo' if 'Dấu vết gián tiếp trong tệp' in nhom else 'Không ghi nhận', '; '.join(nhom[z] for z in ('Thao túng kỹ thuật cố ý (nhóm A+)', 'Chữ ẩn giống ghi chú của mẫu trường, chờ người đọc xác nhận', 'Dấu vết gián tiếp trong tệp') if z in nhom) or (f'{lac} ký tự lạ hoặc chữ ẩn lẻ, chưa đủ để tính vào mức; xem mục 2.2' if lac else 'Không ghi nhận')),
+           ('Văn phong', 'Chưa kiểm' if hong or n < 8 else 'Cảnh báo' if vp1 else 'Không vượt nền', vp1 or ('Không đủ dữ liệu đo' if hong or n < 8 else 'Không vượt mức nền')),
+           ('Đồng nhất với bài cũ của tác giả', 'Chưa kiểm' if 'doi_chung' not in k else 'Cảnh báo' if dc else 'Không vượt nền', nhom.get('Lệch so với bài cũ của chính tác giả') or ('Chưa có bài cũ để đối chiếu' if 'doi_chung' not in k else 'Không lệch rõ')),
+           ('Tài liệu tham khảo và trích dẫn', 'Cảnh báo' if xau or rut or loi_tl else 'Chưa kiểm' if not k.get('tra_mang') or not r['so_tai_lieu'] else 'Không ghi nhận lỗi', '; '.join(([tl_nghi + ' không xác minh được'] if xau else []) + ([f'{len(rut)} bài đã bị rút'] if rut else []) + (['trích dẫn và danh mục không khớp'] if loi_tl else []) + (['chưa tra trên mạng'] if not k.get('tra_mang') else [])) or ('Không thấy danh mục' if not r['so_tai_lieu'] else 'Không ghi nhận')),
+           ('Số liệu và thống kê', 'Cảnh báo' if sl or lech_sl else 'Cần đối chiếu' if len(s['co_mau_khai']) > 1 else 'Chưa kiểm' if not kiem_sl else 'Không ghi nhận lỗi', '; '.join(sl) + (' (yêu cầu giải trình bằng dữ liệu gốc)' if sl else '') if sl else f'{lech_sl} chỗ lệch lẻ, cần sửa' if lech_sl else f"nêu {len(s['co_mau_khai'])} cỡ mẫu khác nhau: " + ', '.join(map(str, s['co_mau_khai'])) if len(s['co_mau_khai']) > 1 else 'Không ghi nhận' if kiem_sl else 'Không có chỗ nào đúng dạng để kiểm tự động')]
     return dict(tltk_nghi=tl_nghi, canh_bao_so_lieu=sl, sau_nhom=[dict(ten=x, trang_thai=y, ghi_chu=z) for x, y, z in sau], muc=m, ten=ten, nhom=nhom, diem_may=may, chi_so_van_phong=ct + (['nhịp câu đều (CV < 0,30)'] if cv is not None and cv < .30 else []) + (['mật độ cụm sáo > 150/100.000 tiếng'] if k['mat_do_cum'] > 150 else []))
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('tep'); p.add_argument('--ra', default='.'); p.add_argument('--doi-chung', nargs='*', default=[]); p.add_argument('--tra-mang', action='store_true')
     p.add_argument('--toi-da-tltk', type=int, default=300, help='số tài liệu tối đa đem tra (mặc định 300)'); p.add_argument('--email', help='thư khai với Crossref theo quy ước polite pool'); p.add_argument('--bao-cao-trung-lap', help='.json hoặc báo cáo Turnitin/DoIT')
     p.add_argument('--nguoi-chay', default='', help='họ tên người chạy, ghi vào chuỗi giám sát'); p.add_argument('--luu-ngay', type=int, default=GS.LUU_NGAY, choices=range(1, 3651), metavar='N', help='số ngày được lưu ket_qua.json (mặc định 90)')
-    a = p.parse_args(); L.THU = a.email or L.THU; k = phan_tich(a.tep, a.doi_chung, a.tra_mang, a.toi_da_tltk, a.bao_cao_trung_lap, a.nguoi_chay, a.luu_ngay); os.makedirs(a.ra, exist_ok=True); f = os.path.join(a.ra, 'ket_qua.json')
-    pathlib.Path(f).write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
-    GS.rieng(f); g = k['giam_sat']; GS.ghi(a.ra, 'phan_tich', nguoi=g['nguoi_chay'], phien_ban=GS.PHIEN_BAN, bam_mo_hinh=g['bam_mo_hinh'], bam_script=g['bam_script'], bam_tep_goc=g['bam_tep_goc'], tep_ket_qua='ket_qua.json', bam_ket_qua=GS.bam(f))
+    p.add_argument('--in-trich', action='store_true', help='in cả câu trích và tên trong metadata ra màn hình; mặc định không in, vì màn hình có thể đang do AI đám mây đọc')
+    a = p.parse_args(); nhac = GS.thu_muc_rieng(a.ra); L.THU = a.email or L.THU; k = phan_tich(a.tep, a.doi_chung, a.tra_mang, a.toi_da_tltk, a.bao_cao_trung_lap, a.nguoi_chay, a.luu_ngay); f = os.path.join(a.ra, 'ket_qua.json')
+    if os.path.exists(os.path.join(a.ra, GS.TEN_NK)) and GS.kiem_nhat_ky(a.ra)[1]: raise SystemExit('Nhật ký trong thư mục kết quả đã hỏng hoặc bị sửa: ' + '; '.join(GS.kiem_nhat_ky(a.ra)[1]) + '. Giữ nguyên thư mục đó và chạy lại với --ra thư mục mới.')
+    try: pathlib.Path(f).write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
+    except OSError as e: raise SystemExit(f'Không ghi được {f}: {e.strerror}. Kiểm quyền ghi, hoặc đóng chương trình đang mở tệp.')
+    GS.rieng(f); g = k['giam_sat']; GS.ghi(a.ra, 'phan_tich', nguoi=g['nguoi_chay'], phien_ban=GS.PHIEN_BAN, bam_mo_hinh=g['bam_mo_hinh'], bam_script=g['bam_script'], bam_tai_lieu=g['bam_tai_lieu'], bam_tep_goc=g['bam_tep_goc'], ten_tep_goc=os.path.basename(a.tep), duong_dan_goc=os.path.abspath(a.tep), tep_ket_qua='ket_qua.json', bam_ket_qua=GS.bam(f))
     print(GS.BANNER, '\n'); t = k['tong_hop']; print(t['ten']); [print('  +', x, ':', y) for x, y in t['nhom'].items()]
     if t['nhom']: import kiem_soat; print(kiem_soat.vo_can(k))
-    print('Kỹ thuật:', k['ky_thuat']); print(f"Văn xuôi {k['ho_so']['tieng']} tiếng; đoạn đo {k['may']['so_doan']}; vượt {k['may']['vuot']}; %{k['may']['ty_le']} -> {t['diem_may']}")
+    che = lambda t, n=90: t[:n] if a.in_trich else f'[{len(D.tok(t))} tiếng, xem ket_qua.json]'
+    kt = k['ky_thuat'] if a.in_trich else {x: (y if isinstance(y, (int, bool)) or x in ('dinh_danh', 'canh_bao', 'so_rsid', 'revision', 'TotalTime') else f'{len(y)} mục' if isinstance(y, list) else 'có, không in') for x, y in k['ky_thuat'].items() if y not in (None, '', [], {})}
+    if nhac: print('NHẮC:', nhac)
+    print('Kỹ thuật:', kt)
+    if k['ky_thuat'].get('so_anh') or a.tep.lower().endswith('.pdf'): print(f"Hình: {k['ky_thuat'].get('so_anh', 'không đếm được trong PDF')}. Công cụ KHÔNG đọc chữ nằm trong hình; mở xem từng hình bằng mắt, vì câu lệnh hay chữ giấu có thể nằm ở đó.")
+    print(f"Văn xuôi {k['ho_so']['tieng']} tiếng; đoạn đo {k['may']['so_doan']}; vượt {k['may']['vuot']}; %{k['may']['ty_le']} -> {t['diem_may']}")
     print(f"Kênh trau chuốt (thử nghiệm): {k['may']['trau_chuot']} đoạn, {k['may']['ty_le_tc']}%"); print('CV câu trung vị', k['ho_so']['cv_cau_trung_vi'], '| cụm sáo/100.000', k['mat_do_cum'], '| vượt nền:', t['chi_so_van_phong'])
     for x in k['cau_truc']: print(f"  {x['mau']}: {x['lan']} lần, {x['mat_do']}/1.000 (AI {x['ai']}; luận văn {x['hust']}; y văn {x['yvan']})")
     print('Chương:', {c: (h['so_doan_do'], h.get('vuot_vua'), h['cv_cau_trung_vi']) for c, h in k['theo_chuong'].items()})
-    print('Trực tiếp:', [(x['loai'], x['vi_tri'], x['trich'][:90]) for x in k['truc_tiep'][:15]])
+    print('Trực tiếp:', [(x['loai'], x['vi_tri'], che(x['trich'])) for x in k['truc_tiep'][:15]])
     print('Ký tự:', len(k['ky_tu']['an']), 'ẩn;', len(k['ky_tu']['gia_dang']), 'giả dạng;', {a: b['lan'] for a, b in k['ky_tu']['khoang_trang'].items()})
-    print('Số liệu: kiểm', k['so_lieu']['phan_tram']['da_kiem'], 'sai', k['so_lieu']['phan_tram']['sai'][:8], '| cỡ mẫu', list(k['so_lieu']['co_mau'])[:8], '| bảng', k['so_lieu']['bang'], '| KTC-p', k['so_lieu']['ktc_p'])
+    print('Số liệu: kiểm', k['so_lieu']['phan_tram']['da_kiem'], 'sai', k['so_lieu']['phan_tram']['sai'][:8] if a.in_trich else len(k['so_lieu']['phan_tram']['sai']), '| cỡ mẫu', list(k['so_lieu']['co_mau'])[:8], '| bảng', k['so_lieu']['bang'] if a.in_trich else {x: len(y) if isinstance(y, list) else y for x, y in k['so_lieu']['bang'].items()}, '| KTC-p', k['so_lieu']['ktc_p'] if a.in_trich else {x: len(y) if isinstance(y, list) else y for x, y in k['so_lieu']['ktc_p'].items()})
     if t['canh_bao_so_lieu']: print('CẢNH BÁO SỐ LIỆU (độc lập với mức AI):', '; '.join(t['canh_bao_so_lieu']))
     if 'canh_bao' in k['ky_thuat']: print('CẢNH BÁO:', k['ky_thuat']['canh_bao'])
     print('Trích dẫn:', k['trich_dan'])
     if not k['trich_dan']['so_tai_lieu']: print('  Không thấy danh mục tài liệu tham khảo: hỏi lại tác giả hoặc kiểm tên đề mục.')
     if 'tltk' in k: print('TLTK:', dict(collections.Counter(r['kq'] for r in k['tltk'])), '| bị rút:', [r['so'] for r in k['tltk'] if r.get('rut')], '| chưa tra vì vượt giới hạn:', k['tltk_chua_tra'])
-    print('Đoạn cần đọc trước:'); [print(f"  #{x['so']} {x['chuong']} đoạn {x['tu']}-{x['den']} điểm {x['diem']} ({x['muc']}): {x['trich'][:110]}") for x in sorted(k['doan_do'], key=lambda z: -z['diem'])[:8] if x['muc']]
+    print('Đoạn cần đọc trước:'); [print(f"  #{x['so']} {x['chuong']} đoạn {x['tu']}-{x['den']} điểm {x['diem']} ({x['muc']}): {che(x['trich'], 110)}") for x in sorted(k['doan_do'], key=lambda z: -z['diem'])[:8] if x['muc']]
     print(f"Giám sát: bản {g['phien_ban']} | tệp gốc {g['bam_tep_goc'][:12]} | mô hình {g['bam_mo_hinh'][:12]} | người chạy: {g['nguoi_chay']} | {g['thoi_diem']} | xóa trước {g['xoa_truoc']}"); print('->', f)

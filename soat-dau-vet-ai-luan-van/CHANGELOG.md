@@ -1,5 +1,35 @@
 # Nhật ký thay đổi
 
+## 3.2 (26/12/2026): sửa lỗi do người chấm ngoài nêu
+Mô hình, ngưỡng điểm máy và các mốc xếp mức văn phong **không đổi**. Mỗi yêu cầu sửa được chạy lại trên bản 3.1 trước; lỗi có thật thì tìm nguyên nhân chung, thêm ca phải bắt và ca không được bắt nhầm vào `tu_kiem.py`. Báo cáo chính thức lập bằng bản 3.1 trở về trước nên soát lại tên hai người đọc và lời văn.
+
+| Lỗi ở 3.1 | Nguyên nhân | Đã sửa |
+|---|---|---|
+| Một người thêm học hàm, "(đọc lần 2)", dấu chấm, bỏ dấu là thành hai người đọc | So tên bằng chuỗi chữ thường | `nguoi_ten.py`: bỏ học hàm, phụ chú, ký tự ẩn, dấu rồi mới so; chữ viết tắt họ đệm cũng nhận ra |
+| Kimi, Llama, "Trợ lý ảo", o3-mini, ChatGPT4 làm người đọc; ChatGPT làm người xác minh vi phạm | Chỉ kiểm vài tên, chỉ ở ô người đọc | Kiểm mọi ô tên người: người đọc, người chạy, người xác minh, người đối chiếu, người ký |
+| Thiếu chức danh, ngày đọc trước ngày chạy, hai người chấm 0 và 3 vẫn qua | Không có luật | Thêm ba luật; lệch từ 2 mức cần người thứ ba |
+| Câu kết tội nói vòng, tiếng Anh, phần trăm bằng chữ in được vào báo cáo | Lọc theo vài động từ; bỏ qua cả câu có "có … không?"; không soát tên đề tài, chức danh | Lọc theo ý (máy + việc làm ra bài) ở mọi ô chữ; bản chính thức chặn mặc định câu nhắc tới AI mà không nêu dấu vết, vị trí hay việc cần làm rõ; câu hỏi chỉ miễn khi trung tính; trích nguyên văn phải có thật trong tệp |
+| "Theo Thông tư 49/2026…" lọt khi chưa đối chiếu | Chỉ tìm chữ "Điều", "khoản" | Nhận số hiệu, chữ viết tắt, tên luật; bản sơ bộ tự thay bằng câu giữ lại |
+| Bệnh án sau danh mục tài liệu bị coi là tài liệu và gửi lên mạng khi dùng `--tra-mang` | Danh mục chỉ dừng ở đề mục quen thuộc | Dừng ở mọi đề mục mới; lọc theo dáng tài liệu và dấu hiệu thông tin cá nhân |
+| `--kiem` báo nguyên vẹn dù tệp gốc, báo cáo bị sửa hoặc nhật ký bị cắt đuôi | Chỉ băm `ket_qua.json` | Băm lại tất cả; thêm tệp chốt `nhat_ky.chot`; báo cáo in đủ mã và nói rõ giới hạn khi không có khóa bí mật |
+| Sót câu lệnh đồng nghĩa, không dấu, văn hành chính, chữ giãn cách, chữ Kirin, thẻ Unicode, chữ 3 pt, chữ EFEFEF | Mẫu câu gắn với vài động từ và ngưỡng hẹp | Dò theo ý trên bản bỏ dấu; giải mã thẻ Unicode; mở rộng ngưỡng chữ giấu |
+| Báo oan mức 3: câu lệnh trích trong ngoặc kép, liên kết chia sẻ làm dữ liệu, trang chủ DeepSeek, câu không dấu bình thường, ghi chú mẫu trường | Không xét ngữ cảnh | Hạ về mức 1 chờ hai người đọc, hoặc mức 0; bị giấu thì vẫn mức 3 |
+| Báo oan mức 1: lời phỏng vấn, lời thầy cô, "(OpenAI, 2023)", ngoặc vuông ẩn danh | Như trên | Chỉ nhắc, không tính mức |
+| Nâng 0 lên 3 chỉ với một nhận xét văn phong | Chỉ cần có `phat_hien` | Cần `loai` trực tiếp hoặc thao túng, mức nặng, có trích |
+| Văn bản cho phép ghi "đã xin" cũng qua; ẩn danh không soát tiêu đề tệp | Kiểm có chữ | Cần số, ngày, nơi ký; soát mọi ô metadata |
+| Màn hình in câu trích và tên tác giả; báo cáo, nhận xét ai cũng đọc được; hạn xóa chỉ tính `ket_qua.json` | | Mặc định không in; quyền chỉ chủ tệp; `--het-han` gồm cả báo cáo, nhận xét, tính từ đúng ngày hạn |
+| Văng lỗi khi JSON hỏng, nhật ký hỏng, thiếu thư mục, không có quyền đọc; DTD sau 4.000 byte lọt | | Báo lỗi rõ; soát DTD cả tệp |
+| Không có chỗ ghi giải trình của tác giả, ngày giao, quyền khiếu nại | | Mục 9.1 và trường `giai_trinh` |
+| Tỷ lệ báo oan in không kèm k/n; tài liệu lệch số bản, năm dữ liệu, đường dẫn COPE | | Công bố k/n và khoảng tin cậy; đồng bộ |
+
+**Yêu cầu không làm theo, kèm lý do**
+- Câu lệnh nằm trong ngoặc kép về hẳn mức 0: không làm. Chỉ cần thêm dấu ngoặc là qua mặt được, nên giữ mức 1 và hai người đọc.
+- Vài chữ giả dạng lẻ lên mức 3: không làm. Tạp chí 2019, 2020 đã có chữ lẻ do gõ nhầm. Nay mục 1 ghi "Cần xem" thay vì ghi là sạch; nằm trong câu lệnh thì lên mức 3.
+- `**huyết áp tâm thu**` coi là dấu sao thống kê: không làm. Cặp hai dấu sao bao quanh chữ là cú pháp markdown. Riêng `**p < 0,01**` đã được miễn.
+- Chuẩn hóa "hoá/hóa" trước khi chấm: chưa làm, vì đổi cách chấm. Đã đo và công bố ảnh hưởng.
+
+**Còn lại, phải có người hoặc dữ liệu mới giải quyết được:** chưa có người đối chiếu Công báo; chưa có luận văn `.docx` thật để đo báo oan của quy tắc trong tệp; chưa có luận văn mà tác giả xác nhận đã dùng AI; mô hình còn nhạy với từ ngành y tế công cộng; bộ lọc câu kết tội và câu lệnh dựa trên mẫu câu nên cách nói mới vẫn lọt (thử 8 câu lệnh lộ mới: sót cả 8; 10 câu kết tội mới: lọt 2); chuỗi giám sát chưa có chữ ký số.
+
 ## 3.1 (26/12/2026): áp dụng cho mọi AI, không riêng ChatGPT
 Mô hình, ngưỡng, cách xếp mức không đổi so với 3.0.
 

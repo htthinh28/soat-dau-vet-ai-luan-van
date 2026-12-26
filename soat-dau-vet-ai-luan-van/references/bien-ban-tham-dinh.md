@@ -1,11 +1,11 @@
 # Kiểm thử và thẩm định
 
-**Trạng thái bản 3.0 (26/12/2026): đã qua kiểm thử tự động, CHƯA có thẩm định độc lập.** Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
+**Trạng thái (cập nhật ở bản 3.2, 26/12/2026): đã qua kiểm thử tự động, CHƯA đạt thẩm định độc lập.** Người chấm ngoài đã tìm ra nhiều lỗi ở bản 3.1, trong đó có lỗi nặng ở cổng hai người đọc và bộ lọc câu kết tội; bản 3.2 sửa các lỗi đó (xem `CHANGELOG.md`) và chưa được chấm lại. Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
 
 Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Claude) tự chấm. Bảng đó đã bỏ: tự chấm không phải bằng chứng. Dưới đây chỉ giữ số đo lặp lại được và lỗi đã tìm ra.
 
 ## Bộ kiểm thử đối kháng (chạy lại được)
-`python3 scripts/tu_kiem.py`: 85 ca, ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan:
+`python3 scripts/tu_kiem.py`, chạy ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan. Bộ này do người dựng skill viết nên có điểm mù: bản 3.1 qua hết mà người chấm ngoài vẫn tìm ra lỗi. Ca của họ nay nằm trong nhóm "3.2":
 
 | Hướng tấn công | Phải bắt | Không được báo oan |
 |---|---|---|

@@ -15,6 +15,8 @@ Trước khi dẫn, một người có trách nhiệm phải:
 | Thông tư 49/2026/TT-BGDĐT | Số 421, ngày 20/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-49-2026-tt-bgddt-470007/66964.htm | Trợ lý AI đã xem trực tiếp trang Công báo ngày 26/12/2026: Điều 10, khoản 3 Điều 18, Điều 22 khớp phần ghi dưới đây. **Chưa có người đối chiếu** |
 | Thông tư 53/2026/TT-BGDĐT | Số 447, ngày 28/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-53-2026-tt-bgddt-470098/67203.htm | Trợ lý AI đã xem trực tiếp trang Công báo ngày 26/12/2026: Điều 1, khoản 7 Điều 10, khoản 4 Điều 21, Điều 23, Điều 26, Điều 34. **Chưa có người đối chiếu** |
 | Thông tư 95/2026/TT-BGDĐT | Chưa tra số Công báo; bản có dấu trên cổng Chính phủ: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/95-bgddt.signed.pdf | Trợ lý AI đã xem trực tiếp Điều 17 đến 25 ngày 26/12/2026. **Chưa có người đối chiếu** |
+| Thông tư 23/2021/TT-BGDĐT, 18/2021/TT-BGDĐT | Công báo số 809 + 810 và 669 + 670; chưa ghi được đường dẫn trực tiếp, tra theo số Công báo | Trợ lý AI đã xem các điều nêu ở bảng dưới. **Chưa có người đối chiếu** |
+| Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15; Nghị định 356/2025/NĐ-CP | Chưa tra số Công báo | Nghị định: trợ lý AI đọc bản trên cơ sở dữ liệu văn bản của Bộ Tư pháp. Luật: mới đọc tên điều ở trang thứ cấp. **Chưa có người đối chiếu** |
 
 ## Thông tư 49/2026/TT-BGDĐT
 Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm tắt nội dung liên quan:
@@ -22,6 +24,7 @@ Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm 
 - **Khoản 1 Điều 10:** dùng công nghệ, AI phải trung thực, minh bạch, phản ánh đúng năng lực, kiểm chứng và giải trình được. AI là công cụ hỗ trợ, không thay trách nhiệm học thuật.
 - **Khoản 2 Điều 10**, hành vi vi phạm: a) dùng công nghệ, AI để gian lận; b) đạo văn, dùng trái phép tài liệu, dữ liệu; c) giả mạo, làm sai lệch dữ liệu, kết quả; d) nhờ làm hộ, làm thay; **đ) không công bố hoặc công bố không đầy đủ việc dùng AI khi có yêu cầu theo quy định nội bộ và pháp luật**; e) hành vi khác theo quy định.
 - **Điểm a khoản 3 Điều 10:** cơ sở phải ban hành quy định nội bộ về liêm chính, trong đó có quy trình xử lý.
+- **Điểm b khoản 3 Điều 13; Điều 17** (đọc qua công cụ, trang thứ cấp, 26/12/2026): dùng dữ liệu và AI phải tôn trọng quyền riêng tư, bảo vệ dữ liệu cá nhân của người học; cơ sở phải phân công trách nhiệm, kiểm soát quyền truy cập, truy vết được, bảo đảm an ninh dữ liệu. Liên quan trực tiếp tới việc giữ `ket_qua.json` và báo cáo.
 - **Điểm e khoản 3 Điều 18:** quy định nội bộ phải có quy định hoặc bộ quy tắc ứng xử về dùng AI.
 
 **Hệ quả khi soát**
@@ -32,7 +35,7 @@ Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm 
 **Mức xác minh:** Điều 10, khoản 3 Điều 18 và Điều 22 đã xem trên bản đăng Công báo số 421, ngày 26/12/2026; các điều khác đọc qua công cụ tóm tắt. **Chưa có người đối chiếu và chưa kiểm văn bản sửa đổi sau đó.** Trước khi dẫn điều, khoản vào biên bản phải mở bản chính thức.
 
 ## Quy chế đào tạo thạc sĩ, tiến sĩ: chọn đúng văn bản theo khóa
-**Thông tư 53/2026/TT-BGDĐT** (30/06/2026, Công báo số 447 ngày 28/07/2026) đã **thay thế** Thông tư 23/2021/TT-BGDĐT (thạc sĩ) và Thông tư 18/2021/TT-BGDĐT (tiến sĩ). Đã được sửa đổi một phần bởi Thông tư 95/2026/TT-BGDĐT (ban hành và có hiệu lực 11/11/2026; riêng Điều 1 đến 9 từ 01/01/2027). **Điều 19 của Thông tư 95 sửa điều khoản chuyển tiếp**, nên bảng dưới theo bản đã sửa.
+**Thông tư 53/2026/TT-BGDĐT** (ban hành và có hiệu lực 30/06/2026, Công báo số 447 ngày 28/07/2026) đã **thay thế** Thông tư 23/2021/TT-BGDĐT (thạc sĩ) và Thông tư 18/2021/TT-BGDĐT (tiến sĩ). Đã được sửa đổi một phần bởi Thông tư 95/2026/TT-BGDĐT (ban hành và có hiệu lực 11/11/2026; riêng Điều 1 đến 9 từ 01/01/2027). **Điều 19 của Thông tư 95 sửa điều khoản chuyển tiếp**, nên bảng dưới theo bản đã sửa.
 
 | Người học | Quy chế áp dụng |
 |---|---|
@@ -56,7 +59,7 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 
 ## Chuẩn quốc tế
 - **ICMJE, cập nhật 01/2026, mục V.A:** AI không được là tác giả; con người chịu trách nhiệm về toàn bộ nội dung; phải khai có dùng AI hay không và dùng ra sao; không dùng nội dung do AI tạo làm nguồn sơ cấp. Mục V cũng lưu ý đưa bản thảo của người khác lên hệ thống AI có thể vi phạm bảo mật. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html
-- **COPE (13/02/2023):** AI không đủ tư cách tác giả; dùng AI để viết, tạo hình, thu thập và phân tích dữ liệu thì phải công khai trong bài. https://publicationethics.org/node/56046
+- **COPE (13/02/2023):** AI không đủ tư cách tác giả; dùng AI để viết, tạo hình, thu thập và phân tích dữ liệu thì phải công khai trong bài. https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools (địa chỉ cũ node/56046 đã đổi)
 - **WAME (sửa 31/05/2023):** chatbot không được là tác giả; tác giả phải minh bạch khi dùng. https://wame.org/page3.php?id=106
 
 Đây là chuẩn cho **bài báo**. Với luận văn chỉ dùng để tham khảo, trừ khi trường dẫn chiếu.
@@ -68,7 +71,7 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 |---|---|---|---|
 | 1 | ĐỎ | Tạo hoặc sửa số liệu, hình ảnh kết quả nghiên cứu | TT 49/2026, điểm c khoản 2 Điều 10 |
 | 2 | ĐỎ | Tạo tài liệu tham khảo không có thật | TT 49/2026, điểm c khoản 2 Điều 10; ICMJE V.A |
-| 3 | ĐỎ | Viết thay phần nội dung rồi nộp như của mình | TT 49/2026, điểm a, d khoản 2 Điều 10 |
+| 3 | ĐỎ | Viết thay phần nội dung rồi nộp như của mình | TT 49/2026, điểm a khoản 2 Điều 10. Điểm d (nhờ làm hộ, làm thay) có áp dụng cho việc nhờ máy hay chỉ nhờ người: văn bản không nói rõ, hỏi pháp chế của cơ sở |
 | 4 | ĐỎ | Dùng nội dung AI làm nguồn sơ cấp, ghi AI là tác giả | ICMJE V.A; COPE; WAME |
 | 5 | ĐỎ | Giấu chữ, chèn câu lệnh để qua mặt việc kiểm tra | TT 49/2026, điểm a khoản 2 Điều 10 (suy luận) |
 | 6 | VÀNG | Viết lại, trau chuốt, dịch đoạn văn | TT 49/2026, điểm đ khoản 2 Điều 10: khai báo khi có yêu cầu; ICMJE V.A |
@@ -77,13 +80,21 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 | 9 | XANH | Sửa chính tả, ngữ pháp | Theo quy định của trường; nên khai nếu dùng AI tạo sinh |
 | 10 | XANH | Tìm tài liệu, gợi ý từ khóa | Theo quy định của trường; phải đọc bài gốc |
 
+## Bảo vệ dữ liệu cá nhân
+Ghi chú tra cứu, **chưa có người đối chiếu bản Công báo**. Không chép vào báo cáo khi chưa đối chiếu.
+
+- **Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP** cùng có hiệu lực từ 01/01/2026; Nghị định 356 thay Nghị định 13/2023/NĐ-CP (Điều 42).
+- **Tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm** (điểm d khoản 1 Điều 4 Nghị định 356). Luận văn y khoa có bệnh án minh họa, danh sách người bệnh là chứa loại dữ liệu này; họ tên, mã học viên của tác giả là dữ liệu cá nhân.
+- **Xử lý bằng AI, xử lý tự động** (Điều 10), **điện toán đám mây** (Điều 12), **chuyển dữ liệu ra nước ngoài** (Điều 17, 18: phải lập hồ sơ đánh giá tác động) đều có nghĩa vụ riêng. Phần lớn AI đám mây đặt máy chủ ở nước ngoài: đây là lý do skill cấm đưa luận văn lên đó nếu chưa ẩn danh và chưa có văn bản cho phép.
+- Việc cơ sở đào tạo soát luận văn dựa trên căn cứ nào (đồng ý của người học, quy chế, hợp đồng đào tạo) do pháp chế của cơ sở xác định trước khi dùng.
+
 ## Chính sách dữ liệu
 Đây là mặc định của skill, không phải quy định pháp luật. Đơn vị có quy định riêng thì theo đơn vị.
 
 1. **Mặc định cục bộ.** Script chạy trên máy của đơn vị.
-2. **Cấm đưa nội dung luận văn y khoa lên AI đám mây**, trừ khi đủ cả hai: ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp), và có văn bản cho phép ghi số, ngày, người ký, tên công cụ, phạm vi.
-3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed khi dùng `--tra-mang`. Không có nội dung luận văn, nhưng cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
-4. **Lưu giữ.** `ket_qua.json` lưu tối đa 90 ngày kể từ lúc chạy (`--luu-ngay` đổi được), rồi xóa. Đang khiếu nại, tố cáo thì giữ tới khi có kết luận cuối. `nhat_ky.jsonl` và báo cáo chính thức lưu theo thời hạn hồ sơ bảo vệ của cơ sở. Kiểm tệp quá hạn: `python3 scripts/giam_sat.py --het-han thu_muc` (chỉ liệt kê, người có trách nhiệm tự xóa).
+2. **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành**, trừ khi đủ cả hai: ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp), và có văn bản cho phép ghi số, ngày, người ký, tên công cụ, phạm vi.
+3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed khi dùng `--tra-mang`. Script dừng danh mục ở đề mục mới đầu tiên, chỉ gửi dòng có năm, DOI hoặc PMID, và giữ lại dòng có dấu hiệu thông tin người bệnh. Đo trên 38 luận văn: giữ lại 58 trên 3.868 dòng, phần lớn là dòng vỡ do PDF. Các dòng gửi đi vẫn cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
+4. **Lưu giữ.** `ket_qua.json`, `nhan_xet.json` và báo cáo sơ bộ lưu tối đa 90 ngày kể từ lúc chạy (`--luu-ngay` đổi được), rồi xóa. Đang khiếu nại, tố cáo thì giữ tới khi có kết luận cuối. `nhat_ky.jsonl` và báo cáo chính thức lưu theo thời hạn hồ sơ bảo vệ của cơ sở. Kiểm tệp quá hạn: `python3 scripts/giam_sat.py --het-han thu_muc` (chỉ liệt kê, người có trách nhiệm tự xóa).
 5. **Quyền truy cập.** Người chạy, hai người đọc độc lập, chủ tịch và thư ký hội đồng. Tác giả được xem báo cáo về bài của mình để giải trình. Không gửi qua nhóm chat. Trên Linux, macOS script tự đặt tệp chỉ chủ sở hữu đọc được; **trên Windows phải tự đặt quyền thư mục**.
 
 ## Phiếu khai báo sử dụng AI (tác giả tự điền đúng sự thật)

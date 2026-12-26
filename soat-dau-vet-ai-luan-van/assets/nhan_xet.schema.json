@@ -169,6 +169,18 @@
       "type": "string",
       "default": "Chưa xét",
       "description": "Cách giải thích khác"
+     },
+     "loai": {
+      "type": "string",
+      "enum": [
+       "Dấu vết trực tiếp",
+       "Thao túng kỹ thuật",
+       "Văn phong",
+       "Khác",
+       "Chưa ghi"
+      ],
+      "default": "Chưa ghi",
+      "description": "Loại dấu vết; nâng lên mức 3 cần một trong hai loại đầu"
      }
     }
    },
@@ -356,7 +368,7 @@
     "van_ban_cho_phep": {
      "type": "string",
      "default": "",
-     "description": "Số, ngày, đơn vị ký văn bản cho phép"
+     "description": "Số hiệu, ngày dd/mm/yyyy, đơn vị và người ký văn bản cho phép"
     },
     "quyen_truy_cap": {
      "type": "string",
@@ -469,6 +481,51 @@
       "default": "Chưa ghi",
       "description": "Ai xác minh"
      }
+    }
+   }
+  },
+  "giai_trinh": {
+   "type": "object",
+   "additionalProperties": false,
+   "default": {},
+   "description": "Giải trình của tác giả, việc giao báo cáo và quyền khiếu nại",
+   "properties": {
+    "trang_thai": {
+     "type": "string",
+     "enum": [
+      "Chưa yêu cầu",
+      "Đã yêu cầu, chờ trả lời",
+      "Đã nhận",
+      "Không trả lời",
+      "Không cần (mức 0)"
+     ],
+     "default": "Chưa yêu cầu",
+     "description": "Từ mức 1 phải yêu cầu trước khi xuất chính thức"
+    },
+    "ngay": {
+     "type": "string",
+     "default": "",
+     "description": "Ngày nhận hoặc ngày hết hạn trả lời, dd/mm/yyyy"
+    },
+    "noi_dung": {
+     "type": "string",
+     "default": "Chưa có",
+     "description": "Lời của tác giả, chép nguyên văn hoặc tóm tắt đúng ý"
+    },
+    "y_kien_nguoi_doc": {
+     "type": "string",
+     "default": "Chưa ghi",
+     "description": "Người đọc xét giải trình thế nào"
+    },
+    "ngay_giao": {
+     "type": "string",
+     "default": "Chưa giao",
+     "description": "Ngày giao báo cáo cho tác giả"
+    },
+    "han_khieu_nai": {
+     "type": "string",
+     "default": "Theo quy định của cơ sở đào tạo",
+     "description": "Hạn và nơi nhận khiếu nại"
     }
    }
   }

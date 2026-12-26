@@ -1,6 +1,7 @@
 """Danh sách tên công cụ AI dùng chung cho mọi quy tắc. Có AI mới thì chỉ thêm ở đây.
-Bỏ các tên trùng từ thường hoặc tên riêng nếu đứng một mình: Kimi, Llama, Poe, Manus, MiniMax, GPT (men gan), xAI (AI giải thích được)."""
-TEN = (r'(?:ChatGPT|GPT-\d\w*|OpenAI|(?:Google )?Gemini|Google Bard|Bard AI|NotebookLM|Claude|Anthropic|(?:Microsoft |GitHub )?Copilot|Bing (?:Chat|AI)|Perplexity(?: AI)?|DeepSeek|Grok'
+Bỏ các tên trùng từ thường hoặc tên riêng nếu đứng một mình: Kimi, Llama, Poe, Manus, MiniMax, o1, o3 (ozon), GPT (men gan), xAI (AI giải thích được).
+Các tên trần đó vẫn bị chặn khi đứng ở ô họ tên người đọc, người chạy (nguoi_ten.py)."""
+TEN = (r'(?:ChatGPT\d*|GPT-?\d[\w.]*|o[134]-(?:mini|pro|preview|high)|OpenAI(?: o\d)?|(?:Google )?Gemini|Google Bard|Bard AI|NotebookLM|Claude|Anthropic|(?:Microsoft |GitHub )?Copilot|Bing (?:Chat|AI)|Perplexity(?: AI)?|DeepSeek|Grok'
        r'|Meta AI|Llama[- ]?\d[\w.]*|Mistral (?:AI|Large|Small|Medium)|Le Chat Mistral|Qwen[\w.-]*|Tongyi|Kimi (?:AI|K\d[\w.]*)|Moonshot AI|Doubao|ERNIE Bot|Hunyuan|Yuanbao|MiniMax AI|ChatGLM|GLM-\d[\w.]*|Z\.ai'
        r'|Manus AI|Poe AI|Jasper AI|Jenni(?: AI|\.ai)|QuillBot|Monica AI|Character\.AI|PhoGPT|ViGPT|Zalo AI|FPT\.?AI)')
 # tham số utm_source mà công cụ AI tự gắn khi đưa liên kết

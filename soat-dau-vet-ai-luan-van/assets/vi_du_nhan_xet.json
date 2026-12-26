@@ -128,5 +128,13 @@
    "muc_do": "nhẹ",
    "giai_thich_khac": "Tác giả tìm nguồn qua chatbot rồi tự đọc bài gốc"
   }
- ]
+ ],
+ "giai_trinh": {
+  "trang_thai": "Đã nhận",
+  "ngay": "20/12/2026",
+  "noi_dung": "Tôi tìm bài bằng chatbot rồi đọc bản gốc, có gửi kèm tệp PDF.",
+  "y_kien_nguoi_doc": "Khớp với bài gốc đã mở.",
+  "ngay_giao": "Chưa giao",
+  "han_khieu_nai": "Theo quy định của cơ sở đào tạo"
+ }
 }

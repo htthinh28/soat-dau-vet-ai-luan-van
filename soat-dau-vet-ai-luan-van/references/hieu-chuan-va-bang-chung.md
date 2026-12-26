@@ -37,6 +37,27 @@ Với 0 trên 16, khoảng tin cậy 95% của tỷ lệ báo oan theo quyển l
 
 Thay một phần luận văn niêm phong bằng đoạn AI của FAIDSet: thay trọn chương Bàn luận bắt 15/15, trọn Tổng quan 16/16, nửa Bàn luận 15/15, khoảng 20% Bàn luận 12/15. Đoạn AI cùng nguồn với dữ liệu học nên các số này lạc quan.
 
+**Báo oan theo từng ngưỡng trên luận văn y khoa thật** (đo lại 26/12/2026 bằng script bản 3.2; k/n, khoảng tin cậy 95% Clopper-Pearson; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn):
+
+| Ngưỡng | 16 quyển thử, 1.977 đoạn | Quyển cao nhất | 22 quyển để chỉnh, 2.822 đoạn | Quyển cao nhất |
+|---|---|---|---|---|
+| Rộng | 16 = 0,81% (0,46-1,31) | 4,1% | 7 = 0,25% (0,10-0,51) | 1,5% |
+| Vừa | 3 = 0,15% (0,03-0,44) | 1,2% | 1 = 0,04% (0,00-0,20) | 0,5% |
+| Nghiêm | 1 = 0,05% (0,00-0,28) | 0,6% | 1 = 0,04% (0,00-0,20) | 0,5% |
+| Trau chuốt | 2 = 0,10% (0,01-0,36) | 0,7% | 0 = 0,00% (0,00-0,13) | 0,0% |
+
+Cột 22 quyển là số trong mẫu: các quyển này đã dùng để dựng mô hình cuối, nên thấp hơn thật.
+
+**Giới hạn của mẫu 41 quyển, phải nói khi dùng số trên:**
+- 20 trên 41 quyển từ một cơ sở; quyển để chỉnh và quyển thử lấy từ cùng 6 cơ sở, nên phép thử không cho biết kết quả ở cơ sở lạ. Không có cơ sở nào ở miền Nam.
+- Cả 41 quyển là PDF. Các quy tắc chỉ có ở `.docx` (chữ ẩn, metadata, chữ trắng, thẻ, hình) mới thử bằng tệp tự dựng, **chưa có số báo oan trên tệp Word thật**.
+- Bước lọc 6.593 cụm từ dùng cả năm nguồn người viết trước khi chia 5 phần, nên điểm chéo trên quyển để chỉnh hơi lạc quan. Quyển thử không bị ảnh hưởng.
+- Luận văn và tạp chí người viết đều trước 12/2022, văn AI sinh sau đó. Khác biệt theo thời gian (chính tả, thuật ngữ) lẫn vào điểm máy và chưa tách ra được.
+
+**Cách đặt dấu "hoá" hay "hóa".** Mô hình cho hai cách viết trọng số khác nhau, nên cùng một đoạn đổi cách gõ thì điểm đổi. Đo khi đổi toàn bộ sang kiểu "hoá": văn AI viết trọn vượt ngưỡng vừa từ 96,5% xuống 96,3%, văn AI sửa từ 9,9% xuống 9,2%, kênh trau chuốt trên văn AI sửa từ 51,6% xuống 48,6%, luận văn người viết ngưỡng rộng từ 0,81% xuống 0,71%. Đổi toàn bộ sang kiểu "hóa": gần như không đổi. Ảnh hưởng nhỏ ở mức cả bộ dữ liệu nhưng có thể đủ lật một đoạn sát ngưỡng. Bản 3.2 giữ nguyên mô hình, chưa chuẩn hóa; sẽ làm khi học lại.
+
+**Từ vựng y tế công cộng.** Một đoạn dồn nhiều từ như "nâng cao", "cộng đồng", "giảm thiểu" vẫn có thể vượt ngưỡng vừa. Luận văn thật đủ quyển thì chưa quyển nào bị (0 trên 38), nhưng bài ngắn gồm toàn đoạn như vậy có thể bị xếp mức 1 oan. Phải học lại mô hình mới sửa được.
+
 Kênh trau chuốt là mô hình thứ hai trên cùng bộ cụm từ, học từ 9.288 đoạn người viết được AI sửa so với 2.358 đoạn người viết; ngưỡng phải thỏa cùng lúc hai nhóm người viết (tối đa 2% ở mỗi nhóm khi đặt ngưỡng).
 
 Ba dòng sau đo ở bản 1.1, chưa đo lại:
@@ -51,7 +72,18 @@ Ba dòng sau đo ở bản 1.1, chưa đo lại:
 
 **Phạm vi AI (bản 3.1).** Dấu vết trực tiếp, câu lệnh, trích AI làm nguồn, metadata ảnh: quy tắc nhắm mọi AI, thử với 20 tên. Đó là thử bằng câu tự soạn; mã máy và dạng liên kết của từng AI lấy từ hiểu biết chung, chưa thu mẫu thật của từng công cụ, và hãng có thể đổi bất cứ lúc nào. Điểm văn phong: mô hình không đổi, chỉ học từ GPT, Gemini, DeepSeek, Llama; chưa đo với Grok, Qwen, Kimi, Mistral, Copilot; với Claude thì kém (xem dưới).
 
-**Kết quả xấu phải nhớ** (mẫu nhỏ, văn do Claude viết 12/2026):
+**Câu mới, chưa dùng để sửa (bản 3.2).** Sau khi sửa theo ca của người chấm ngoài, người dựng skill viết thêm ba bộ câu. Hai bộ đầu lộ lỗi và đã dùng để sửa tiếp nên không còn giá trị đo. Bộ thứ ba chỉ chạy một lần, không sửa theo:
+
+| Bộ thứ ba | Bản 3.1 | Bản 3.2 |
+|---|---|---|
+| Câu kết tội nói vòng, bị chặn ở bản chính thức | 2/10 | 8/10 |
+| Câu nhận xét đúng mực bị chặn oan | 0/10 | 0/10 |
+| Câu lệnh viết vòng nằm lộ trong bài, được nêu ra | 0/8 | **0/8** |
+| Câu thường bị coi là câu lệnh | 0/8 | 0/8 |
+
+Đọc kết quả này đúng nghĩa: dò câu lệnh bằng mẫu câu chỉ bắt được kiểu đã biết. Câu lệnh nằm lộ thì người đọc bằng mắt phải thấy; câu bị giấu từ 8 tiếng trở lên thì lên mức 3 dù viết kiểu gì. Các câu còn sót để ở `assets/cau_kiem_thu.json`, nhóm `b32_chua_bat_duoc`. Mẫu nhỏ, tự soạn, chỉ cho biết hướng.
+
+**Kết quả xấu phải nhớ** (mẫu nhỏ, văn do Claude, mô hình tháng 12/2026, viết; chưa thử mô hình mới của hãng khác):
 - 8 đoạn luận văn y khoa viết trọn: bản 1.2 bắt được **1 đoạn** (khoảng tin cậy 95%: 0,3 đến 52,7%; bản 1.1 bắt 2). Đổi lấy ít báo oan hơn là nhạy kém hơn một chút với văn đời mới.
 - 6 đoạn y văn thật được trau chuốt lại: **0 đoạn** bị gắn cờ (0 đến 45,9%). Ở bản 1.1, điểm trau chuốt của cả 6 đoạn đều tăng so với bản gốc (từ 1,3 đến 3,0). Vì thế có bản nháp để so thì hơn hẳn chấm một mình bản cuối.
 
@@ -65,7 +97,7 @@ Các con số 95 đến 97% và 52% ở bảng trên **không** áp dụng đư�
 VietAIDetector là bộ dò tiếng Việt mã nguồn mở, cần GPU từ 24 GB. Trên 1.000 đoạn học thuật do người viết, kết quả do chính nhóm tác giả công bố là báo oan 21,9% đến 31,1% ở các ngưỡng mặc định, dù xếp hạng rất tốt (AUROC 0,99). Có thể dùng làm ý kiến thứ hai nếu hiệu chuẩn lại ngưỡng.
 
 ## Hiệu chuẩn lại cho đơn vị
-Nên làm trước khi dùng cho hội đồng: chạy `phan_tich.py` trên 20 đến 30 luận văn của chính trường, bảo vệ **trước 2023**. Lấy tỷ lệ đoạn vượt ngưỡng vừa cao nhất làm mốc nền; nếu cao hơn 4% thì nâng các mốc trong `tong_hop()` của `phan_tich.py`. Lặp lại mỗi năm và khi có họ mô hình mới.
+Nên làm trước khi dùng cho hội đồng: chạy `phan_tich.py` trên luận văn của chính trường, bảo vệ **trước 12/2022**. 20 đến 30 quyển đủ để xem mức nền và phát hiện lệch lớn, **không đủ** để nói tỷ lệ báo oan thấp: 0 trên 30 vẫn có cận trên khoảng 10%. Muốn dùng cho hội đồng thì cần từ 60 quyển (xem kế hoạch ở `bien-ban-tham-dinh.md`). Lấy tỷ lệ đoạn vượt ngưỡng vừa cao nhất làm mốc nền; nếu cao hơn 4% thì nâng các mốc trong `tong_hop()` của `phan_tich.py`. Lặp lại mỗi năm và khi có họ mô hình mới.
 
 ## Nguồn
 1. Kobak D, González-Márquez R, Horvát EÁ, Lause J. Delving into LLM-assisted writing in biomedical publications through excess vocabulary. Sci Adv. 04/07/2025;11(27):eadt3813. PMID 40601754. https://doi.org/10.1126/sciadv.adt3813. Phương pháp từ dư thừa; ước tính ít nhất 13,5% tóm tắt y sinh năm 2024 có qua LLM.

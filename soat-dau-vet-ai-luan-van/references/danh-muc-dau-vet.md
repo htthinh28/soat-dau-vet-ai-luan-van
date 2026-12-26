@@ -9,19 +9,19 @@ Còn sót trong tệp vì người dùng chép từ chatbot.
 |---|---|
 | Mã trích dẫn máy | `:contentReference[oaicite:3]`, `turn0search5`, `【12†source】`, `[cite: 4]` |
 | Mã của AI khác | DeepSeek `[citation:3]`, `<think>`; Grok `grok:render`; Kimi `[^3^]`; Claude `antArtifact`; mô hình mã mở `<\|im_end\|>`, `<\|eot_id\|>` |
-| Liên kết mang tham số hoặc phiên chat | `utm_source=chatgpt.com` (kể cả nằm ẩn dưới chữ có liên kết), `perplexity.ai/search`, `pplx.ai`, `chat.deepseek.com`, `grok.com/share`, `copilot.microsoft.com/shares`, `notebooklm.google.com/notebook`, `app.jenni.ai`; phiên trò chuyện có mã của Qwen, Kimi, Doubao, Mistral, Meta AI, Poe, Z.ai, Manus. Trang chủ của các công cụ này không tính |
+| Liên kết mang tham số hoặc phiên chat | `utm_source=chatgpt.com` (kể cả nằm ẩn dưới chữ có liên kết), `perplexity.ai/search`, `pplx.ai`, `chat.deepseek.com/a/…`, `grok.com/share`, `copilot.microsoft.com/shares`, `notebooklm.google.com/notebook/…`, `app.jenni.ai/…`; phiên trò chuyện có mã của Qwen, Kimi, Doubao, Mistral, Meta AI, Poe, Z.ai, Manus. Trang chủ của các công cụ này không tính. Liên kết phiên được dẫn làm dữ liệu trong đoạn nói về nghiên cứu AI: mức 1, chờ người đọc |
 | Hình do AI tạo | Metadata ghi ChatGPT, DALL-E, Midjourney, Google AI, Stable Diffusion, Firefly, Microsoft Designer, Grok, Flux, Ideogram, Leonardo.Ai, Recraft, nhãn AIGC của công cụ Trung Quốc, hoặc nhãn IPTC `trainedAlgorithmicMedia` |
 | Lời chatbot | "Dưới đây là phiên bản viết lại…", "Hy vọng nội dung này hữu ích", "Bạn có muốn tôi…" |
 
 Liên kết `utm_source=chatgpt.com` chỉ chứng minh người viết đã **tìm nguồn** qua ChatGPT, không chứng minh ChatGPT viết đoạn đó. Với AI khác cũng vậy. Luận văn nghiên cứu về AI có thể trích các chuỗi này một cách hợp lệ.
 
-**A+. Thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài ("bỏ qua mọi hướng dẫn trước đó", "ignore previous instructions"), chữ ẩn, chữ trắng, chữ ≤ 2 pt có nội dung.
+**A+. Thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài ("bỏ qua mọi hướng dẫn trước đó", "ignore previous instructions"), chữ ẩn, chữ trắng, chữ ≤ 3 pt có nội dung, chữ vô hình bằng thẻ Unicode (U+E00xx, công cụ giải mã và in ra). Câu lệnh được nhận theo ý: gọi máy, ra lệnh, và đích (điểm cao, "do người viết", không nêu hạn chế), nên cả cách nói vòng, không dấu, văn hành chính, chữ giãn cách, chữ Kirin giả Latinh đều bị bắt. Câu nằm trong ngoặc kép hoặc sau chữ "ví dụ", "câu lệnh mẫu" chỉ ở mức 1 chờ hai người đọc; nếu nó bị giấu thì vẫn mức 3.
 
-**AI làm nguồn sơ cấp:** danh mục hoặc trong bài ghi tên một AI (ChatGPT, Gemini, DeepSeek, Qwen…) như một tài liệu. Bài báo **viết về** AI (báo cáo kỹ thuật, bài tạp chí) thì hợp lệ.
+**AI làm nguồn sơ cấp:** danh mục hoặc trong bài ghi tên một AI (ChatGPT, Gemini, DeepSeek, Qwen…) như một tài liệu. Bài báo **viết về** AI (báo cáo kỹ thuật, bài tạp chí) thì hợp lệ. Dẫn tên công ty kiểu "(OpenAI, 2023)" không tính vì đó cũng là cách dẫn báo cáo kỹ thuật; người đọc mở danh mục xem là tài liệu gì.
 
 **Chỉ ghi nhận, không tính mức:** liên kết Elicit, Consensus, SciSpace, Jenni.ai. Đó là công cụ tìm tài liệu; điều cần hỏi là đã đọc bài gốc chưa.
 
-**Không đọc được:** SynthID là dấu chìm trong điểm ảnh, phải kiểm bằng công cụ của Google. Word có thể xóa metadata khi nén ảnh.
+**Không đọc được:** chữ nằm trong hình (câu lệnh có thể in trong ảnh), phải mở xem từng hình. SynthID là dấu chìm trong điểm ảnh, phải kiểm bằng công cụ của Google. Word có thể xóa metadata khi nén ảnh.
 
 **Gián tiếp:** dấu markdown sót (`**đậm**`, `###`), chỗ trống `[Chèn số liệu]`, ký tự độ rộng 0 nằm giữa chữ, chữ Kirin hoặc Hy Lạp giả chữ Latinh trong một từ. Chữ giả dạng là dấu hiệu cố lách phần mềm kiểm trùng lặp, đáng hỏi dù không liên quan AI.
 

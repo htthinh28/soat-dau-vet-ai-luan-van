@@ -23,9 +23,9 @@ Trước khi viết bất cứ nhận định nào từ mức 1, đi hết bản
 | PDF mất nguyên âm ("b nh nhân", "k t quả") | Ngược lại: điểm máy **thấp giả**, dễ tưởng là sạch | Công cụ cảnh báo và không xếp mức; xin .docx hoặc OCR lại |
 | Y tế công cộng, điều dưỡng, truyền thông sức khỏe | Từ ngành trùng giọng AI: nâng cao, cộng đồng, kiến thức, hiệu quả | Bản 1.2 đã giảm; vẫn so với luận văn cũ cùng ngành |
 | Trích dẫn không ghép được danh mục | PDF tách số thứ tự khỏi tài liệu | Có dòng cảnh báo thì đối chiếu tay, không ghi là lỗi của tác giả |
-| Chữ ẩn, chữ trắng trong mẫu Word | Mẫu của trường, ghi chú riêng, kiểu bảng tô nền | Bật ký hiệu ẩn (Ctrl+Shift+8) xem nội dung; hỏi ai tạo mẫu |
+| Chữ ẩn, chữ trắng trong mẫu Word | Mẫu của trường, ghi chú riêng, kiểu bảng tô nền | Bật ký hiệu ẩn (Ctrl+Shift+8) xem nội dung; mở tệp mẫu gốc của trường so. Ghi chú trình bày của mẫu chỉ ở mức 1 |
 | Lời phỏng vấn, phiếu hỏi, đề tài về chatbot | Có câu giống lời chatbot | Bản 2.2 chỉ nhắc, không tính vào mức; xem câu đó là lời ai nói |
-| Đề tài nghiên cứu về AI | Trích ChatGPT như đối tượng nghiên cứu, có câu lệnh mẫu trong phụ lục | Câu lệnh mẫu trong bài vẫn lên mức 3; người đọc hạ mức và ghi lý do |
+| Đề tài nghiên cứu về AI | Trích ChatGPT như đối tượng nghiên cứu, có câu lệnh mẫu trong phụ lục | Câu lệnh mẫu trong ngoặc kép hoặc sau chữ "ví dụ" chỉ ở mức 1, vẫn cần hai người đọc. Câu không có dấu hiệu trích thì lên mức 3; người đọc hạ mức và ghi lý do |
 | Ảnh có C2PA | Máy ảnh, Photoshop cũng gắn chứng thực nguồn gốc | Chỉ tính khi metadata ghi rõ công cụ AI |
 | Khoảng tin cậy và p lệch sát biên | p lấy từ phép kiểm khác, hoặc làm tròn | Hỏi phép kiểm; chỉ mâu thuẫn rõ mới xin giải trình |
 | Bài trích đã bị rút | Bị rút sau khi luận văn viết xong | So ngày rút với ngày nộp |

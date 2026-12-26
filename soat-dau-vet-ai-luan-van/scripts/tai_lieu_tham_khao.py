@@ -1,4 +1,5 @@
 """Nhóm B: đối chiếu [x] trong bài với danh mục; tra DOI/PMID/tên bài qua Crossref và PubMed (chỉ gửi dòng tham khảo, không gửi nội dung luận văn)."""
+import giam_sat as GS
 import os, re, json, time, urllib.request, urllib.parse, urllib.error, difflib, unicodedata
 def tach(tl):
     t = '\n'.join(tl)
@@ -72,7 +73,7 @@ THU = os.environ.get('CROSSREF_MAILTO', '')  # địa chỉ thư khai với Cros
 def _j(u, lan=5):
     for k in range(lan):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/3.0' + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/' + GS.PHIEN_BAN + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
         except urllib.error.HTTPError as e:
             if e.code == 404: return None, 404
             time.sleep(2 + 3 * k)  # 429, 5xx: chờ rồi thử lại
@@ -179,8 +180,20 @@ def tra(n, dong):
     if tim: return _xong(r, tim['ten'], tim['nam'], tim['ho'], tim.get('rut', ''), dong, tim['ma'], r.get('kq', ''), True)
     if not j or not pm_ok: r['kq'] = r.get('kq') or 'Lỗi mạng, chưa tra'; return r
     r['kq'] = 'Không tìm thấy, cần tra tay'; return r
+_RIENG = re.compile(r'\b(?:ngày sinh|sinh ngày|sinh năm|năm sinh|cccd|cmnd|căn cước|hộ chiếu|số (?:hồ sơ|bệnh án|nhập viện|lưu trữ|bhyt|thẻ|điện thoại)|sđt|mã (?:bệnh nhân|người bệnh|hồ sơ|bn|y tế|bệnh án)|bn\s*\d+|(?:bệnh nhân|người bệnh)\s*(?:nam|nữ|tên)?\s*[:,]?\s*(?:nguyễn|trần|lê|phạm|huỳnh|hoàng|phan|vũ|võ|đặng|bùi|đỗ|hồ|ngô|dương|lý)\s+(?:văn|thị|\w\.)|bệnh nhân (?:nam|nữ),|họ (?:và )?tên|(?:địa chỉ|nghề nghiệp|dân tộc|giới|tuổi)\s*:|\d+\s*tuổi,?\s*(?:nam|nữ|vào|nhập)|(?:nam|nữ),?\s*\d+\s*tuổi|ngày (?:vào|ra|nhập) viện|(?:vào|nhập) viện (?:ngày|lúc|vì)|lý do vào viện|tiền sử|bệnh sử|khám lúc|date of birth|patient name|patient id|dob)\b|\b0\d{2}[ .]?\d{3}[ .]?\d{4}\b|(?<![\d./-])\d{9,12}(?![\d/-])', re.I)
+def khong_gui(dong):
+    """'' nếu dòng được phép gửi tra; không thì lý do giữ lại. Chỉ dòng có dáng tài liệu tham khảo (năm, DOI, PMID) và không có dấu hiệu thông tin người bệnh mới rời máy."""
+    s = re.sub(r'https?://\S+|\b10\.\d{4,9}/\S+|PMI?C?ID:?\s*\d+|ISBN[:\s]*[\dXx-]+|ISSN[:\s]*[\dXx-]+|(?:truy cập|accessed|cited|cập nhật|updated)[^.;\]\n]{0,40}\d{4}', ' ', dong, flags=re.I)
+    if _RIENG.search(s): return 'có thể chứa thông tin cá nhân hoặc bệnh án'
+    if not re.search(r'\b(?:19|20)\d\d[a-z]?\b|\b10\.\d{4,9}/\S+|PMID', dong) or len(re.findall(r'[^\W\d_]+', dong)) < 5: return 'không có dáng tài liệu tham khảo (thiếu năm, DOI hoặc PMID)'
+    if len(dong) > 900: return 'dòng quá dài, có thể dính phần khác'
+    return ''
+GIU_LAI = 'Không gửi lên mạng, tra tay'
 def tra_het(d, toi_da=300):
     """-> (kết quả, số tài liệu chưa tra vì vượt giới hạn)."""
     ds = tach(d['tltk']); o = []
-    for n, t in ds[:toi_da]: o.append(tra(n, t)); time.sleep(.15)
+    for n, t in ds[:toi_da]:
+        l = khong_gui(t)
+        if l: o.append(dict(so=n, dong=t[:300], kq=GIU_LAI, ghi_chu=l)); continue
+        o.append(tra(n, t)); time.sleep(.15)
     return o, max(0, len(ds) - toi_da)

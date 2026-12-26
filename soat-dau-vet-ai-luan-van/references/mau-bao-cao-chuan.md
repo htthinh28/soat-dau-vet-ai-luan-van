@@ -1,11 +1,11 @@
-# Mẫu báo cáo chuẩn (bản 3.0)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 3.2)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
 ## Thể thức
 - A4; lề trái 3 cm, phải 2 cm, trên 2 cm, dưới 2 cm. Times New Roman toàn bộ: thân 12 pt, bảng 10,5 pt, chân trang 9 pt.
 - Đề mục và viền trên bảng `#1B365D`; nền dòng tiêu đề bảng `#E8EEF5`. Không dùng màu khác.
-- Số trang giữa lề trên, từ trang 2. Chân trang: `Mã hồ sơ | Tệp | SHA-256 (12 ký tự đầu) | Phiên bản công cụ v3.0 | BẢN SƠ BỘ hoặc CHÍNH THỨC`.
+- Số trang giữa lề trên, từ trang 2. Chân trang: `Mã hồ sơ | Tệp | SHA-256 (12 ký tự đầu) | Phiên bản công cụ v[số bản đang chạy] | BẢN SƠ BỘ hoặc CHÍNH THỨC`.
 
 ## Quy ước trạng thái
 | Ghi | Khi nào |
@@ -16,7 +16,7 @@ Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `
 | Chưa cung cấp | Thiếu thông tin do người nộp hoặc đơn vị giữ |
 | Chưa xét | Người đọc chưa xem tình huống đó. Không được tự đổi thành "Đã xét" |
 
-Sáu nhóm ở mục 1 dùng: **Đạt** (không vượt ngưỡng đo, không phải xác nhận sạch), **Cảnh báo**, **Vi phạm kỹ thuật** (thao túng tệp), **Chưa kiểm**.
+Sáu nhóm ở mục 1 dùng: **Không ghi nhận**, **Không vượt nền**, **Không ghi nhận lỗi** (phép đo không thấy gì, không phải xác nhận không dùng AI), **Cần xem** (có dấu lẻ, chưa đủ tính mức), **Cần đối chiếu** (nhiều cỡ mẫu), **Cảnh báo**, **Cần giải trình** (có chữ giấu hoặc câu lệnh trong tệp), **Chưa kiểm**. Từ bản 3.2 bỏ hai nhãn "Đạt" và "Vi phạm kỹ thuật" vì dễ bị đọc thành lời chứng nhận hoặc lời kết tội.
 
 ## Cấu trúc
 Mở đầu, theo thứ tự: **banner bắt buộc** (nguyên văn, đóng khung), khung tên cơ quan, tiêu đề, dòng loại báo cáo, bảng hành chính 10 dòng.
@@ -33,7 +33,7 @@ Banner: "Đây là kết quả sàng lọc kỹ thuật, không phải kết lu�
 | 6. Kiểm định tính nhất quán số liệu và thống kê | Phép kiểm, Đã kiểm, Lệch, Trạng thái · Loại, Vị trí, Ghi trong bài, Tính lại / nhận xét |
 | 7. Kết quả đọc thẩm định bằng mắt (chuyên gia) | 7.1: Người đọc, Chức danh đơn vị, Ngày đọc, Mức, Lý do, Độc lập · 7.2: Vị trí, Trích dẫn, Dấu vết, Mức độ, Cách giải thích khác |
 | 8. Các cách giải thích khác và yếu tố gây báo oan đã xét | Tình huống, Trạng thái, Căn cứ / ghi chú (11 tình huống cố định, thêm được dòng) |
-| 9. Câu hỏi vấn đáp làm rõ với tác giả và yêu cầu minh chứng | Danh sách đánh số · Minh chứng, Trạng thái (6 minh chứng cố định, thêm được dòng) |
+| 9. Câu hỏi vấn đáp làm rõ với tác giả và yêu cầu minh chứng | Danh sách đánh số · Minh chứng, Trạng thái (6 minh chứng cố định, thêm được dòng) · 9.1 Giải trình của tác giả, giao báo cáo và quyền khiếu nại: Nội dung, Ghi nhận (6 dòng) |
 | 10. Hạng mục chưa xác minh, giới hạn báo cáo và kiến nghị tiếp theo | 10.1: Hạng mục chưa xác minh, Lý do; Việc cần làm, Người phụ trách, Thời hạn · 10.2 Giới hạn và độ tin cậy: Nội dung, Số đo và cách hiểu · 10.3 Chuỗi giám sát và lưu giữ dữ liệu: Thông tin, Giá trị · ba ô chữ ký |
 | Phụ lục. Danh sách đầy đủ các phát hiện bị rút gọn | STT, Mục, Vị trí, Nội dung |
 
@@ -42,14 +42,15 @@ Bảng ở 2.1, 2.2, 3, 5.2, 6 chỉ hiện một số dòng đầu và luôn gh
 ## Bản sơ bộ và báo cáo chính thức
 Mặc định là bản sơ bộ, ghi ở đầu trang và chân trang, kèm số điều kiện còn thiếu. `--chinh-thuc` chỉ xuất khi đủ:
 
-1. Tên cơ quan, mã hồ sơ, ngành, người chạy.
-2. Nhật ký và `ket_qua.json` nguyên vẹn.
-3. Đã đọc bằng mắt; có mức cuối. Từ mức 2, hoặc có vi phạm liêm chính đã xác minh: hai người đọc độc lập hợp lệ.
-4. Từ mức 1: đã xét đủ 11 tình huống báo oan.
-5. Đã khai việc dùng AI đám mây; nếu có thì đủ ẩn danh và văn bản cho phép.
-6. Không dẫn điều khoản khi chưa đối chiếu Công báo và quy định nội bộ.
+1. Tên cơ quan, mã hồ sơ, ngành, người chạy (họ tên đầy đủ, không phải AI).
+2. Nhật ký, tệp chốt, `ket_qua.json`, tệp luận văn gốc, mô hình và script khớp mã băm lúc chạy.
+3. Đã đọc bằng mắt; có mức cuối. Từ mức 2, có câu giống lời chatbot hoặc câu lệnh chờ xác nhận, hoặc có vi phạm liêm chính đã xác minh: hai người đọc độc lập hợp lệ (họ tên đầy đủ, chức danh, ngày không trước ngày chạy). Lệch từ 2 mức: thêm người thứ ba. Nâng lên mức 3: phải có phát hiện loại "Dấu vết trực tiếp" hoặc "Thao túng kỹ thuật", mức "nặng".
+4. Từ mức 1: đã xét đủ 11 tình huống báo oan; đã yêu cầu tác giả giải trình.
+5. Đã khai việc dùng AI đám mây; nếu có thì metadata sạch tên, và văn bản cho phép có số hiệu, ngày, đơn vị ký.
+6. Không dẫn điều khoản, số hiệu, tên văn bản khi chưa đối chiếu Công báo và quy định nội bộ. Bản sơ bộ tự thay bằng câu "giữ lại".
+7. "Đã xác minh có", "Đã loại trừ" ở kết luận B có tên người và căn cứ.
 
-Câu "do AI viết", "X% AI", "gian lận", "chắc chắn" bị chặn ở **cả bản sơ bộ**.
+Câu "do AI viết", "X% AI", "gian lận", "chắc chắn" bị chặn ở **cả bản sơ bộ**, trong mọi ô chữ kể cả tên đề tài, chức danh; cả cách nói vòng, tiếng Anh, phần trăm viết bằng chữ. Trích nguyên văn từ luận văn được miễn khi câu đó có thật trong tệp. Bộ lọc dựa trên mẫu câu nên vẫn có thể lọt cách nói mới: người ký chịu trách nhiệm đọc lại.
 
 ## Điền `nhan_xet.json`
 Chạy `python3 scripts/nhan_xet.py --mau nhan_xet.json` để có tệp trống. Thiếu trường thì script điền mặc định và nhắc; sai kiểu hoặc sai giá trị thì dừng, báo đúng trường sai. Mức cuối khác mức sơ bộ mà thiếu `ly_do_muc` thì báo cáo ghi rõ "Chưa ghi lý do — phải bổ sung trước khi ký".

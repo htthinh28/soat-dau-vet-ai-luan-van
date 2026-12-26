@@ -17,16 +17,17 @@ TIEU_DE = 'BÁO CÁO THẨM ĐỊNH DẤU VẾT AI VÀ LIÊM CHÍNH HỌC THUẬ
 MUC = ['1. Kết luận sàng lọc và ma trận đối chiếu quy định', '2. Dấu vết trực tiếp, thao túng kỹ thuật và ký tự trong tệp', '3. Phân tích văn phong và đối chiếu bài cũ', '4. So sánh tính đồng nhất giữa các chương',
        '5. Kiểm định tài liệu tham khảo, trích dẫn và đối chiếu trùng lặp', '6. Kiểm định tính nhất quán số liệu và thống kê', '7. Kết quả đọc thẩm định bằng mắt (chuyên gia)', '8. Các cách giải thích khác và yếu tố gây báo oan đã xét',
        '9. Câu hỏi vấn đáp làm rõ với tác giả và yêu cầu minh chứng', '10. Hạng mục chưa xác minh, giới hạn báo cáo và kiến nghị tiếp theo', 'Phụ lục. Danh sách đầy đủ các phát hiện bị rút gọn']
-TEN_MUC = ['không thấy dấu hiệu vượt nền', 'có một nhóm dấu hiệu, cần đọc lại các đoạn được chỉ ra', 'từ hai nhóm dấu hiệu độc lập, cần làm rõ với tác giả', 'có dấu vết trực tiếp hoặc thao túng kỹ thuật trong tệp, cần giải trình']
+TEN_MUC = ['không thấy dấu hiệu vượt nền (không loại trừ việc có dùng AI)', 'có một nhóm dấu hiệu, cần đọc lại các đoạn được chỉ ra', 'từ hai nhóm dấu hiệu độc lập, cần làm rõ với tác giả', 'có dấu vết trực tiếp hoặc thao túng kỹ thuật ở những chỗ được chỉ ra, cần giải trình; không cho biết ai viết các phần khác']
 BAO_OAN = ['Đoạn dịch từ hướng dẫn, sách', 'Định nghĩa, cơ chế bệnh sinh viết theo câu chuẩn', 'Khuôn mẫu của trường (mở đầu, kết luận)', 'Người hướng dẫn hoặc biên tập viên sửa câu chữ', 'Tác giả quen viết khuôn mẫu, nhịp đều ở mọi chương', 'Công cụ sửa chính tả hoặc dịch máy',
            'Lỗi PDF, OCR, phông chữ', 'Từ chuyên ngành trùng giọng AI (y tế công cộng, điều dưỡng)', 'Luận văn nghiên cứu về AI, trích chuỗi máy hợp lệ', 'Chữ ẩn hoặc chữ trắng do mẫu Word, kiểu bảng', 'Tài liệu tiếng Việt, sách không có trong Crossref, PubMed']
 MINH_CHUNG = ['Các bản nháp có ngày, lịch sử phiên bản', 'Tệp số liệu gốc và cú pháp phân tích (SPSS, R, Stata)', 'Thư viện EndNote hoặc Zotero, toàn văn các bài đã trích', 'Phiếu thu thập, sổ thu thập số liệu', 'Nhật ký câu lệnh (prompt) và lịch sử trao đổi với công cụ AI', 'Phiếu khai báo sử dụng AI']
-CAN_CU_CI = [['Dữ liệu hiệu chuẩn', 'Chủ yếu luận văn, luận án y khoa trước 2023: 25 quyển để chỉnh (dùng được 22, 3 quyển hỏng lớp chữ), 16 quyển để thử, từ 6 cơ sở; thêm Tạp chí Y học Việt Nam 2017 đến 2022. Chưa có luận văn của cơ sở đang dùng, trừ khi đã tự hiệu chuẩn lại'],
+CAN_CU_CI = [['Dữ liệu hiệu chuẩn', 'Chủ yếu luận văn, luận án y khoa trước 2023: 25 quyển để chỉnh (dùng được 22, 3 quyển hỏng lớp chữ), 16 quyển để thử, từ 6 cơ sở; thêm Tạp chí Y học Việt Nam 2017 đến 10/2022 (hai tập, xem hieu-chuan-va-bang-chung.md). Chưa có luận văn của cơ sở đang dùng, trừ khi đã tự hiệu chuẩn lại'],
              ['Báo oan theo quyển', '0/16 quyển thử bị xếp từ mức 1. Khoảng tin cậy 95%: 0 đến 20,6% (cận trên một phía 17,1%). Mẫu nhỏ, chưa đủ để nói "không báo oan"'],
              ['Báo oan theo đoạn', '3/1.977 đoạn vượt ngưỡng vừa (0,15%). Khoảng tin cậy 95%: 0,03 đến 0,44%; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn'],
              ['Bỏ lọt', 'Văn do mô hình mới viết trọn: bắt 1/8 đoạn (khoảng tin cậy 95%: 0,3 đến 52,7%). Văn người viết được mô hình mới trau chuốt: bắt 0/6 đoạn (0 đến 45,9%). Phần lớn việc trau chuốt có thể lọt'],
              ['Ngành áp dụng', '{nganh}']]
 GIOI_HAN = ['Điểm máy không phải phần trăm nội dung do AI viết và không đủ để kết luận về một người.', 'Mức 0 không có nghĩa là không dùng AI. Đoạn người viết rồi nhờ AI trau chuốt phần lớn không bị phát hiện: kênh thử nghiệm bắt được 52% trên bộ dữ liệu chuẩn nhưng 0/6 đoạn y văn do mô hình mới trau chuốt; văn do mô hình mới viết trọn chỉ bắt 1/8 đoạn.',
+            'Bộ dò câu lệnh nhắm vào AI chỉ nhận những kiểu câu đã biết: thử 8 câu lệnh viết vòng mới thì không bắt được câu nào khi chúng nằm lộ trong bài (bị giấu thì vẫn bắt được). "Không ghi nhận" ở mục 2.2 không thay việc đọc bằng mắt.',
             'Người viết theo khuôn mẫu, bản dịch, đoạn định nghĩa và phần mở đầu dễ bị báo oan hơn. Bài ngoài ngành y chưa được hiệu chuẩn đủ.', 'Thao túng kỹ thuật (chữ giấu, câu lệnh nhắm vào AI) là việc phải giải trình, không tự chứng minh bài do AI viết.', 'Lỗi số liệu, thống kê gặp cả ở bài người viết: phải sửa và giải trình bằng dữ liệu gốc, không tính vào mức dấu vết AI.',
             'Ma trận ba tầng ở mục 1 là khung tham khảo của công cụ, không phải quy định pháp luật. Việc có vi phạm hay không do hội đồng và cơ sở đào tạo xác định theo pháp luật và quy định nội bộ, sau khi tác giả được giải trình.',
             'Cảnh báo bảo mật: báo cáo chứa thông tin cá nhân của tác giả và có thể có thông tin người bệnh. Chỉ chia sẻ cho người có trách nhiệm; không đưa luận văn lên dịch vụ bên ngoài khi chưa được phép.']
@@ -37,7 +38,8 @@ def rut(t, n):
     t = ' '.join(str(t).split()); return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
 
 class BaoCao:
-    def __init__(self, k, x, da_doc, chinh_thuc=False, thieu=(), bam_kq=''):
+    def __init__(self, k, x, da_doc, chinh_thuc=False, thieu=(), bam_kq='', ma_nk=''):
+        self.ma_nk = ma_nk
         self.k, self.x, self.da_doc, self.ct, self.thieu, self.bam_kq = k, x, da_doc, chinh_thuc, list(thieu), bam_kq; self.g = Document(); self.pl = []; self._khung()
     # ---- thể thức
     def _khung(self):
@@ -119,7 +121,7 @@ class BaoCao:
         self.bang(['Kết luận', 'Nội dung'], [['Mức sơ bộ (công cụ)', so_bo], ['Mức cuối cùng', ('Chưa đủ dữ liệu để xếp mức' if thieu and x['muc_cuoi'] is None else f'Mức {self.mc}: {TEN_MUC[self.mc]}') + (' (giữ mức sơ bộ, người đọc chưa ghi mức cuối)' if x['muc_cuoi'] is None else '')],
             ['Lý do điều chỉnh', 'Không điều chỉnh' if x['muc_cuoi'] is None or (x['muc_cuoi'] == th['muc'] and not thieu) else x['ly_do_muc']], ['Mức nếu không tính nhóm tài liệu tham khảo', 'Chưa đủ dữ liệu để xếp mức' if thieu and mk == 0 else f'Mức {mk} (từ bản 3.0 nhóm này không còn tính vào mức AI; xem kết luận B ở 1.2)'], ['Khả năng vô can cần loại trừ trước', KS.vo_can(k)], ['Nhận định của người đọc', x['ket_luan']]], [4.5, 11.5])
         self.bang(['Nhóm kiểm định', 'Trạng thái', 'Ghi chú'], [[f'{i}. {z["ten"]}', z['trang_thai'], z['ghi_chu']] for i, z in enumerate(th['sau_nhom'], 1)], [5.5, 3, 7.5])
-        self.doan('"Đạt" nghĩa là không vượt ngưỡng đo, không phải xác nhận không dùng AI. "Vi phạm kỹ thuật" chỉ việc thao túng tệp, không phải kết luận vi phạm liêm chính.', nghieng=True, co=10.5)
+        self.doan('"Không ghi nhận", "Không vượt nền" nghĩa là phép đo này không thấy gì, không phải xác nhận không dùng AI. "Cần giải trình" ở nhóm 2 chỉ việc có chữ giấu hoặc câu lệnh trong tệp, không phải kết luận vi phạm liêm chính.', nghieng=True, co=10.5)
         self.h2('1.2. Kết luận B: dấu hiệu vi phạm liêm chính học thuật (độc lập với AI)')
         self.doan('Bảng này không suy ra từ mức AI và không làm tăng mức AI. Máy chỉ nêu dấu hiệu; "Đã xác minh có" do người ghi, sau khi xem bằng chứng gốc.', nghieng=True, co=10.5)
         self.bang(['Dấu hiệu', 'Trạng thái', 'Căn cứ', 'Người xác minh'], [[f'{i}. {a}', b, c, d] for i, (a, b, c, d) in enumerate(KS.liem_chinh(k, x), 1)], [5, 3.6, 4.9, 2.5])
@@ -133,7 +135,7 @@ class BaoCao:
         ds = [z for z in tt if z['loai'] != 'câu lệnh nhắm vào AI chấm bài']; self.bang(['Loại', 'Vị trí', 'Trích'], [[z['loai'], z['vi_tri'], rut(z['trich'], 220)] for z in ds], [4, 3.7, 8.3], 15, '2.1', day_du=[(z['vi_tri'], f"{z['loai']}: {z['trich']}") for z in ds])
         self.h2('2.2. Dấu vết thao túng cố ý')
         ds = [['Câu lệnh nhắm vào AI chấm bài', z['vi_tri'], z['trich']] for z in tt if z['loai'] == 'câu lệnh nhắm vào AI chấm bài'] + [[z['kieu'] + ('' if z['tieng'] >= 8 else ' (vài chữ lẻ, có thể do định dạng)'), z['noi'], z['trich']] for z in kt.get('chu_an', [])] + \
-             [['Ký tự ẩn ' + z['ma'] + ' ' + z['ten'], f"đoạn {z['doan']}", z['ngu_canh']] for z in ky['an']] + [['Chữ giả dạng ' + ', '.join(z['ma']), f"đoạn {z['doan']}", z['tu']] for z in ky['gia_dang']]
+             [['Chữ vô hình bằng thẻ Unicode (đã giải mã)', 'xem vị trí ở ký tự U+E00xx', z] for z in ky.get('the_an', [])] + [['Ký tự ẩn ' + z['ma'] + ' ' + z['ten'], f"đoạn {z['doan']}", z['ngu_canh']] for z in ky['an'] if not (ky.get('the_an') and z['ma'].startswith('U+E00'))] + [['Chữ giả dạng ' + ', '.join(z['ma']), f"đoạn {z['doan']}", z['tu']] for z in ky['gia_dang']]
         self.bang(['Loại', 'Vị trí', 'Trích'], [[a, b, rut(c, 220)] for a, b, c in ds], [4.6, 3.4, 8], 15, '2.2', day_du=[(b, f'{a}: {c}') for a, b, c in ds])
         self.doan('Khoảng trắng lạ: ' + ('; '.join(f"{u} {v['lan']} lần" for u, v in ky['khoang_trang'].items()) + ' (thường do Word hoặc PDF, không tính là dấu vết).' if ky['khoang_trang'] else KHONG + '.'))
         self.h2('2.3. Metadata của tệp và hình ảnh nhúng'); v = lambda *t: next((str(kt[z]) for z in t if kt.get(z) not in (None, '')), KHONG if docx else 'Không áp dụng (không phải .docx)')
@@ -145,7 +147,7 @@ class BaoCao:
         self.h1(3); y = may; hong = kt.get('canh_bao')
         self.doan(f"Tình trạng đo: {hong}" if hong else 'Tình trạng đo: dưới 8 đoạn đo, không diễn giải tỷ lệ.' if y['so_doan'] < 8 else 'Tình trạng đo: đủ dữ liệu.', bool(hong or y['so_doan'] < 8))
         pt = lambda z: vn(z) + ('%' if z is not None else '')
-        self.bang(['Ngưỡng điểm máy', 'Số đoạn vượt', 'Tỷ lệ', 'Báo oan ở 16 luận văn y khoa thử (mỗi đoạn)', 'Quyển cao nhất trong 16'], [['Rộng', y['vuot']['rong'], pt(y['ty_le']['rong']), '0,8%', '4,1%'], ['Vừa', y['vuot']['vua'], pt(y['ty_le']['vua']), '0,15%', '1,2%'], ['Nghiêm', y['vuot']['nghiem'], pt(y['ty_le']['nghiem']), '0,05%', '0,6%'], ['Nghi trau chuốt (thử nghiệm)', y['trau_chuot'], pt(y['ty_le_tc']), '0,1%; ngoài ngành y 2,4%', '0,7%']], [3.6, 2.6, 2, 4.2, 3.6])
+        self.bang(['Ngưỡng điểm máy', 'Số đoạn vượt', 'Tỷ lệ', 'Báo oan ở 16 luận văn y khoa thử, 1.977 đoạn (khoảng tin cậy 95%)', 'Quyển cao nhất trong 16'], [['Rộng', y['vuot']['rong'], pt(y['ty_le']['rong']), '16 đoạn = 0,81% (0,46-1,31)', '4,1%'], ['Vừa', y['vuot']['vua'], pt(y['ty_le']['vua']), '3 đoạn = 0,15% (0,03-0,44)', '1,2%'], ['Nghiêm', y['vuot']['nghiem'], pt(y['ty_le']['nghiem']), '1 đoạn = 0,05% (0,00-0,28)', '0,6%'], ['Nghi trau chuốt (thử nghiệm)', y['trau_chuot'], pt(y['ty_le_tc']), '2 đoạn = 0,10% (0,01-0,36); luận văn ngoài ngành y 12/508 = 2,36% (1,2-4,1)', '0,7%']], [3.6, 2.6, 2, 4.2, 3.6])
         dc = k.get('doi_chung'); cu = dc['cau_truc'] if dc else [None] * len(k['cau_truc'])
         self.bang(['Chỉ số (mỗi 1.000 tiếng)', 'Bài này', 'Bài cũ của tác giả', 'Văn AI', 'Luận văn HUST', 'Tạp chí YHVN'], [[z['mau'], vn(z['mat_do']), vn(w['mat_do']) if w else KAD, vn(z['ai']), vn(z['hust']), vn(z['yvan'])] for z, w in zip(k['cau_truc'], cu)] +
             [['Độ biến thiên độ dài câu (CV trung vị)', vn(k['ho_so']['cv_cau_trung_vi']), vn(dc['ho_so']['cv_cau_trung_vi']) if dc else KAD, '0,22', '0,42', '0,59']], [5.2, 2, 2.6, 2, 2.1, 2.1])
@@ -160,7 +162,7 @@ class BaoCao:
         # 7
         self.h1(7); self.h2('7.1. Người đọc độc lập')
         self.bang(['Người đọc', 'Chức danh, đơn vị', 'Ngày đọc', 'Mức', 'Lý do giữ, nâng hoặc hạ mức', 'Độc lập'], [[z['ten'] or 'Chưa ghi', z['vai_tro'], z['ngay'] or 'Chưa ghi', str(z['muc']), z['ly_do'] or 'Chưa ghi', 'Có cam kết' if z['doc_lap'] else 'Chưa cam kết'] for z in x['nguoi_doc']], [3, 3, 2.2, 1.2, 4.8, 1.8], trong='Chưa thực hiện')
-        self.doan('Từ mức 2 trở lên phải có ít nhất hai người đọc độc lập trước khi xuất báo cáo chính thức.', nghieng=True, co=10.5)
+        self.doan('Báo cáo chính thức cần ít nhất hai người đọc độc lập khi có mức từ 2 trở lên, có câu giống lời chatbot hoặc câu lệnh, hoặc có vi phạm liêm chính đã xác minh. Hai người lệch nhau từ 2 mức thì cần người thứ ba.', nghieng=True, co=10.5)
         self.h2('7.2. Phát hiện khi đọc bằng mắt'); self.doan('Trạng thái: ' + ('đã đọc thẩm định bằng mắt.' if self.da_doc else 'Chưa thực hiện bước đọc thẩm định chuyên gia.'), True)
         self.bang(['Vị trí', 'Trích dẫn', 'Dấu vết', 'Mức độ', 'Cách giải thích khác'], [[z['vi_tri'], z['trich'], z['dau_vet'], z['muc_do'], z['giai_thich_khac']] for z in x['phat_hien']], [2.5, 4.8, 3.5, 1.7, 3.5], trong=KHONG if self.da_doc else 'Chưa thực hiện')
         # 8
@@ -172,10 +174,13 @@ class BaoCao:
         for z in x['cau_hoi'] or self.cau_hoi(): self.doan(z, st='List Number')
         mc = {z['loai'].strip().lower(): z['trang_thai'] for z in x['minh_chung']}; ds = [[t, mc.pop(t.lower(), 'Chưa yêu cầu')] for t in MINH_CHUNG] + [[z['loai'], z['trang_thai']] for z in x['minh_chung'] if z['loai'].strip().lower() in mc]
         self.bang(['Minh chứng cần đối chiếu', 'Trạng thái'], ds, [11, 5])
+        gt = x['giai_trinh']; self.h2('9.1. Giải trình của tác giả, giao báo cáo và quyền khiếu nại')
+        self.bang(['Nội dung', 'Ghi nhận'], [['Tình trạng giải trình', gt['trang_thai'] + (f" (ngày {gt['ngay']})" if gt['ngay'] else '')], ['Lời giải trình của tác giả', gt['noi_dung']], ['Người đọc xét giải trình', gt['y_kien_nguoi_doc']], ['Ngày giao báo cáo cho tác giả', gt['ngay_giao']], ['Hạn và nơi nhận khiếu nại', gt['han_khieu_nai']], ['Tác giả ký nhận (không có nghĩa là đồng ý với nội dung)', '']], [5.5, 10.5])
+        self.doan('Tác giả được đọc báo cáo này, được trả lời từng phát hiện và nộp minh chứng trước khi hội đồng quyết định; được khiếu nại theo quy định của cơ sở đào tạo.', nghieng=True, co=10.5)
         # 10
         self.h1(10); r = k['trich_dan']; self.h2('10.1. Hạng mục chưa xác minh và việc tiếp theo')
         ds = ([['Tra tài liệu tham khảo trên mạng', 'Chưa thực hiện — chạy ngoại tuyến']] if not k.get('tra_mang') else []) + ([[f"{k['tltk_chua_tra']} tài liệu chưa tra", f"Vượt giới hạn {k['tltk_gioi_han']} tài liệu mỗi lần"]] if k.get('tltk_chua_tra') else []) + ([['Đối chiếu bài cũ của tác giả', 'Chưa thực hiện — chưa có bài cũ']] if not dc else []) + \
-             ([['Đối chiếu báo cáo trùng lặp', 'Chưa cung cấp báo cáo trùng lặp']] if 'trung_lap' not in k else []) + ([['Đọc thẩm định bằng mắt', 'Chưa thực hiện']] if not self.da_doc else []) + ([['Quy định nội bộ về dùng AI', 'Chưa cung cấp']] if hc['quy_dinh_ap_dung'].startswith('Chưa') else []) + ([['Dấu vết trong tệp', 'Tệp không phải .docx: không quét được chữ ẩn, metadata, hình ảnh']] if not docx else []) + [[z, 'Người đọc ghi'] for z in x['chua_xac_minh']] + [[z[0].upper() + z[1:], 'Điều kiện của báo cáo chính thức'] for z in (z.split(' chưa xét: ')[0] + ' chưa xét (xem mục 8)' if ' chưa xét: ' in z else z for z in self.thieu)]
+             ([['Đối chiếu báo cáo trùng lặp', 'Chưa cung cấp báo cáo trùng lặp']] if 'trung_lap' not in k else []) + ([['Đọc thẩm định bằng mắt', 'Chưa thực hiện']] if not self.da_doc else []) + ([['Quy định nội bộ về dùng AI', 'Chưa cung cấp']] if hc['quy_dinh_ap_dung'].startswith('Chưa') else []) + ([['Dấu vết trong tệp', 'Tệp không phải .docx: không quét được chữ ẩn, metadata, hình ảnh']] if not docx else []) + [['Chữ nằm trong hình', f"Công cụ không đọc chữ trong hình ({kt['so_anh']} hình); người đọc mở xem từng hình" if kt.get('so_anh') else 'Không có hình nhúng' if kt.get('so_anh') == 0 else 'Công cụ không đọc chữ trong hình; người đọc mở xem từng hình']] + [[z, 'Người đọc ghi'] for z in x['chua_xac_minh']] + [[z[0].upper() + z[1:], 'Điều kiện của báo cáo chính thức'] for z in (z.split(' chưa xét: ')[0] + ' chưa xét (xem mục 8)' if ' chưa xét: ' in z else z for z in self.thieu)]
         self.bang(['Hạng mục chưa xác minh', 'Lý do'], ds, [7, 9])
         self.bang(['Việc cần làm', 'Người phụ trách', 'Thời hạn'], [[z['viec'], z['ai'], z['han']] for z in x['viec_tiep']], [9, 4, 3], trong='Chưa thực hiện — người đọc chưa lập kiến nghị')
         self.h2('10.2. Giới hạn và độ tin cậy')
@@ -183,8 +188,9 @@ class BaoCao:
         self.bang(['Nội dung', 'Số đo và cách hiểu'], [[a, b.replace('{nganh}', ng)] for a, b in CAN_CU_CI], [4, 12])
         for z in GIOI_HAN: self.doan(z, st='List Bullet')
         self.h2('10.3. Chuỗi giám sát và lưu giữ dữ liệu')
-        self.bang(['Thông tin', 'Giá trị'], [['Phiên bản skill', f"v{gs['phien_ban']}; mã băm bộ script {gs['bam_script'][:16]}"], ['SHA-256 mô hình điểm máy', gs['bam_mo_hinh']], ['SHA-256 tệp gốc', gs['bam_tep_goc']], ['Người chạy', gs['nguoi_chay']], ['Thời điểm chạy', gs['thoi_diem']], ['Thời điểm lập báo cáo', GS.luc()], ['Tùy chọn khi chạy', '; '.join(f'{a} = {b}' for a, b in gs['tuy_chon'].items())], ['SHA-256 ket_qua.json', self.bam_kq],
+        self.bang(['Thông tin', 'Giá trị'], [['Phiên bản skill', f"v{gs['phien_ban']}"], ['SHA-256 bộ script', gs['bam_script']], ['SHA-256 tài liệu hướng dẫn của skill', gs.get('bam_tai_lieu') or 'Chưa ghi'], ['SHA-256 mô hình điểm máy', gs['bam_mo_hinh']], ['SHA-256 tệp gốc', gs['bam_tep_goc']], ['Người chạy', gs['nguoi_chay']], ['Thời điểm chạy', gs['thoi_diem']], ['Thời điểm lập báo cáo', GS.luc()], ['Tùy chọn khi chạy', '; '.join(f'{a} = {b}' for a, b in gs['tuy_chon'].items())], ['SHA-256 ket_qua.json', self.bam_kq], ['Mã dòng cuối của nhật ký trước khi lập báo cáo', self.ma_nk or 'Chưa ghi'],
             ['Hạn lưu ket_qua.json', f"Xóa trước {gs['xoa_truoc']} ({gs['luu_ngay']} ngày), trừ khi đang có khiếu nại; tệp chứa nguyên văn nhiều đoạn luận văn"], ['Quyền truy cập', dl['quyen_truy_cap']]], [4.5, 11.5])
+        self.doan('Giới hạn của chuỗi giám sát: mã băm phát hiện việc sửa, xóa, cắt bớt sau khi chạy, nhưng không có khóa bí mật hay chữ ký số. Người có quyền ghi vào thư mục vẫn có thể dựng lại toàn bộ nhật ký. Muốn dùng làm chứng cứ, chép mã dòng cuối ở bảng trên vào biên bản có chữ ký tay, hoặc ký số có dấu thời gian.', nghieng=True, co=10.5)
         t = self.g.add_table(rows=1, cols=3); t.autofit = False
         for c, (a, b) in zip(t.rows[0].cells, (('NGƯỜI LẬP BÁO CÁO', x['ky']['nguoi_lap']), ('PHẢN BIỆN / THẨM ĐỊNH VIÊN', x['ky']['phan_bien']), ('CHỦ TỊCH HỘI ĐỒNG HOẶC TRƯỞNG ĐƠN VỊ', x['ky']['chu_tich']))):
             c.width = Cm(5.33); q = c.paragraphs[0]; q.alignment = CAN.CENTER; s = q.add_run(a); s.bold = True; s.font.size = Pt(10.5)
@@ -215,7 +221,7 @@ class BaoCao:
             ['Đánh số theo thứ tự xuất hiện', KAD if r['theo_thu_tu_xuat_hien'] is None else 'Có' if r['theo_thu_tu_xuat_hien'] else 'Không (hợp lệ nếu trường quy định xếp theo tên tác giả)'], ['Cảnh báo khi đọc danh mục', r.get('canh_bao') or KHONG]], [6.5, 9.5])
         self.h2('5.2. Tra cứu Crossref, PubMed'); co = k.get('tra_mang'); t = k.get('tltk', []); c = collections.Counter(z['kq'] for z in t); g = lambda *a: sum(c[z] for z in a) if co else 'Chưa thực hiện'
         self.bang(['Kết quả tra', 'Số tài liệu'], [['Tìm thấy, khớp', g('Khớp', 'Khớp (theo tên bài)')], ['Bài thật nhưng lệch tác giả, năm hoặc DOI', g('Có bài thật, sai chi tiết')], ['DOI hoặc PMID trỏ tới bài khác, không tồn tại', g('DOI trỏ tới bài khác', 'PMID trỏ tới bài khác', 'DOI không có trong Crossref')], ['Không tìm thấy, cần tra tay', g('Không tìm thấy, cần tra tay')], ['Bài đã bị rút (retracted)', sum(bool(z.get('rut')) for z in t) if co else 'Chưa thực hiện'],
-            ['Tài liệu tiếng Việt, phải tra tay', g('Tài liệu tiếng Việt: tra tay')], ['Lỗi mạng, chưa tra được', g('Lỗi mạng, chưa tra')], ['Chưa tra vì vượt giới hạn', k.get('tltk_chua_tra', 0) if co else 'Chưa thực hiện']], [11, 5])
+            ['Tài liệu tiếng Việt, phải tra tay', g('Tài liệu tiếng Việt: tra tay')], ['Giữ lại trên máy vì có thể chứa thông tin cá nhân hoặc không có dáng tài liệu, tra tay', g('Không gửi lên mạng, tra tay')], ['Lỗi mạng, chưa tra được', g('Lỗi mạng, chưa tra')], ['Chưa tra vì vượt giới hạn', k.get('tltk_chua_tra', 0) if co else 'Chưa thực hiện']], [11, 5])
         lo = sorted([z for z in t if (not z['kq'].startswith('Khớp') and 'tiếng Việt' not in z['kq']) or z.get('rut')], key=lambda z: (not z.get('rut'), z['so'])); nd = lambda z, n: z['kq'] + (': ' + rut(z['ten_that'], n) if z.get('ten_that') else '') + ('. ' + z['ghi_chu'] if z.get('ghi_chu') else '')
         self.bang(['Số', 'Tài liệu ghi trong luận văn', 'Kết quả tra'], [[z['so'], rut(z['dong'], 200), nd(z, 130)] for z in lo], [1.2, 8.3, 6.5], 20, '5.2', trong=KHONG if co else '—' , day_du=[(f"tài liệu {z['so']}", f"{z['dong']} → {nd(z, 250)}") for z in lo])
         self.h2('5.3. Đối chiếu chéo với báo cáo trùng lặp (Turnitin, DoIT)'); tl = k.get('trung_lap'); ch = 'Chưa cung cấp báo cáo trùng lặp'; p = lambda z: (vn(float(tl[z])) + '%' if tl.get(z) is not None else 'Không có trong báo cáo') if tl else ch
@@ -235,24 +241,45 @@ class BaoCao:
     def cau_hoi(self):
         k = self.k; o = []; s = k['so_lieu']
         for z in sorted([z for z in k['doan_do'] if z['muc'] in ('vừa', 'nghiêm') or z['nghi_tc']], key=lambda z: -z['diem'])[:3]: o.append(f"{z['chuong']}, đoạn {z['tu']}-{z['den']} (\"{rut(z['trich'], 90)}\"): đoạn này muốn nói điều gì, dựa vào kết quả hay nguồn nào? Mời nói lại bằng lời của mình.")
-        if any('Dấu vết trực tiếp' == z or 'Thao túng' in z for z in k['tong_hop']['nhom']): o.append('Mục 2 ghi nhận dấu vết trong tệp. Các chỗ đó từ đâu ra, đã dùng công cụ nào, cho phần nào?')
+        if any(z.startswith(('Dấu vết', 'Thao túng', 'Câu giống', 'Chữ ẩn', 'Trích dẫn AI')) for z in k['tong_hop']['nhom']): o.append('Mục 2 ghi nhận dấu vết trong tệp. Các chỗ đó từ đâu ra, đã dùng công cụ nào, cho phần nào?')
         for z in [z for z in k.get('tltk', []) if z['kq'].startswith(('Không tìm', 'DOI', 'PMID'))][:2]: o.append(f"Tài liệu số {z['so']} (\"{rut(z['dong'], 90)}\"): đọc ở đâu, có toàn văn không?")
         for z in s['ktc_p']['lech'][:1]: o.append(f"{z['vi_tri']}: \"{z['trich']}\". Phép kiểm nào cho giá trị p này? Mở số liệu gốc chạy lại được không?")
         for z in s['phan_tram']['sai'][:1]: o.append(f"{z['vi_tri']}: \"{z['trich']}\" tính lại ra {vn(float(z['dung']))}%. Mẫu số đúng là bao nhiêu?")
         n = next(iter(s['co_mau_khai']), None) or next(iter(s['co_mau']), None)
         return o + [(f'Cỡ mẫu {n}: ' if n else 'Cỡ mẫu: ') + 'ai thu thập số liệu, ở đâu, bao nhiêu phiếu bị loại và vì sao?', 'Chọn một bảng ở chương Kết quả: mở tệp số liệu gốc và chạy lại bảng đó.', 'Anh/chị có dùng AI, dịch máy, công cụ sửa câu chữ không? Ở phần nào, dùng ra sao, đã khai báo chưa?']
 
-def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False):
+_KHUON = {'tep': str, 'sha256': str, 'phien_ban': str, 'giam_sat': dict, 'ky_thuat': dict, 'truc_tiep': list, 'ky_tu': dict, 'doan_do': list, 'may': dict, 'cau_truc': list, 'cum': list, 'ho_so': dict, 'theo_chuong': dict, 'so_lieu': dict, 'trich_dan': dict, 'tong_hop': dict}
+_CON = {'tong_hop': {'muc': int, 'ten': str, 'nhom': dict, 'sau_nhom': list, 'canh_bao_so_lieu': list}, 'giam_sat': {'nguoi_chay': str, 'thoi_diem': str, 'bam_script': str, 'bam_mo_hinh': str, 'bam_tep_goc': str, 'xoa_truoc': str}, 'may': {'so_doan': int, 'vuot': dict, 'ty_le': dict}, 'ky_tu': {'an': list, 'gia_dang': list, 'khoang_trang': dict}, 'so_lieu': {'phan_tram': dict, 'ktc_p': dict, 'bang': dict, 'tong_phan_tram': dict}}
+def kiem_khuon(k):
+    """Danh sách chỗ thiếu hoặc sai kiểu trong ket_qua.json; rỗng là đọc được."""
+    if not isinstance(k, dict): return ['tệp không phải một đối tượng JSON']
+    o = [f'{a}: ' + ('thiếu' if a not in k else f'phải là {t.__name__}, đang là {type(k[a]).__name__}') for a, t in _KHUON.items() if not isinstance(k.get(a), t)]
+    return o + [f'{a}.{b}: thiếu hoặc sai kiểu' for a, v in _CON.items() if isinstance(k.get(a), dict) for b, t in v.items() if not isinstance(k[a].get(b), t)]
+
+def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False, tep_goc=None):
     try: k = json.loads(pathlib.Path(kq).read_text(encoding='utf-8'))
     except (OSError, ValueError) as e: raise SystemExit(f'Không đọc được {kq}: chạy phan_tich.py trước, hoặc kiểm lại đường dẫn. ({type(e).__name__})')
-    if 'giam_sat' not in k: raise SystemExit(f"ket_qua.json do bản {k.get('phien_ban', 'cũ')} tạo, chưa có chuỗi giám sát; chạy lại phan_tich.py bản {GS.PHIEN_BAN} rồi lập báo cáo.")
+    if isinstance(k, dict) and 'giam_sat' not in k: raise SystemExit(f"ket_qua.json do bản {k.get('phien_ban', 'cũ')} tạo, chưa có chuỗi giám sát; chạy lại phan_tich.py bản {GS.PHIEN_BAN} rồi lập báo cáo.")
+    loi = kiem_khuon(k)
+    if loi: raise SystemExit('ket_qua.json hỏng hoặc bị sửa tay, chạy lại phan_tich.py:\n  - ' + '\n  - '.join(loi[:8]))
+    thu_muc = os.path.dirname(os.path.abspath(kq)); nk, loi_nk = GS.kiem_nhat_ky(thu_muc)
+    if loi_nk and any(os.path.exists(os.path.join(thu_muc, z)) for z in (GS.TEN_NK, GS.TEN_CHOT)): raise SystemExit('Nhật ký giám sát không dùng được: ' + '; '.join(loi_nk) + '. Chạy lại phan_tich.py vào một thư mục mới (--ra).')
     x, da_doc, nhac = N.nap(nx); [print('nhắc:', z, file=sys.stderr) for z in nhac]
-    thieu = KS.thieu_chinh_thuc(k, x, da_doc, BAO_OAN, GS.kiem(kq))
+    thieu = KS.thieu_chinh_thuc(k, x, da_doc, BAO_OAN, GS.kiem(kq, tep_goc, ca_bao_cao=False), GS.ngay_dau(kq))
     cam = [z for z in thieu if 'cách viết bị cấm' in z]
     if cam: raise SystemExit('Không xuất báo cáo, kể cả bản sơ bộ, khi lời văn có câu kết tội hoặc phần trăm AI:\n  - ' + '\n  - '.join(cam))
     if chinh_thuc and thieu: raise SystemExit('CHƯA ĐỦ ĐIỀU KIỆN xuất báo cáo chính thức:\n  - ' + '\n  - '.join(thieu) + '\nBỏ --chinh-thuc để ra bản sơ bộ.')
-    b = GS.bam(kq); BaoCao(k, x, da_doc, chinh_thuc, thieu, b).lap().save(ra)
-    GS.ghi(os.path.dirname(os.path.abspath(kq)), 'bao_cao_chinh_thuc' if chinh_thuc else 'bao_cao_so_bo', bam_ket_qua=b, bam_nhan_xet=GS.bam(nx) if nx else '', tep_bao_cao=os.path.basename(ra), bam_bao_cao=GS.bam(ra)); return ra
+    if not KS.phap_ly(x)[0]: x = KS.giu_dieu_khoan(x)
+    b = GS.bam(kq); ra = str(ra); cha = os.path.dirname(os.path.abspath(ra))
+    if not ra.lower().endswith('.docx'): raise SystemExit(f'Tên báo cáo phải có đuôi .docx: {ra}')
+    if not os.path.isdir(cha): GS.thu_muc_rieng(cha)
+    try: v = BaoCao(k, x, da_doc, chinh_thuc, thieu, b, nk[-1]['ma'] if nk else '').lap()
+    except (KeyError, TypeError, IndexError, AttributeError, ValueError) as e: raise SystemExit(f'ket_qua.json thiếu dữ liệu để lập báo cáo ({type(e).__name__}: {e}); chạy lại phan_tich.py.')
+    try: v.save(ra)
+    except OSError as e: raise SystemExit(f'Không ghi được {ra}: {e.strerror}. Đóng tệp nếu đang mở trong Word, kiểm quyền ghi.')
+    GS.rieng(ra)
+    if nx: GS.rieng(nx)
+    GS.ghi(thu_muc, 'bao_cao_chinh_thuc' if chinh_thuc else 'bao_cao_so_bo', bam_ket_qua=b, bam_nhan_xet=GS.bam(nx) if nx else '', duong_dan_nhan_xet=os.path.abspath(nx) if nx else '', tep_bao_cao=os.path.basename(ra), duong_dan_bao_cao=os.path.abspath(ra), bam_bao_cao=GS.bam(ra)); return ra
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('kq'); p.add_argument('nx', nargs='?'); p.add_argument('-o', default='Bao_cao.docx'); p.add_argument('--chinh-thuc', action='store_true', help='chỉ xuất khi đủ điều kiện'); a = p.parse_args(); print(lap(a.kq, a.nx, a.o, a.chinh_thuc))
+    p = argparse.ArgumentParser(); p.add_argument('kq'); p.add_argument('nx', nargs='?'); p.add_argument('-o', default='Bao_cao.docx'); p.add_argument('--chinh-thuc', action='store_true', help='chỉ xuất khi đủ điều kiện'); p.add_argument('--tep-goc', help='đường dẫn tệp luận văn gốc, nếu đã chuyển chỗ sau khi chạy'); a = p.parse_args(); print(lap(a.kq, a.nx, a.o, a.chinh_thuc, a.tep_goc))

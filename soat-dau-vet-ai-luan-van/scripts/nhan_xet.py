@@ -3,6 +3,8 @@
   python3 nhan_xet.py nhan_xet.json            kiểm, in lỗi và cảnh báo
   python3 nhan_xet.py --mau nhan_xet.json      tạo tệp trống đủ trường để điền"""
 import pathlib, json, os, sys, copy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import giam_sat as GS
 for _s in (sys.stdout, sys.stderr):  # cửa sổ lệnh Windows mặc định không in được tiếng Việt
     if hasattr(_s, 'reconfigure'): _s.reconfigure(encoding='utf-8', errors='replace')
 SCHEMA = json.loads(pathlib.Path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'nhan_xet.schema.json')).read_text(encoding='utf-8'))
@@ -53,7 +55,7 @@ if __name__ == '__main__':
     if not a or a[0] in ('-h', '--help'): print(__doc__); sys.exit(0 if a else 2)
     if len(a) == 2 and a[0] == '--mau':
         if os.path.exists(a[1]): raise SystemExit(f'{a[1]} đã có, không ghi đè.')
-        r = nap()[0]; r.pop('phat_hien'); pathlib.Path(a[1]).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8'); print('Đã tạo', a[1], '(chưa có phat_hien: thêm vào sau khi đã đọc bằng mắt)')
+        r = nap()[0]; r.pop('phat_hien'); pathlib.Path(a[1]).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8'); GS.rieng(a[1]); print('Đã tạo', a[1], '(chưa có phat_hien: thêm vào sau khi đã đọc bằng mắt)')
     elif len(a) == 1:
         r, doc, nhac = nap(a[0]); print('Hợp lệ.', 'Có' if doc else 'Chưa có', 'phần đọc bằng mắt.'); [print('  nhắc:', z) for z in nhac]
     else: raise SystemExit(__doc__)
