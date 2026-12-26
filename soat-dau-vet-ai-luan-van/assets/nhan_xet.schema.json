@@ -1,0 +1,476 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "nhan_xet.json: phần người đọc điền cho báo cáo soát dấu vết AI",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [],
+ "properties": {
+  "hanh_chinh": {
+   "type": "object",
+   "additionalProperties": false,
+   "default": {},
+   "properties": {
+    "co_quan": {
+     "type": "string",
+     "default": "[Tên cơ quan / Hội đồng]",
+     "description": "Tên cơ quan hoặc hội đồng"
+    },
+    "ma_ho_so": {
+     "type": "string",
+     "default": "Chưa cấp",
+     "description": "Mã hồ sơ do đơn vị cấp"
+    },
+    "de_tai": {
+     "type": "string",
+     "default": "Chưa cung cấp",
+     "description": "Tên đề tài; trống thì dùng tên tệp"
+    },
+    "tac_gia": {
+     "type": "string",
+     "default": "Chưa cung cấp",
+     "description": "Học viên/tác giả, hoặc mã ẩn danh"
+    },
+    "co_so_dao_tao": {
+     "type": "string",
+     "default": "Chưa cung cấp",
+     "description": "Cơ sở đào tạo"
+    },
+    "quy_dinh_ap_dung": {
+     "type": "string",
+     "default": "Chưa cung cấp quy định nội bộ",
+     "description": "Quy định nội bộ về dùng AI: số, ngày"
+    },
+    "bac_dao_tao": {
+     "type": "string",
+     "default": "Chưa cung cấp",
+     "description": "Thạc sĩ, tiến sĩ, chuyên khoa I, chuyên khoa II, đại học…"
+    },
+    "ngay_lap": {
+     "type": "string",
+     "default": "",
+     "description": "dd/mm/yyyy; trống thì lấy ngày chạy"
+    },
+    "nganh": {
+     "type": "string",
+     "enum": [
+      "Y khoa, sức khỏe",
+      "Ngành khác",
+      "Chưa ghi"
+     ],
+     "default": "Chưa ghi",
+     "description": "Hiệu chuẩn hiện có chỉ chắc cho y khoa"
+    },
+    "hieu_chuan_lai": {
+     "type": "string",
+     "default": "Chưa hiệu chuẩn lại",
+     "description": "Ngành khác: đã hiệu chuẩn lại thế nào, trên bao nhiêu quyển, ngày"
+    }
+   }
+  },
+  "muc_cuoi": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "enum": [
+    null,
+    0,
+    1,
+    2,
+    3
+   ],
+   "default": null,
+   "description": "Mức cuối cùng sau khi người đọc xem lại; trống = giữ mức sơ bộ"
+  },
+  "ly_do_muc": {
+   "type": "string",
+   "default": "Chưa ghi lý do — phải bổ sung trước khi ký",
+   "description": "Bắt buộc khi mức cuối khác mức sơ bộ"
+  },
+  "ket_luan": {
+   "type": "string",
+   "default": "Chưa thực hiện — chưa có nhận xét của người đọc",
+   "description": "Một đến ba câu kết luận của người đọc"
+  },
+  "ma_tran_ai": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ma",
+     "trang_thai"
+    ],
+    "properties": {
+     "ma": {
+      "type": "integer",
+      "enum": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "description": "Số thứ tự dòng trong ma trận"
+     },
+     "trang_thai": {
+      "type": "string",
+      "default": "",
+      "description": "Ghi đè trạng thái tự động"
+     }
+    }
+   },
+   "default": [],
+   "description": "Đối chiếu ma trận 3 tầng với quy định của cơ sở"
+  },
+  "phat_hien": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "vi_tri",
+     "trich",
+     "dau_vet"
+    ],
+    "properties": {
+     "vi_tri": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Đoạn, trang"
+     },
+     "trich": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Trích nguyên văn ngắn"
+     },
+     "dau_vet": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Dấu vết thấy được"
+     },
+     "muc_do": {
+      "type": "string",
+      "enum": [
+       "nhẹ",
+       "vừa",
+       "nặng",
+       "Chưa ghi"
+      ],
+      "default": "Chưa ghi",
+      "description": "Mức độ"
+     },
+     "giai_thich_khac": {
+      "type": "string",
+      "default": "Chưa xét",
+      "description": "Cách giải thích khác"
+     }
+    }
+   },
+   "default": [],
+   "description": "Phát hiện khi đọc bằng mắt; có trường này (kể cả rỗng) nghĩa là đã đọc"
+  },
+  "giai_thich": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tinh_huong",
+     "trang_thai"
+    ],
+    "properties": {
+     "tinh_huong": {
+      "type": "string",
+      "default": "",
+      "description": "Tên tình huống như trong bảng mục 8, hoặc tình huống khác"
+     },
+     "trang_thai": {
+      "type": "string",
+      "enum": [
+       "Đã xét",
+       "Loại trừ",
+       "Không áp dụng",
+       "Chưa xét"
+      ],
+      "default": "Chưa xét",
+      "description": "Trạng thái"
+     },
+     "ghi_chu": {
+      "type": "string",
+      "default": "",
+      "description": "Căn cứ"
+     }
+    }
+   },
+   "default": [],
+   "description": "Các tình huống dễ báo oan"
+  },
+  "cau_hoi": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "default": [],
+   "description": "Câu hỏi vấn đáp, mỗi câu gắn một đoạn hoặc con số"
+  },
+  "minh_chung": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "loai",
+     "trang_thai"
+    ],
+    "properties": {
+     "loai": {
+      "type": "string",
+      "default": "",
+      "description": "Tên minh chứng như trong bảng mục 9"
+     },
+     "trang_thai": {
+      "type": "string",
+      "default": "Chưa yêu cầu",
+      "description": "Đã nhận, đã đối chiếu…"
+     }
+    }
+   },
+   "default": [],
+   "description": "Minh chứng đã nhận"
+  },
+  "chua_xac_minh": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "default": [],
+   "description": "Việc chưa xác minh được, ngoài các mục máy tự liệt kê"
+  },
+  "viec_tiep": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "viec"
+    ],
+    "properties": {
+     "viec": {
+      "type": "string",
+      "default": "",
+      "description": "Việc cần làm"
+     },
+     "ai": {
+      "type": "string",
+      "default": "Chưa phân công",
+      "description": "Người phụ trách"
+     },
+     "han": {
+      "type": "string",
+      "default": "Chưa định",
+      "description": "Thời hạn"
+     }
+    }
+   },
+   "default": [],
+   "description": "Việc tiếp theo"
+  },
+  "ky": {
+   "type": "object",
+   "additionalProperties": false,
+   "default": {},
+   "properties": {
+    "nguoi_lap": {
+     "type": "string",
+     "default": "",
+     "description": "Người lập báo cáo"
+    },
+    "phan_bien": {
+     "type": "string",
+     "default": "",
+     "description": "Phản biện, thẩm định viên"
+    },
+    "chu_tich": {
+     "type": "string",
+     "default": "",
+     "description": "Chủ tịch hội đồng hoặc trưởng đơn vị"
+    }
+   }
+  },
+  "phap_ly": {
+   "type": "object",
+   "additionalProperties": false,
+   "default": {},
+   "properties": {
+    "doi_chieu_cong_bao": {
+     "type": "string",
+     "default": "",
+     "description": "Ngày NGƯỜI đối chiếu bản Công báo, dd/mm/yyyy"
+    },
+    "quy_dinh_noi_bo": {
+     "type": "string",
+     "default": "",
+     "description": "Ngày của quy định nội bộ đã đối chiếu, dd/mm/yyyy"
+    },
+    "nguoi_doi_chieu": {
+     "type": "string",
+     "default": "Chưa ghi",
+     "description": "Người đối chiếu"
+    },
+    "dieu_khoan_dan": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "default": [],
+     "description": "Điều khoản muốn dẫn; chỉ in ra khi đủ hai ngày trên"
+    }
+   }
+  },
+  "du_lieu": {
+   "type": "object",
+   "additionalProperties": false,
+   "default": {},
+   "properties": {
+    "ai_dam_may": {
+     "type": "string",
+     "enum": [
+      "Không",
+      "Có",
+      "Chưa ghi"
+     ],
+     "default": "Chưa ghi",
+     "description": "Có đưa nội dung luận văn cho AI đám mây đọc không, kể cả trợ lý AI đang dùng"
+    },
+    "an_danh_hoan_toan": {
+     "type": "boolean",
+     "default": false,
+     "description": "Đã bỏ mọi thông tin định danh của tác giả và người bệnh"
+    },
+    "van_ban_cho_phep": {
+     "type": "string",
+     "default": "",
+     "description": "Số, ngày, đơn vị ký văn bản cho phép"
+    },
+    "quyen_truy_cap": {
+     "type": "string",
+     "default": "Người chạy, người đọc độc lập, chủ tịch và thư ký hội đồng",
+     "description": "Ai được mở ket_qua.json và báo cáo"
+    }
+   }
+  },
+  "nguoi_doc": {
+   "type": "array",
+   "default": [],
+   "description": "Người đọc độc lập; mức từ 2 trở lên cần ít nhất hai người",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ten",
+     "ngay",
+     "muc",
+     "ly_do",
+     "doc_lap"
+    ],
+    "properties": {
+     "ten": {
+      "type": "string",
+      "default": "",
+      "description": "Họ tên"
+     },
+     "vai_tro": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Chức danh, đơn vị"
+     },
+     "ngay": {
+      "type": "string",
+      "default": "",
+      "description": "Ngày đọc, dd/mm/yyyy"
+     },
+     "muc": {
+      "type": "integer",
+      "enum": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "default": 0,
+      "description": "Mức người này chấm"
+     },
+     "ly_do": {
+      "type": "string",
+      "default": "",
+      "description": "Lý do giữ, nâng hoặc hạ mức"
+     },
+     "doc_lap": {
+      "type": "boolean",
+      "default": false,
+      "description": "Không hướng dẫn, không đồng tác giả; ghi mức trước khi biết mức của người kia"
+     }
+    }
+   }
+  },
+  "liem_chinh": {
+   "type": "array",
+   "default": [],
+   "description": "Kết luận B: ghi đè dòng máy sau khi người đã xác minh",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ma",
+     "trang_thai",
+     "can_cu",
+     "nguoi_xac_minh"
+    ],
+    "properties": {
+     "ma": {
+      "type": "integer",
+      "enum": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "default": 1,
+      "description": "Số dòng trong bảng 1.2"
+     },
+     "trang_thai": {
+      "type": "string",
+      "enum": [
+       "Đã xác minh có",
+       "Đã loại trừ",
+       "Có dấu hiệu, cần xác minh",
+       "Chưa kiểm"
+      ],
+      "default": "Chưa kiểm",
+      "description": "Trạng thái"
+     },
+     "can_cu": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Căn cứ: tài liệu nào, tra ở đâu, ngày"
+     },
+     "nguoi_xac_minh": {
+      "type": "string",
+      "default": "Chưa ghi",
+      "description": "Ai xác minh"
+     }
+    }
+   }
+  }
+ }
+}

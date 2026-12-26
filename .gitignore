@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# không bao giờ đưa luận văn hay kết quả soát lên kho
+ket_qua*.json
+nhat_ky.jsonl
+nhan_xet*.json
+*.docx
+*.pdf
+!soat-dau-vet-ai-luan-van/assets/nhan_xet.schema.json

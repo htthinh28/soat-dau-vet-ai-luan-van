@@ -1,0 +1,76 @@
+# Hiệu chuẩn, độ chính xác và nguồn
+
+## Mô hình điểm máy
+Hồi quy logistic trên cụm 1 đến 3 tiếng (6.593 cụm), chỉ giữ cụm có tần suất gần nhau (chênh không quá 5 lần) giữa năm nguồn văn người viết, để máy không học theo chủ đề. Đọc được từng cụm kéo điểm. Thuần Python, không cần GPU. Dựng ngày 25/12/2026, học lại ngày 26/12/2026 (bản 1.2).
+
+SHA-256 của `assets/mo_hinh.json.gz`: `c74facfb15ecb8f0a18e939e666b5a7f9b8226cd423b0cd6a226f205cf8f125a`. Báo cáo in lại mã này ở mục 10.3; khác mã là khác mô hình, các số dưới đây không còn áp dụng.
+
+**Dữ liệu**
+- Huấn luyện: phần tiếng Việt của FAIDSet (giấy phép MIT): 6.465 đoạn do GPT-4/4o, Gemini 2.x, DeepSeek V3/R1, Llama 3.x viết và 2.358 đoạn luận văn, tóm tắt bài báo do người viết. Đã loại đoạn người viết bị lỗi OCR, vì nếu để lại máy sẽ học "sai chính tả là người".
+- Người viết thêm vào từ bản 1.2: 7 số Tạp chí Y học Việt Nam (2018 đến 10/2022) và 22 luận văn, luận án y khoa trước ChatGPT. Ba nguồn người viết có trọng số bằng nhau.
+- Đặt ngưỡng: điểm chéo 5 phần theo từng luận văn (luận văn nào được chấm thì không có trong phần học), 9 số tạp chí khác, và phần kiểm định của FAIDSet.
+- Thử độc lập: 7 số tạp chí khác và 16 luận văn niêm phong.
+
+**Kết quả thử trên dữ liệu không dùng để huấn luyện** (đoạn khoảng 200 tiếng)
+
+| Ngưỡng | Báo oan, y văn (2.860 đoạn) | Báo oan, luận văn HUST (508) | Bắt được đoạn AI viết trọn (1.233) | Bắt được đoạn người viết, AI sửa (1.933) |
+|---|---|---|---|---|
+| Rộng (-0,39) | 0,49% | 6,50% | 99,11% | 19,50% |
+| Vừa (0,39) | 0,10% | 2,95% | 96,51% | 9,93% |
+| Nghiêm (0,97) | 0,00% | 1,57% | 95,13% | 5,48% |
+| Kênh trau chuốt (2,31) | 0,00% | 2,36% | 37,47% | 51,63% |
+| Vừa hoặc trau chuốt | 0,10% | 4,13% | 96,92% | 54,27% |
+
+Bài ngoài ngành y: báo oan ở nhóm HUST cao hơn bản 1.1 (ngưỡng vừa từ 1,6% lên 2,95%) vì ngưỡng đã chỉnh theo luận văn y khoa. Dùng cho ngành khác thì hiệu chuẩn lại.
+
+### Thử trên luận văn, luận án thật (bản 1.2)
+41 luận văn, luận án đủ quyển từ 6 cơ sở, tải ở trang công khai, bìa và ngày tạo tệp đều trước 12/2022: Học viện Y Dược học cổ truyền Việt Nam 20, Trường Đại học Y tế công cộng 8, Viện Sốt rét - Ký sinh trùng - Côn trùng Trung ương 6, Trường Đại học Y - Dược Huế 5, Trường Đại học Y - Dược Thái Nguyên 1, Viện Nghiên cứu Khoa học Y Dược lâm sàng 108 1. Không lưu tên tác giả. Chia ngẫu nhiên: 25 quyển để chỉnh, 16 quyển niêm phong, chỉ mở sau khi khóa mô hình và ngưỡng.
+
+| | Bản 1.1 | Bản 1.2 |
+|---|---|---|
+| 25 quyển để chỉnh: bị xếp mức 1 oan | 3 trên 24 quyển chạy được, 1 quyển làm sập chương trình | 0 trên 22 (chấm chéo); 3 quyển hỏng lớp chữ được báo riêng |
+| 16 quyển niêm phong: bị xếp mức 1 oan | 0 trên 15, 1 quyển làm sập chương trình | 0 trên 16 |
+| 16 quyển niêm phong: đoạn vượt ngưỡng vừa | 2,18% (1.974 đoạn) | 0,15% (1.977 đoạn) |
+| 16 quyển niêm phong: quyển cao nhất | 5,8% | 1,2% |
+
+Với 0 trên 16, khoảng tin cậy 95% của tỷ lệ báo oan theo quyển là 0 đến 20,6% (hai phía, Clopper-Pearson); cận trên một phía là 17,1%. Theo đoạn: 3/1.977, khoảng 0,03 đến 0,44%, thật ra rộng hơn vì các đoạn cùng quyển không độc lập. Chưa đủ để nói "không báo oan". Ba quyển báo oan ở bản 1.1 đều thuộc y tế công cộng: từ chuyên ngành như "nâng cao", "cộng đồng", "kiến thức" kéo điểm về phía AI.
+
+Thay một phần luận văn niêm phong bằng đoạn AI của FAIDSet: thay trọn chương Bàn luận bắt 15/15, trọn Tổng quan 16/16, nửa Bàn luận 15/15, khoảng 20% Bàn luận 12/15. Đoạn AI cùng nguồn với dữ liệu học nên các số này lạc quan.
+
+Kênh trau chuốt là mô hình thứ hai trên cùng bộ cụm từ, học từ 9.288 đoạn người viết được AI sửa so với 2.358 đoạn người viết; ngưỡng phải thỏa cùng lúc hai nhóm người viết (tối đa 2% ở mỗi nhóm khi đặt ngưỡng).
+
+Ba dòng sau đo ở bản 1.1, chưa đo lại:
+
+- Khi giấu hẳn một họ mô hình lúc huấn luyện, ngưỡng vừa bắt được: GPT 99%, DeepSeek 98%, Gemini 95%, Llama 81%.
+- 80 bài báo năm 2021 và 2022: 1 bài có từ 2 đoạn vượt ngưỡng vừa. Năm 2025: 14 trên 112 bài. Chiều tăng này phù hợp với việc AI được dùng nhiều hơn, nhưng không có nhãn để khẳng định cho từng bài.
+- Một luận văn thật năm 2006 (128 đoạn): 0 đoạn vượt ngưỡng vừa.
+
+**Đo lại ở bản 2.0 (26/12/2026).** Mô hình và ngưỡng điểm máy giữ nguyên bản 1.2. Đổi độ lệch chuẩn sang loại mẫu (n - 1) nên CV trung vị thành: văn AI 0,22; HUST 0,42; tạp chí 0,59; 38 luận văn y khoa 0,53 (thấp nhất 0,42). Mốc "nhịp câu đều" đổi từ 0,28 sang 0,30 theo cùng tỷ lệ. Trên 41 luận văn trước ChatGPT: 0 quyển bị xếp từ mức 1 (3 quyển hỏng lớp chữ báo riêng), 0 quyển dính quy tắc câu lệnh AI, trích AI làm nguồn hay dấu vết trực tiếp. Phép so khoảng tin cậy với p kiểm được 52 chỗ, 3 chỗ sát biên (cùng một câu lặp lại), 0 chỗ rõ. 68 tài liệu quốc tế trước đây bị bỏ qua vì có chữ Việt trong dòng nay được tra. **Chưa thử trên .docx luận văn thật:** 41 quyển đều là PDF, nên phần chữ ẩn, metadata ảnh, bảng cộng tỷ lệ mới chỉ thử trên tệp dựng sẵn.
+
+**Kết quả xấu phải nhớ** (mẫu nhỏ, văn do Claude viết 12/2026):
+- 8 đoạn luận văn y khoa viết trọn: bản 1.2 bắt được **1 đoạn** (bản 1.1 bắt 2). Đổi lấy ít báo oan hơn là nhạy kém hơn một chút với văn đời mới.
+- 6 đoạn y văn thật được trau chuốt lại: **0 đoạn** bị gắn cờ. Ở bản 1.1, điểm trau chuốt của cả 6 đoạn đều tăng so với bản gốc (từ 1,3 đến 3,0). Vì thế có bản nháp để so thì hơn hẳn chấm một mình bản cuối.
+
+Các con số 95 đến 97% và 52% ở bảng trên **không** áp dụng được cho mô hình mới hay văn đã sửa tay.
+
+**Chưa làm:** chưa có luận văn y khoa thật mà tác giả xác nhận đã dùng AI để đo tỷ lệ bỏ sót; phần người viết và phần AI trong FAIDSet có độ dài, mật độ số liệu khác nhau; các đoạn cùng một luận văn không độc lập nên sai số thật có thể rộng hơn.
+
+## Vì sao không dùng thẳng máy dò có sẵn
+VietAIDetector là bộ dò tiếng Việt mã nguồn mở, cần GPU từ 24 GB. Trên 1.000 đoạn học thuật do người viết, kết quả do chính nhóm tác giả công bố là báo oan 21,9% đến 31,1% ở các ngưỡng mặc định, dù xếp hạng rất tốt (AUROC 0,99). Có thể dùng làm ý kiến thứ hai nếu hiệu chuẩn lại ngưỡng.
+
+## Hiệu chuẩn lại cho đơn vị
+Nên làm trước khi dùng cho hội đồng: chạy `phan_tich.py` trên 20 đến 30 luận văn của chính trường, bảo vệ **trước 2023**. Lấy tỷ lệ đoạn vượt ngưỡng vừa cao nhất làm mốc nền; nếu cao hơn 4% thì nâng các mốc trong `tong_hop()` của `phan_tich.py`. Lặp lại mỗi năm và khi có họ mô hình mới.
+
+## Nguồn
+1. Kobak D, González-Márquez R, Horvát EÁ, Lause J. Delving into LLM-assisted writing in biomedical publications through excess vocabulary. Sci Adv. 04/07/2025;11(27):eadt3813. PMID 40601754. https://doi.org/10.1126/sciadv.adt3813. Phương pháp từ dư thừa; ước tính ít nhất 13,5% tóm tắt y sinh năm 2024 có qua LLM.
+2. Liang W, Yuksekgonul M, Mao Y, Wu E, Zou J. GPT detectors are biased against non-native English writers. Patterns. 14/07/2023;4(7):100779. PMID 37521038. https://doi.org/10.1016/j.patter.2023.100779
+3. Popkov AA, Barrett TS. AI vs academia: Experimental study on AI text detectors' accuracy in behavioral health academic writing. Account Res. 10/2025;32(7):1072-1088. PMID 38516933. https://doi.org/10.1080/08989621.2024.2331757. Máy dò miễn phí gắn trung vị 27,2% văn học thuật của người là AI.
+4. Erol G, Ergen A, Gülşen Erol B, và cs. Can we trust academic AI detective? Accuracy and limitations of AI-output detectors. Acta Neurochir (Wien). 07/08/2025;167(1):214. PMID 40773066. https://doi.org/10.1007/s00701-025-06622-4
+5. Jain A, Merchant Y. Evaluating the accuracy of ChatGPT-4 generated references in oral and maxillofacial surgery. Oral Maxillofac Surg. 21/03/2026;30(1). PMID 41862667. https://doi.org/10.1007/s10006-026-01550-8. 26,4% trong 500 tài liệu là bịa.
+6. Ozal Gunes B, Ertas G. Verifiability and bibliographic accuracy of artificial intelligence-generated references in orthodontic literature. J Orofac Orthop. 11/12/2026. PMID 43170950. https://doi.org/10.1007/s00056-026-00705-2. 15,0% trong 560 tài liệu là bịa; 45,6% DOI được cấp là sai.
+7. Deichsel A, Lucidi GA, Sezgin EA, và cs. Fabricated and unsupported citations in research. Knee Surg Sports Traumatol Arthrosc. 19/12/2026. PMID 43216144. https://doi.org/10.1002/ksa.70767. Ba câu hỏi: nguồn có tồn tại, có ủng hộ nhận định, có còn phù hợp để trích.
+8. Ta MN, và cs. FAID: Fine-Grained AI-Generated Text Detection Using Multi-Task Auxiliary and Multi-Level Contrastive Learning. arXiv:2505.14271 (dữ liệu FAIDSet, giấy phép MIT). https://huggingface.co/datasets/ngocminhta/FAIDSet
+9. VietAIDetector, arXiv:2608.25478; số liệu báo oan lấy từ `benchmarks/faidset_academic_3000/results/faidset_metrics.json`. https://github.com/trieuntu/VietAIDetector
+10. VietBinoculars, arXiv:2509.26189. Tác giả khuyên chỉ dùng để sàng lọc ban đầu. https://arxiv.org/abs/2509.26189
+
+Nguồn 8 đến 10 là bản thảo arXiv hoặc kho dữ liệu, chưa xác nhận tình trạng bình duyệt của từng bản. Khung ba phần (mẫu câu, thống kê, ký tự ẩn) gợi ý từ skill DetectAI của LifeOS (Daniel Miessler, MIT); mã và danh mục ở đây viết mới cho tiếng Việt.

@@ -1,0 +1,28 @@
+# Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
+
+Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện tại: **2.1**.
+
+> Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
+
+**Trạng thái: CHỜ THẨM ĐỊNH, chưa đưa vào sử dụng.**
+
+| Thư mục | Nội dung |
+|---|---|
+| `soat-dau-vet-ai-luan-van/` | Mã nguồn skill, bắt đầu từ `SKILL.md`; thay đổi ở `CHANGELOG.md` |
+| `goi/` | Gói `.skill` để cài hoặc gửi cho AI thẩm định |
+| `tham-dinh/` | Prompt thẩm định, thang điểm 24 mục, script tổng hợp điểm |
+
+## Hai cửa trước khi dùng
+1. **AI thẩm định:** ba AI của ba hãng khác nhau, không tính Anthropic; mỗi AI trên 95/100, không mục liệt. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
+2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. Qua thì mới dùng cho hội đồng.
+
+## Tự kiểm
+```bash
+pip install python-docx pypdf
+python3 soat-dau-vet-ai-luan-van/scripts/tu_kiem.py
+```
+
+**Không đưa luận văn, `ket_qua.json` hay báo cáo soát lên kho này.** `.gitignore` đã chặn các tệp đó.
+
+## Nguồn dữ liệu
+Mô hình điểm máy học từ phần tiếng Việt của FAIDSet (giấy phép MIT, https://huggingface.co/datasets/ngocminhta/FAIDSet), Tạp chí Y học Việt Nam và luận văn y khoa công khai trước 12/2022. Kho chỉ chứa trọng số theo cụm từ, không chứa văn bản gốc. Ý tưởng khung ba phần tham khảo skill DetectAI của LifeOS (Daniel Miessler, MIT). Kho này chưa chọn giấy phép.

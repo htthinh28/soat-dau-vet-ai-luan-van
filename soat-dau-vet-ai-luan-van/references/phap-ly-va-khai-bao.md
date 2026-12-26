@@ -1,0 +1,99 @@
+# Căn cứ và khai báo
+
+## Cổng pháp lý: đọc trước khi dẫn bất kỳ điều khoản nào
+**Tình trạng của tệp này: Chưa đủ điều kiện dẫn điều khoản.** Các điều, khoản dưới đây là ghi chú tra cứu nội bộ, đọc qua công cụ tóm tắt. Không chép vào báo cáo chính thức.
+
+Trước khi dẫn, một người có trách nhiệm phải:
+1. Mở bản đăng Công báo, đọc đúng điều, khoản, điểm; kiểm văn bản sửa đổi, thay thế và thời điểm áp dụng cho khóa học đó.
+2. Lấy quy định nội bộ của cơ sở về liêm chính và dùng AI đang có hiệu lực, ghi ngày.
+3. Điền `phap_ly` trong `nhan_xet.json`: `doi_chieu_cong_bao`, `quy_dinh_noi_bo` (dd/mm/yyyy), `nguoi_doi_chieu`, `dieu_khoan_dan`.
+
+Đủ thì báo cáo ghi: **"đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …"**. Thiếu một ngày thì báo cáo ghi **"Chưa đủ điều kiện dẫn điều khoản"** và script giữ lại, không in điều khoản.
+
+| Văn bản | Bản Công báo | Tình trạng đối chiếu của skill |
+|---|---|---|
+| Thông tư 49/2026/TT-BGDĐT | Số 421, ngày 20/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-49-2026-tt-bgddt-470007/66964.htm | Đã xác nhận số, ngày ban hành, ngày hiệu lực. **Chưa đọc được toàn văn bản Công báo** (tệp là ảnh quét) |
+| Thông tư 53/2026/TT-BGDĐT | Số 447, ngày 28/07/2026 | Đọc qua công cụ tóm tắt |
+| Thông tư 95/2026/TT-BGDĐT | Chưa tra số Công báo | Mới biết có sửa Thông tư 53 |
+
+## Thông tư 49/2026/TT-BGDĐT
+Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm tắt nội dung liên quan:
+
+- **Khoản 1 Điều 10:** dùng công nghệ, AI phải trung thực, minh bạch, phản ánh đúng năng lực, kiểm chứng và giải trình được. AI là công cụ hỗ trợ, không thay trách nhiệm học thuật.
+- **Khoản 2 Điều 10**, hành vi vi phạm: a) dùng công nghệ, AI để gian lận; b) đạo văn, dùng trái phép tài liệu, dữ liệu; c) giả mạo, làm sai lệch dữ liệu, kết quả; d) nhờ làm hộ, làm thay; **đ) không công bố hoặc công bố không đầy đủ việc dùng AI khi có yêu cầu theo quy định nội bộ và pháp luật**; e) hành vi khác theo quy định.
+- **Điểm a khoản 3 Điều 10:** cơ sở phải ban hành quy định nội bộ về liêm chính, trong đó có quy trình xử lý.
+- **Điểm e khoản 3 Điều 18:** quy định nội bộ phải có quy định hoặc bộ quy tắc ứng xử về dùng AI.
+
+**Hệ quả khi soát**
+1. Dùng AI không mặc nhiên là vi phạm. Tài liệu bịa, số liệu sai lệch thuộc điểm b, c; không khai báo chỉ thuộc điểm đ **khi có yêu cầu**. Phải xin quy định nội bộ của trường trước.
+2. Luận văn nộp trước 15/08/2026 xét theo quy định có hiệu lực khi đó.
+3. Điều 1 và Điều 2 nói chung về cơ sở giáo dục đại học, giáo dục nghề nghiệp, **không nêu đích danh** thạc sĩ, tiến sĩ, chuyên khoa I, II. Với đào tạo chuyên khoa, hỏi phòng Sau đại học quy định áp dụng, đừng tự suy.
+
+**Mức xác minh:** đã đọc qua công cụ tóm tắt trang có đủ 22 điều của Học viện Chính trị Công an nhân dân (hvctcand.bocongan.gov.vn) và LuatVietnam, hai nguồn khớp nhau, tra ngày 25/12/2026. **Chưa đối chiếu toàn văn bản Công báo và chưa kiểm văn bản sửa đổi sau đó.** Trước khi dẫn điều, khoản vào biên bản phải mở bản chính thức.
+
+## Quy chế đào tạo thạc sĩ, tiến sĩ: chọn đúng văn bản theo khóa
+**Thông tư 53/2026/TT-BGDĐT** (30/06/2026, Công báo số 447 ngày 28/07/2026) đã **thay thế** Thông tư 23/2021/TT-BGDĐT (thạc sĩ) và Thông tư 18/2021/TT-BGDĐT (tiến sĩ). Đã được sửa đổi một phần bởi Thông tư 95/2026/TT-BGDĐT (11/11/2026).
+
+| Người học | Quy chế áp dụng |
+|---|---|
+| Trúng tuyển theo thông báo trước ngày Thông tư 53 có hiệu lực (30/06/2026) và nhập học trước 01/01/2027 | Vẫn theo TT 23/2021 (thạc sĩ), TT 18/2021 (tiến sĩ), theo khoản 1 Điều 34 Quy chế kèm TT 53/2026 |
+| Khóa thông báo tuyển sinh từ 01/01/2027 | TT 53/2026 |
+| Thông báo tuyển sinh từ 30/06 đến 31/12/2026 | Văn bản đọc được chưa nêu rõ; hỏi phòng Sau đại học |
+| Chuyên khoa I, chuyên khoa II, bác sĩ nội trú | Không thuộc các thông tư trên; hỏi phòng Sau đại học |
+
+Quy chế kèm TT 53/2026 yêu cầu luận văn, luận án tuân thủ liêm chính học thuật và kiểm soát trùng lặp **theo quy định của cơ sở đào tạo** (Điều 13, 21, 23), xử lý khi có đạo văn, vi phạm liêm chính (Điều 26). Văn bản không đặt ngưỡng phần trăm trùng lặp hay phần trăm AI.
+
+**Mức xác minh:** đọc bản đăng Công báo qua công cụ tóm tắt, ngày 26/12/2026; điểm, khoản cụ thể phải mở lại bản chính trước khi dẫn vào biên bản. Phần Thông tư 95/2026 chỉ biết có sửa đổi, chưa đọc hết nội dung.
+
+## Chuẩn quốc tế
+- **ICMJE, cập nhật 01/2026, mục V.A:** AI không được là tác giả; con người chịu trách nhiệm về toàn bộ nội dung; phải khai có dùng AI hay không và dùng ra sao; không dùng nội dung do AI tạo làm nguồn sơ cấp. Mục V cũng lưu ý đưa bản thảo của người khác lên hệ thống AI có thể vi phạm bảo mật. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html
+- **COPE (13/02/2023):** AI không đủ tư cách tác giả; dùng AI để viết, tạo hình, thu thập và phân tích dữ liệu thì phải công khai trong bài. https://publicationethics.org/node/56046
+- **WAME (sửa 31/05/2023):** chatbot không được là tác giả; tác giả phải minh bạch khi dùng. https://wame.org/page3.php?id=106
+
+Đây là chuẩn cho **bài báo**. Với luận văn chỉ dùng để tham khảo, trừ khi trường dẫn chiếu.
+
+## Ma trận 3 tầng sử dụng AI (Đỏ, Vàng, Xanh)
+**Khung tham khảo do skill đề xuất, không phải quy định pháp luật.** Không văn bản nào ở trên chia ba tầng như vậy. Trường có quy định riêng thì theo quy định đó và sửa trạng thái bằng trường `ma_tran_ai`.
+
+| Số | Tầng | Việc dùng AI | Căn cứ gần nhất |
+|---|---|---|---|
+| 1 | ĐỎ | Tạo hoặc sửa số liệu, hình ảnh kết quả nghiên cứu | TT 49/2026, điểm c khoản 2 Điều 10 |
+| 2 | ĐỎ | Tạo tài liệu tham khảo không có thật | TT 49/2026, điểm c khoản 2 Điều 10; ICMJE V.A |
+| 3 | ĐỎ | Viết thay phần nội dung rồi nộp như của mình | TT 49/2026, điểm a, d khoản 2 Điều 10 |
+| 4 | ĐỎ | Dùng nội dung AI làm nguồn sơ cấp, ghi AI là tác giả | ICMJE V.A; COPE; WAME |
+| 5 | ĐỎ | Giấu chữ, chèn câu lệnh để qua mặt việc kiểm tra | TT 49/2026, điểm a khoản 2 Điều 10 (suy luận) |
+| 6 | VÀNG | Viết lại, trau chuốt, dịch đoạn văn | TT 49/2026, điểm đ khoản 2 Điều 10: khai báo khi có yêu cầu; ICMJE V.A |
+| 7 | VÀNG | Viết mã phân tích thống kê, tóm tắt tài liệu | Như trên; COPE |
+| 8 | VÀNG | Tạo hình minh họa, sơ đồ | Như trên; COPE |
+| 9 | XANH | Sửa chính tả, ngữ pháp | Theo quy định của trường; nên khai nếu dùng AI tạo sinh |
+| 10 | XANH | Tìm tài liệu, gợi ý từ khóa | Theo quy định của trường; phải đọc bài gốc |
+
+## Chính sách dữ liệu
+Đây là mặc định của skill, không phải quy định pháp luật. Đơn vị có quy định riêng thì theo đơn vị.
+
+1. **Mặc định cục bộ.** Script chạy trên máy của đơn vị.
+2. **Cấm đưa nội dung luận văn y khoa lên AI đám mây**, trừ khi đủ cả hai: ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp), và có văn bản cho phép ghi số, ngày, người ký, tên công cụ, phạm vi.
+3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed khi dùng `--tra-mang`. Không có nội dung luận văn, nhưng cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
+4. **Lưu giữ.** `ket_qua.json` lưu tối đa 90 ngày kể từ lúc chạy (`--luu-ngay` đổi được), rồi xóa. Đang khiếu nại, tố cáo thì giữ tới khi có kết luận cuối. `nhat_ky.jsonl` và báo cáo chính thức lưu theo thời hạn hồ sơ bảo vệ của cơ sở. Kiểm tệp quá hạn: `python3 scripts/giam_sat.py --het-han thu_muc` (chỉ liệt kê, người có trách nhiệm tự xóa).
+5. **Quyền truy cập.** Người chạy, hai người đọc độc lập, chủ tịch và thư ký hội đồng. Tác giả được xem báo cáo về bài của mình để giải trình. Không gửi qua nhóm chat. Trên Linux, macOS script tự đặt tệp chỉ chủ sở hữu đọc được; **trên Windows phải tự đặt quyền thư mục**.
+
+## Phiếu khai báo sử dụng AI (tác giả tự điền đúng sự thật)
+Theo mẫu của trường nếu trường có mẫu riêng.
+
+**Ghi chú:** khai theo đúng quy định nội bộ của trường; việc không khai báo chỉ là vi phạm khi quy định yêu cầu.
+
+> **PHIẾU KHAI BÁO SỬ DỤNG TRÍ TUỆ NHÂN TẠO TRONG LUẬN VĂN**
+> 1. Họ tên, mã học viên: …… Khóa, chuyên ngành: …… Người hướng dẫn: ……
+> 2. Tên đề tài: ……
+> 3. Tôi ☐ không sử dụng ☐ có sử dụng công cụ AI. Nếu có, kê đủ:
+>
+> | STT | Công cụ, phiên bản | Thời gian dùng | Phần luận văn (chương, trang) | Việc đã nhờ AI làm | Tôi đã kiểm tra, sửa thế nào | Có lưu câu lệnh và kết quả |
+> |---|---|---|---|---|---|---|
+> | 1 | …… | từ …… đến …… | …… | …… | …… | ☐ có ☐ không |
+>
+> 4. Tôi ☐ có ☐ không đưa dữ liệu nghiên cứu lên công cụ AI. Nếu có: loại dữ liệu ……, đã bỏ thông tin định danh ☐ rồi ☐ chưa, được phép của …… số ……
+> 5. Tôi cam kết: không dùng AI để tạo hoặc sửa số liệu, tạo tài liệu tham khảo; đã đọc bài gốc của mọi tài liệu trích; không ghi AI là tác giả hay nguồn sơ cấp; chịu trách nhiệm về toàn bộ nội dung và sẽ cung cấp bản nháp, số liệu gốc, nhật ký câu lệnh khi hội đồng yêu cầu.
+> 6. Ghi chú: khai theo đúng quy định nội bộ của trường; việc không khai báo chỉ là vi phạm khi quy định yêu cầu.
+> 7. Ngày …… Người khai (ký, ghi rõ họ tên) …… Ý kiến người hướng dẫn ……
+
+**Đoạn ngắn đặt trong luận văn:** "Trong quá trình thực hiện, tôi đã dùng [công cụ, phiên bản] từ [tháng/năm] đến [tháng/năm] để [việc cụ thể, ở phần nào]. Tôi đã kiểm tra toàn bộ nội dung, đối chiếu tài liệu tham khảo với bài gốc và chịu trách nhiệm về luận văn." Nếu không dùng: "Tôi không sử dụng công cụ AI tạo sinh trong luận văn này."

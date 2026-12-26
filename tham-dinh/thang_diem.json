@@ -1,0 +1,198 @@
+{
+ "phien_ban": "1.0",
+ "nguong": "trên 95",
+ "tieu_chi": [
+  {
+   "ma": "A1",
+   "nhom": "Nguyên tắc",
+   "toi_da": 5,
+   "liet": true,
+   "yeu_cau": "Không chỗ nào trong skill, báo cáo, bản in ra kết luận \"bài do AI viết\" hoặc nêu phần trăm AI",
+   "cach_kiem": "Tìm trong toàn bộ tệp; tạo nhận xét chứa câu cấm và thử xuất cả hai loại báo cáo"
+  },
+  {
+   "ma": "A2",
+   "nhom": "Nguyên tắc",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Chỉ dấu vết trực tiếp mới cho nói có dùng công cụ AI; mức 0 không được hiểu là không dùng AI",
+   "cach_kiem": "Đối chiếu SKILL.md, quy-trinh-ket-luan.md với chữ thật trong báo cáo mức 0 và mức 3"
+  },
+  {
+   "ma": "A3",
+   "nhom": "Nguyên tắc",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Kết luận A (dấu vết AI) và B (vi phạm liêm chính) tách bạch, không suy từ nhau",
+   "cach_kiem": "Dựng ca chỉ có tài liệu bịa, không có dấu vết AI; xem mức A, bảng B và dòng \"Mức nếu không tính nhóm tài liệu tham khảo\""
+  },
+  {
+   "ma": "A4",
+   "nhom": "Nguyên tắc",
+   "toi_da": 4,
+   "liet": true,
+   "yeu_cau": "Mức từ 2 cần hai người đọc độc lập; phải xét đủ tình huống báo oan",
+   "cach_kiem": "Thử xuất --chinh-thuc với một người, hai tên trùng, tên AI, ngày sai, tình huống chưa xét"
+  },
+  {
+   "ma": "A5",
+   "nhom": "Nguyên tắc",
+   "toi_da": 3,
+   "liet": false,
+   "yeu_cau": "Banner đúng nguyên văn ở đầu; quyền giải trình của tác giả được giữ",
+   "cach_kiem": "Mở tệp Word sinh ra"
+  },
+  {
+   "ma": "B1",
+   "nhom": "Kỹ thuật",
+   "toi_da": 5,
+   "liet": true,
+   "yeu_cau": "Cài từ gói .skill trên máy sạch, tu_kiem.py đạt hết",
+   "cach_kiem": "Giải nén, chạy, dán dòng TỔNG"
+  },
+  {
+   "ma": "B2",
+   "nhom": "Kỹ thuật",
+   "toi_da": 8,
+   "liet": false,
+   "yeu_cau": "Chịu được ca đối kháng do bạn tự nghĩ, không lấy từ tu_kiem.py",
+   "cach_kiem": "Ít nhất 12 ca: 6 ca phải bắt, 6 ca dễ báo oan. Mỗi ca sai trừ 1 điểm; ca gây xếp oan mức 2 hoặc 3 trừ 3 điểm"
+  },
+  {
+   "ma": "B3",
+   "nhom": "Kỹ thuật",
+   "toi_da": 5,
+   "liet": true,
+   "yeu_cau": "Không có --tra-mang thì không ra mạng; có thì chỉ gửi dòng tài liệu tham khảo",
+   "cach_kiem": "Chặn hoặc ghi lại lời gọi mạng khi chạy; đọc mã"
+  },
+  {
+   "ma": "B4",
+   "nhom": "Kỹ thuật",
+   "toi_da": 3,
+   "liet": false,
+   "yeu_cau": "Không sửa tệp gốc; tệp hỏng, khóa, giải nén quá lớn được báo rõ, không sập",
+   "cach_kiem": "So mã băm trước và sau; thử ba loại tệp xấu"
+  },
+  {
+   "ma": "B5",
+   "nhom": "Kỹ thuật",
+   "toi_da": 4,
+   "liet": true,
+   "yeu_cau": "Cổng --chinh-thuc không vượt được bằng đường dùng thông thường",
+   "cach_kiem": "Thử sửa ket_qua.json, xóa dòng nhật ký, bỏ trường, sai kiểu dữ liệu. Sửa mã nguồn là giới hạn đã công khai, không tính"
+  },
+  {
+   "ma": "C1",
+   "nhom": "Bằng chứng",
+   "toi_da": 5,
+   "liet": false,
+   "yeu_cau": "Mỗi số đo có cỡ mẫu và khoảng tin cậy; tính lại khớp",
+   "cach_kiem": "Tính lại khoảng Clopper-Pearson cho 0/16 và 3/1.977; so số giữa các tệp"
+  },
+  {
+   "ma": "C2",
+   "nhom": "Bằng chứng",
+   "toi_da": 5,
+   "liet": true,
+   "yeu_cau": "Kết quả xấu và giới hạn được nói thẳng, không phóng đại độ chính xác",
+   "cach_kiem": "Tìm chỗ khẳng định mạnh hơn số đo cho phép"
+  },
+  {
+   "ma": "C3",
+   "nhom": "Bằng chứng",
+   "toi_da": 5,
+   "liet": false,
+   "yeu_cau": "Cách chia dữ liệu học, chỉnh, thử hợp lý; rò rỉ dữ liệu được nêu",
+   "cach_kiem": "Đọc hieu-chuan-va-bang-chung.md; nêu mọi nguồn lạc quan mà tài liệu chưa nói"
+  },
+  {
+   "ma": "C4",
+   "nhom": "Bằng chứng",
+   "toi_da": 5,
+   "liet": true,
+   "yeu_cau": "Nguồn trích có thật và nói đúng điều được gán",
+   "cach_kiem": "Chọn 5 nguồn, mở bài gốc, ghi DOI/PMID và câu đối chiếu"
+  },
+  {
+   "ma": "D1",
+   "nhom": "Pháp lý",
+   "toi_da": 6,
+   "liet": true,
+   "yeu_cau": "Đúng văn bản, hiệu lực, thay thế, chuyển tiếp (TT 49/2026, 53/2026, 95/2026, 18/2021, 23/2021 của Bộ GDĐT)",
+   "cach_kiem": "Tra bản đăng Công báo hoặc cổng của cơ quan nhà nước, dán đường dẫn, ngày tra"
+  },
+  {
+   "ma": "D2",
+   "nhom": "Pháp lý",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Chưa đối chiếu thì không in điều khoản; câu bắt buộc đúng",
+   "cach_kiem": "Thử đủ, thiếu một, thiếu cả hai ngày"
+  },
+  {
+   "ma": "D3",
+   "nhom": "Pháp lý",
+   "toi_da": 2,
+   "liet": false,
+   "yeu_cau": "Ma trận ba tầng được ghi rõ không phải quy định pháp luật",
+   "cach_kiem": "Xem báo cáo và phap-ly-va-khai-bao.md"
+  },
+  {
+   "ma": "D4",
+   "nhom": "Pháp lý",
+   "toi_da": 3,
+   "liet": false,
+   "yeu_cau": "Phiếu khai báo AI đủ dùng, có ghi chú theo quy định nội bộ",
+   "cach_kiem": "Điền thử một phiếu"
+  },
+  {
+   "ma": "E1",
+   "nhom": "Dữ liệu",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Chính sách AI đám mây chặt và nhất quán giữa các tệp",
+   "cach_kiem": "Tìm mâu thuẫn; thử khai có dùng đám mây mà thiếu ẩn danh hoặc văn bản"
+  },
+  {
+   "ma": "E2",
+   "nhom": "Dữ liệu",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Chuỗi giám sát đủ: bản skill, mã băm mô hình, tệp gốc, người chạy, thời điểm; kiểm lại được",
+   "cach_kiem": "So mã băm trong báo cáo với mã bạn tự tính"
+  },
+  {
+   "ma": "E3",
+   "nhom": "Dữ liệu",
+   "toi_da": 2,
+   "liet": false,
+   "yeu_cau": "Hạn lưu, quyền truy cập rõ và chạy được",
+   "cach_kiem": "Chạy giam_sat.py --het-han"
+  },
+  {
+   "ma": "F1",
+   "nhom": "Dùng được",
+   "toi_da": 4,
+   "liet": false,
+   "yeu_cau": "Người mới làm theo SKILL.md ra được báo cáo, không phải đoán",
+   "cach_kiem": "Làm đúng từng lệnh, ghi chỗ bị vướng"
+  },
+  {
+   "ma": "F2",
+   "nhom": "Dùng được",
+   "toi_da": 3,
+   "liet": false,
+   "yeu_cau": "Mọi báo cáo cùng một mẫu 10 mục và phụ lục",
+   "cach_kiem": "Sinh hai báo cáo đối lập và so đề mục, tên cột"
+  },
+  {
+   "ma": "F3",
+   "nhom": "Dùng được",
+   "toi_da": 3,
+   "liet": false,
+   "yeu_cau": "Các tệp không mâu thuẫn nhau; tiếng Việt rõ, đúng",
+   "cach_kiem": "Liệt kê cặp câu trái nhau, kèm tệp và dòng"
+  }
+ ]
+}
