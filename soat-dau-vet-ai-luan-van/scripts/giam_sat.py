@@ -9,7 +9,7 @@ Giới hạn: không có khóa thì người có quyền ghi vào thư mục d�
 import datetime, hashlib, hmac, json, os, pathlib, platform, secrets, sys
 for _s in (sys.stdout, sys.stderr):  # cửa sổ lệnh Windows mặc định không in được tiếng Việt
     if hasattr(_s, 'reconfigure'): _s.reconfigure(encoding='utf-8', errors='replace')
-PHIEN_BAN = '4.2'; LUU_NGAY = 90
+PHIEN_BAN = '4.3'; LUU_NGAY = 90
 BANNER = 'Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.'
 MUC_DICH = 'Mục đích: chỉ ra chỗ chưa tốt để xem lại, làm rõ hoặc sửa. Không dùng kết quả này để bác bỏ hay đánh giá không đạt bất kỳ luận văn nào.'
 GOC = pathlib.Path(__file__).resolve().parent.parent; TEN_NK = 'nhat_ky.jsonl'; TEN_CHOT = 'nhat_ky.chot'

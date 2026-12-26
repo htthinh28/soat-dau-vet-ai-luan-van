@@ -1,4 +1,4 @@
-# Mẫu báo cáo chuẩn (áp dụng từ bản 4.2)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 4.3)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 

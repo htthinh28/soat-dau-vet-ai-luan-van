@@ -161,11 +161,17 @@ def nam_tuong_lai(dong):
     v = [int(m[1] or m[2]) for m in re.finditer(r'\(\s*(20\d\d)[a-z]?\s*\)|(?<![:\d–-])(?:^|[.,;]\s*|\s)(20\d\d)[a-z]?(?=\s*[;.:,]|\s*$)(?!\s*[–-]\s*\d)', s)]
     if any(1800 <= int(y) <= han for y in re.findall(r'(?<!\d)((?:1[89]|20)\d\d)(?!\d)', s)): return None  # đã có năm hợp lệ: số kia là số trang hoặc "tầm nhìn đến năm 2030"
     return next((x for x in v if x > han), None)
+KHAC = 'Trùng tên bài, khác cả tác giả đầu lẫn năm'
+_BINH = r'\s*(?:re|reply(?: to)?|response to|comment(?:ary)?(?: on)?|letter|erratum|corrigendum|correction(?: to)?|(?:book )?review(?: of)?)\b'
+def _diem(ten, nam, ho, dong):
+    """Độ lệch của một bài tìm được so với dòng: 0 là đúng tác giả đầu và năm; mỗi thứ lệch cộng 1; thư bình luận, đính chính, bài điểm lại (mà dòng không ghi vậy) cộng 2."""
+    l = _lech(nam, ho, dong); m = re.match(_BINH, kg(ten))
+    return sum(z.startswith(('năm', 'tác giả')) for z in l) + 2 * bool(m and not any(re.match(_BINH, kg(z)) for z in _manh(dong)))
 def _lech(nam, ho, dong, tap=()):
     """Lệch chi tiết khi tên bài đã khớp: năm lệch quá 1, tác giả đầu không có trong dòng, tập, số, trang đầu khác."""
-    o = []; h = kg(ho or '').split()
+    o = []; h = kg(ho or '').split(); chu = set(re.sub(r'\b\d{1,3}(?=[a-z]{3})', '', kg(dong)).split())  # "7Finkelstein": số chú thích dính vào tên
     if str(nam).isdigit() and re.search(r'(?:19|20)\d\d', dong) and not any(str(int(nam) + k) in dong for k in (-1, 0, 1)): o.append(f'năm thật {nam}')
-    if h and not any(x in kg(dong).split() for x in h if len(x) > 1): o.append(f'tác giả đầu thật: {ho}')
+    if h and not any(x in chu for x in h if len(x) > 1): o.append(f'tác giả đầu thật: {ho}')
     c = lambda z: re.sub(r'\W', '', str(z or '')).lower().lstrip('0')
     for ten, that, ghi in zip(('tập', 'số', 'trang đầu'), tap or (), tap_so_trang(dong)):
         that = str(that or ''); that = re.split(r'[-–]', that)[0] if ten == 'trang đầu' else that
@@ -176,7 +182,7 @@ def _xong(r, ten, nam, ho, rut, dong, ma='', goc='', theo_ten=False, tap=()):
     l = _lech(nam, ho, dong, tap); r['ten_that'] = ten
     if ma: r['ma_that'] = ma
     if rut: r['rut'] = rut
-    r['kq'] = 'Có bài thật, sai chi tiết' if l or goc else 'Khớp (theo tên bài)' if theo_ten else 'Khớp'
+    r['kq'] = KHAC if theo_ten and _diem(ten, nam, ho, dong) >= 2 else 'Có bài thật, sai chi tiết' if l or goc else 'Khớp (theo tên bài)' if theo_ten else 'Khớp'
     g = l + ([goc] if goc else []) + ([f'BÀI {rut.upper()}'] if rut else [])
     if g: r['ghi_chu'] = '; '.join(g)
     return r
@@ -203,7 +209,10 @@ def tra(n, dong):
         if c == 404: r['kq'] = 'DOI không có trong Crossref'
         elif j:
             z = j['message']; t = (z.get('title') or [''])[0]; tg = [x.get('family', '') for x in z.get('author', [])]
-            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, _nam(z), _ho(z), _rut_cr(z), dong, tap=_tap_cr(z))
+            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong):
+                nam = _nam(z)
+                if _lech(nam, '', dong) and not _lech('', _ho(z), dong) and (pm := _pubmed_tim([w for w in kg(t).split() if len(w) > 3 and w not in _BO][:9], dong)[0]) and not _lech(pm['nam'], pm['ho'], dong): nam = pm['nam']  # Crossref ghi ngày đưa lên mạng thay cho năm xuất bản
+                return _xong(r, t, nam, _ho(z), _rut_cr(z), dong, tap=_tap_cr(z))
             r['ten_that'] = t; r['kq'] = 'DOI trỏ tới bài khác'; return r
         else: r['kq'] = 'Lỗi mạng, chưa tra'; return r
     m = re.search(r'PMID:?\s*(\d{6,9})', dong, re.I)
@@ -215,14 +224,20 @@ def tra(n, dong):
             r['ten_that'] = t; r['kq'] = 'PMID trỏ tới bài khác'; return r
     if la_tieng_viet(dong) and not r.get('doi'): r['kq'] = VN; return r
     j, c = _j('https://api.crossref.org/works?rows=5&select=title,DOI,author,issued,updated-by,volume,issue,page,article-number&query.bibliographic=' + urllib.parse.quote(re.sub(r'https?://\S+|doi:\S+', '', dong)[:350]))
-    tim = None
+    ung = []
     for z in (j or {}).get('message', {}).get('items', []):
         t = (z.get('title') or [''])[0]; tg = [a.get('family', '') for a in z.get('author', [])]
-        if _la_bai(re.sub(r'^\s*(?:RETRACTED|WITHDRAWN)\W*(?:ARTICLE\W*)?', '', t, flags=re.I), tg, dong): tim = dict(ten=t, nam=_nam(z), ho=_ho(z), ma='doi:' + z['DOI'], rut=_rut_cr(z), tap=_tap_cr(z)); break
-    pm_ok = True
-    if not tim: tim, pm_ok = _pubmed(dong)
-    oa_ok = True
-    if not tim: tim, oa_ok = _openalex(dong)
+        if _la_bai(re.sub(r'^\s*(?:RETRACTED|WITHDRAWN)\W*(?:ARTICLE\W*)?', '', t, flags=re.I), tg, dong): ung.append(dict(ten=t, nam=_nam(z), ho=_ho(z), ma='doi:' + z['DOI'], rut=_rut_cr(z), tap=_tap_cr(z)))
+    # nhiều bài có tên gần giống nhau: lấy bài hợp tác giả và năm nhất, chưa có bài hợp hẳn thì hỏi tiếp nguồn khác rồi mới kết luận
+    nk = re.search(r'["“”]([^"“”]{15,})["“”]', dong)  # tên trong ngoặc kép mà bài tìm được chưa phủ tới 80% số từ: xếp sau
+    diem = lambda z: _diem(z['ten'], z['nam'], z['ho'], dong) + bool(nk and _giong(nk[1], z['ten']) < .8); du = lambda: any(diem(z) == 0 for z in ung); pm_ok = oa_ok = True
+    for i, nguon in enumerate((_pubmed, _openalex)):
+        if du() or (i and any(diem(z) < 2 for z in ung)): break
+        z, ok = nguon(dong)
+        if z: ung.append(z)
+        if i: oa_ok = ok
+        else: pm_ok = ok
+    tim = min(ung, key=diem, default=None)
     if tim: return _xong(r, tim['ten'], tim['nam'], tim['ho'], tim.get('rut', ''), dong, tim['ma'], r.get('kq', ''), True, tim.get('tap') or ())
     if not j or not pm_ok: r['kq'] = r.get('kq') or 'Lỗi mạng, chưa tra'; return r
     r['kq'] = 'Không tìm thấy, cần tra tay'

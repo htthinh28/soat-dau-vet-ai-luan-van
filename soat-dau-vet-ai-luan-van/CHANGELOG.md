@@ -1,5 +1,19 @@
 # Nhật ký thay đổi
 
+## 4.3 (26/12/2026): chọn đúng bài khi tra tài liệu tham khảo
+Mô hình, ngưỡng, mức A, quy tắc dò và cổng kiểm soát **không đổi**. Chỉ sửa phần tra Crossref, PubMed, OpenAlex.
+
+| Thay đổi | Lý do |
+|---|---|
+| Xét hết các bài trùng tên, chọn bài hợp tác giả đầu và năm nhất; chưa có bài hợp thì hỏi tiếp nguồn sau. Thư bình luận, đính chính, bài điểm lại xếp sau bài gốc | Trước đây lấy bài đầu tiên trùng tên nên gán nhầm tác giả, năm của bài khác |
+| Nhãn mới "Trùng tên bài, khác cả tác giả đầu lẫn năm", có dòng riêng ở mục 5.2 | Không đủ căn cứ nói tác giả ghi sai. Vẫn được liệt kê để tra tay, không tính là khớp |
+| Bỏ số chú thích dính vào tên tác giả ("7Finkelstein") | Bị báo sai tác giả |
+| Năm trên Crossref lệch thì hỏi PubMed; PubMed xác nhận năm ghi trong bài mới bỏ báo | Crossref có khi ghi ngày đưa lên mạng |
+
+**Kiểm:** thêm 7 ca, tổng 173. Đối chứng với 4.2 ở `references/hieu-chuan-va-bang-chung.md`: không bỏ lọt thêm tài liệu bịa nào trong 20.
+
+**Còn lại:** tài liệu của tổ chức (WHO, IARC) vẫn có thể bị ghép nhầm. Tra lâu hơn khi có nhiều mục chưa khớp. **Chưa đạt thẩm định độc lập.**
+
 ## 4.2 (26/12/2026): nói rõ mục đích, kiểm trên nguồn mới
 Mô hình, ngưỡng, quy tắc dò **không đổi**.
 

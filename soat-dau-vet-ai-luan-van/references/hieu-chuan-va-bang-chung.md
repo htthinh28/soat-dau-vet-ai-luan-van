@@ -24,7 +24,9 @@ Tỷ lệ báo oan theo đoạn ngang với 16 quyển thử ban đầu (0,15%).
 
 **Sau ChatGPT, cùng tạp chí, cùng cách lấy:** 2025: 19/565 đoạn vượt ngưỡng vừa (3,36%; 2,04-5,20), 2/44 bài ở mức 1. 2026: 9/588 (1,53%; 0,70-2,89), 0/44 bài. Cao hơn trước 2023 nhiều lần. Các bài này **không có nhãn**: không biết bài nào dùng AI, dùng để làm gì, và văn phong, quy định của tạp chí cũng có thể đã đổi. Không suy ra điều gì về bài hay tác giả cụ thể.
 
-**Còn thiếu:** bài tạp chí ngắn hơn và khuôn mẫu hơn luận văn, nên hàng thứ hai chỉ là gần đúng cho luận văn miền Nam. Luận văn của Đại học Y Dược TP. Hồ Chí Minh có công khai nhưng máy chủ từ chối kết nối từ máy chạy thử; liên kết luận án của Trường Đại học Y Dược Cần Thơ tải không được. Mới có 1 luận văn đủ quyển ở miền Nam (2023, sau ChatGPT, không nhãn): 0/72 đoạn vượt ngưỡng nào. Vẫn chưa có tệp Word.
+**Còn thiếu:** bài tạp chí ngắn hơn và khuôn mẫu hơn luận văn, nên hàng thứ hai chỉ là gần đúng cho luận văn miền Nam. Luận văn của Đại học Y Dược TP. Hồ Chí Minh có công khai nhưng máy chủ từ chối kết nối từ máy chạy thử; liên kết luận án của Trường Đại học Y Dược Cần Thơ tải không được. Mới có 1 luận văn đủ quyển ở miền Nam (2023, sau ChatGPT, không nhãn): 0/72 đoạn vượt ngưỡng nào. Vẫn chưa có luận văn `.docx` trước ChatGPT.
+
+**Tệp Word thật đầu tiên (26/12/2026):** 2 văn bản hành chính soạn năm 2018 và 2022, 1 đề tài cấp cơ sở năm 2025. Các quy tắc chỉ có ở Word (chữ ẩn, nền, khung chữ, metadata) không báo oan tệp nào. Ba tệp là quá ít, hai tệp không phải luận văn, nên **chưa phải số báo oan**.
 
 ## Khi nào phải hiệu chuẩn lại
 | Tình huống | Phải làm | Chưa làm thì |
@@ -143,6 +145,16 @@ Trên 38 luận văn y khoa trước ChatGPT (PDF), trừ chỗ ghi khác. Mức
 | GRIM | Chỉ có 2 chỗ đủ điều kiện kiểm, 0 lệch | **Gần như chưa có bằng chứng thực tế** về độ đúng |
 | p = 0,000 | Có ở 2 quyển | Lỗi trình bày |
 | Tài liệu tham khảo | 37 tài liệu có thật: 0 bị báo không tìm thấy, 8 báo sai chi tiết, trong đó ít nhất 1 báo oan số trang (đã sửa); 7 chỗ kia chưa mở bài gốc kiểm. 20 tài liệu bịa: 20 không tìm thấy | Bộ này đã dùng từ bản 1.1, không còn độc lập |
+
+**Ghép tài liệu tham khảo, đo ở bản 4.3 (26/12/2026).** Lỗi tìm ra khi chạy trên đề tài thật: máy nhận bài đầu tiên trùng tên, kể cả thư bình luận hay bài điểm sách, rồi báo "sai chi tiết". Đối chứng bản 4.2 và 4.3 trên cùng dữ liệu:
+
+| Bộ | Bản 4.2 | Bản 4.3 |
+|---|---|---|
+| 11 dòng dùng để tìm và sửa lỗi (10 dòng thật, 1 dòng ghép tên thật với tác giả bịa) | 6 dòng ghép sai bài hoặc báo sai không đúng | Còn 1: tên sách của IARC bị ghép với mục từ nói về cơ quan này |
+| 31 tài liệu nước ngoài từ luận văn dược công khai, chưa dùng để sửa | 22 khớp, 3 sai chi tiết, 6 không thấy | 22 khớp, 1 sai chi tiết, 2 trùng tên khác tác giả và năm, 6 không thấy |
+| 20 tài liệu bịa | 20 không thấy | 20 không thấy |
+
+Sáu mục không thấy ở hàng hai chủ yếu là sách và tài liệu của tổ chức. Chỗ "sai chi tiết" còn lại ở hàng này cũng là ghép nhầm (hướng dẫn của WHO ghép với một bài bình luận). **Tài liệu của tổ chức vẫn là chỗ yếu**, phải tra tay.
 
 **Chưa đo được:** mọi quy tắc chỉ có ở `.docx` (nền bảng, khung chữ, SmartArt, biểu đồ, chữ trong suốt, ghép đoạn) mới thử bằng tệp tự dựng. Chưa có cặp bản nháp và bản cuối thật nào.
 

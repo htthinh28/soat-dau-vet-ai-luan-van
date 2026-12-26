@@ -382,4 +382,21 @@ moi42('báo cáo nêu mục đích: không dùng để bác bỏ hay đánh giá
 moi42('lời đề nghị đánh trượt, bác bỏ, không đạt bị chặn ở mọi bản', lambda: all(KS._bi_cam(z_) for z_ in ('Đề nghị đánh giá luận văn không đạt.', 'Luận văn này không đạt yêu cầu.', 'Đề nghị bác bỏ luận văn.', 'Nên đánh trượt học viên.', 'Không cho bảo vệ.', 'Xếp loại: không đạt.')))
 moi42('câu chuyên môn và câu phủ định không bị chặn nhầm', lambda: not any(KS._bi_cam(z_) for z_ in ('Bác bỏ giả thuyết H0 ở bảng 3.', 'Nhóm bệnh nhân không đạt huyết áp mục tiêu chiếm 40%, cần xem lại bảng 3.5.', 'Kết quả này không dùng để bác bỏ luận văn.', 'Không đủ căn cứ để đánh giá luận văn không đạt.', 'Bài chưa đạt cỡ mẫu tính toán, cần giải thích.', 'Kết quả điều trị không đạt ở nhóm 2, cần xem bảng 3.4.', 'Kết quả can thiệp chưa đạt như mong đợi.')))
 moi42('lời khai trái với dữ liệu hồ sơ: trùng người hướng dẫn, hoặc cùng cơ sở mà khai không liên quan, thì chặn', lambda: 'trùng tên với người hướng dẫn' in str(thu2(hanh_chinh=dict(du['hanh_chinh'], nguoi_huong_dan='PGS.TS. Võ Thị Hạnh; TS. Trần Thị Bình'))) and 'ghi đúng cơ sở đào tạo' in str(thu2(hanh_chinh=dict(du['hanh_chinh'], co_so_dao_tao='Trường Đại học Y Dược Thử'), nguoi_doc=[D2(1, vai_tro='Giảng viên, Trường Đại học Y Dược Thử'), D2(2)])) and thu2(hanh_chinh=dict(du['hanh_chinh'], co_so_dao_tao='Trường Đại học Y Dược Thử', nguoi_huong_dan='Võ Thị Hạnh')) is False)
+# ==== bản 4.3: chọn đúng bài khi nhiều bài trùng tên ====
+moi43 = lambda ten, f: moi41('(4.3) ' + ten, f)
+def tra43(dong, cr=(), pm=None, doi=None):
+    cu_ = L._j, L._pubmed, L._pubmed_tim, L._openalex; L._j = lambda u, lan=5: (dict(message=doi), 200) if 'works/10.' in u else (dict(message=dict(items=list(cr))), 200); L._pubmed = lambda d: (pm, True); L._pubmed_tim = lambda t, d: (pm, True); L._openalex = lambda d: (None, True)
+    try: return L.tra(1, dong)
+    finally: L._j, L._pubmed, L._pubmed_tim, L._openalex = cu_
+BA = lambda ten, ho, nam, **k: dict(title=[ten], author=[dict(family=ho)], issued={'date-parts': [[nam]]}, DOI='10.1/' + ho, **k)
+T43 = 'Nocturnal hypoglycemia awareness among rural adults'; DG = f'Lee A. {T43}. J Rural Med. 2020.'
+moi43('thư bình luận đứng trước bài gốc: chọn bài gốc', lambda: (lambda r: r['kq'] == 'Khớp (theo tên bài)' and r['ma_that'] == 'doi:10.1/Lee')(tra43(DG, [BA('Re: ' + T43, 'Li', 2021), BA(T43, 'Lee', 2020)])))
+moi43('bài trùng tên của người khác đứng trước: hỏi tiếp PubMed rồi mới kết luận', lambda: tra43(DG, [BA(T43, 'Feig', 2003)], dict(ten=T43, nam='2020', ho='Lee', ma='PMID 1'))['ma_that'] == 'PMID 1')
+moi43('chỉ có bài khác cả tác giả lẫn năm: ghi nhãn riêng, vẫn nêu ra, không gọi là khớp', lambda: (lambda r: r['kq'] == L.KHAC and '2003' in r['ghi_chu'] and 'Feig' in r['ghi_chu'])(tra43(DG, [BA(T43, 'Feig', 2003)])))
+moi43('sai riêng năm hoặc riêng tác giả vẫn báo sai chi tiết', lambda: tra43(DG, [BA(T43, 'Lee', 2009)])['kq'] == tra43(DG, [BA(T43, 'Feig', 2020)])['kq'] == 'Có bài thật, sai chi tiết')
+moi43('số chú thích dính vào tên tác giả không bị gọi là sai tác giả', lambda: tra43('7' + DG, [BA(T43, 'Lee', 2020)])['kq'].startswith('Khớp') and L._lech('2020', 'Lee', '7Kim A. X. 2020.') != [])
+moi43('Crossref ghi ngày lên mạng: PubMed xác nhận năm thì bỏ báo; PubMed không xác nhận thì giữ', lambda: tra43(DG + ' doi:10.1234/x', doi=BA(T43, 'Lee', 2023), pm=dict(ten=T43, nam='2020', ho='Lee'))['kq'] == 'Khớp' and 'năm thật 2023' in tra43(DG + ' doi:10.1234/x', doi=BA(T43, 'Lee', 2023))['ghi_chu'])
+def bc43():
+    k_ = json.load(open(q2, encoding='utf-8')); k_.update(tra_mang=True, tltk=[dict(so=7, dong='Dòng thử 43', kq=L.KHAC, ghi_chu='năm thật 2003', ten_that='T')], tltk_chua_tra=0); ghi(k_, j('q43.json')); t_ = B.lap(j('q43.json'), None, j('b43.docx')); t_ = xml(j('b43.docx')); return 'có thể là bài khác, phải tra tay' in t_ and 'năm thật 2003' in t_
+moi43('nhãn mới có dòng riêng ở mục 5.2 và được liệt kê', bc43)
 tam.cleanup(); print(f'TỔNG: {dem - loi}/{dem} ĐẠT'); sys.exit(bool(loi))
