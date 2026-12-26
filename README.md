@@ -6,7 +6,7 @@ Dùng được với mọi trợ lý AI đọc tệp và chạy được Python 
 
 **Mục đích: chỉ ra chỗ chưa tốt để tác giả và hội đồng xem lại, làm rõ hoặc sửa. Không dùng kết quả này để bác bỏ hay đánh giá không đạt bất kỳ luận văn nào.**
 
-**Trạng thái: CHỜ THẨM ĐỊNH, chưa đưa vào sử dụng.**
+**Phạm vi dùng: sàng lọc, chỉ ra chỗ cần xem lại. Đã qua kiểm thử tự động, chưa có thẩm định độc lập.**
 
 | Thư mục | Nội dung |
 |---|---|
