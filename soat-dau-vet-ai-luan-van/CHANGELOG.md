@@ -1,5 +1,24 @@
 # Nhật ký thay đổi
 
+## 4.1 (26/12/2026): xung đột lợi ích, chuẩn quốc tế, siết cổng pháp lý
+Mô hình, ngưỡng, quy tắc dò, cách xếp mức **không đổi** so với 4.0. Không cơ chế bảo vệ nào bị bỏ hay nới. Yêu cầu sửa viết cho bản 3.2; thực hiện trên bản 4.0 vì bản này đã gồm đủ 3.2.
+
+| Thay đổi | Lý do |
+|---|---|
+| Mỗi người đọc khai xung đột lợi ích với tác giả, người hướng dẫn, cơ sở; chưa ghi "Đã khai báo không xung đột" thì không được tính | Người xét có lợi ích liên quan làm hỏng tính công bằng dù làm đúng quy trình. European Code of Conduct 2023, mục 3.2, yêu cầu khai báo. Trước đây chỉ có một ô "độc lập" đúng hoặc sai |
+| Chặn người đọc trùng tên tác giả | Như trên |
+| Người đối chiếu pháp lý phải có chức danh | Chỉ có tên thì không truy được ai chịu trách nhiệm |
+| Mục "Tham chiếu chuẩn quốc tế"; trường `phap_ly.chuan_quoc_te`; nhắc tên chuẩn khi chưa có người đối chiếu thì bản chính thức bị chặn, bản sơ bộ bị thay | Dẫn chuẩn quốc tế để tạo sức nặng khi chưa ai mở bản gốc cũng là trích dẫn không có căn cứ. Trước đây cổng chỉ chặn văn bản Việt Nam |
+| Giới hạn mẫu đưa lên đầu tài liệu, vào SKILL.md và mục 10.2 của báo cáo; bảng "Khi nào bắt buộc hiệu chuẩn lại" | Người đọc báo cáo phải thấy giới hạn cùng lúc với kết quả |
+| Báo cáo ghi rõ chuỗi băm không có khóa bí mật; script in mã dòng cuối sau khi lập báo cáo; có dòng trống để ghi biên bản giấy | Mã in trong báo cáo là mã **trước** khi lập báo cáo. Chép mã đó thì thiếu dòng ghi việc lập báo cáo |
+| Trình tự giải trình thêm nguyên tắc coi tác giả là không vi phạm cho tới khi có kết luận | European Code of Conduct 2023, mục 3.2 |
+
+**Đính chính bản 4.0:** tài liệu 4.0 chỉ ghi nguồn Hoa Kỳ cho ba nhóm bịa đặt, làm sai lệch, đạo văn. European Code of Conduct 2023, mục 3.1, cũng định nghĩa ba nhóm này và nêu riêng việc giấu dùng AI. Đã bổ sung.
+
+**Tương thích:** `nhan_xet.json` của bản cũ vẫn mở được, nhưng không ra được báo cáo chính thức cho tới khi điền khai báo xung đột lợi ích và chức danh người đối chiếu. Hai ca kiểm cũ được thêm dữ liệu cho đủ điều kiện mới, không nới ca nào.
+
+**Script không kiểm được:** lời khai xung đột có đúng không; người đối chiếu có mở bản gốc thật không; mã dòng cuối đã được chép vào giấy chưa; cơ sở đang dùng đã hiệu chuẩn lại chưa. Các việc này phải có người.
+
 ## 4.0 (26/12/2026): trùng lặp trên máy, pháp y tệp, khóa ngành, ký chuỗi giám sát
 Mô hình điểm máy và ngưỡng mặc định **không đổi**. Hai chỗ đổi cách chấm: chữ được chuẩn hóa trước khi chấm (ảnh hưởng đo được ghi ở `references/hieu-chuan-va-bang-chung.md`), và ngành ngoài y khoa bị khóa phần văn phong. Kết luận B từ 8 lên 10 dòng, báo cáo thêm mục 5.4, 5.5.
 

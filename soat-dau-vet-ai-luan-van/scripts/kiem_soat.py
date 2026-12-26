@@ -56,10 +56,26 @@ def loi_xac_minh(z):
     if z['trang_thai'] not in ('Đã xác minh có', 'Đã loại trừ'): return ''
     l = loi_nguoi(z['nguoi_xac_minh']); return 'người xác minh: ' + l if l else 'chưa ghi căn cứ' if len(z['can_cu'].strip()) < 10 or z['can_cu'].startswith('Chưa') else ''
 
+def loi_doi_chieu(p):
+    """'' nếu người đối chiếu là người thật có họ tên đầy đủ và chức danh."""
+    return loi_nguoi(p['nguoi_doi_chieu']) or ('thiếu chức danh, đơn vị' if len(p['vai_tro_doi_chieu'].strip()) < 3 or p['vai_tro_doi_chieu'].startswith('Chưa') else '')
+
+def loi_xung_dot(z, tac_gia=''):
+    """'' nếu khai báo xung đột lợi ích của người đọc z cho phép chấp nhận; không thì lý do."""
+    d = z['xung_dot']; n, m = ngay(d['ngay']), ngay(z['ngay'])
+    if tac_gia and cung_nguoi(tac_gia, z['ten']): return 'trùng tên với tác giả luận văn'
+    if d['khai_bao'] != 'Đã khai báo không xung đột': return 'có xung đột lợi ích, phải thay người khác' if d['khai_bao'] == 'Có xung đột' else 'chưa ghi "Đã khai báo không xung đột" (xung_dot.khai_bao)'
+    con = [t for o, t in (('tac_gia', 'tác giả'), ('nguoi_huong_dan', 'người hướng dẫn'), ('co_so', 'cơ sở')) if d[o] == 'Chưa khai']
+    if con: return 'chưa khai có liên quan hay không với ' + ', '.join(con)
+    if 'Có liên quan' in (d['tac_gia'], d['nguoi_huong_dan']): return 'khai có liên quan với tác giả hoặc người hướng dẫn nên không được ghi là không xung đột; phải thay người khác'
+    if d['co_so'] == 'Có liên quan' and len(d['mo_ta'].strip()) < 10: return 'có liên quan với cơ sở mà chưa mô tả (xung_dot.mo_ta)'
+    if not n: return 'thiếu ngày khai báo xung đột lợi ích'
+    return 'khai báo xung đột lợi ích sau ngày đọc' if m and n > m else ''
+
 def phap_ly(x):
     """-> (đủ điều kiện dẫn điều khoản, câu phải ghi)."""
     p = x['phap_ly']; a, b = ngay(p['doi_chieu_cong_bao']), ngay(p['quy_dinh_noi_bo'])
-    if a and b and not loi_nguoi(p['nguoi_doi_chieu']): return True, f'đã đối chiếu bản Công báo ngày {a:%d/%m/%Y} và quy định nội bộ của cơ sở ngày {b:%d/%m/%Y}'
+    if a and b and not loi_doi_chieu(p): return True, f'đã đối chiếu bản Công báo ngày {a:%d/%m/%Y} và quy định nội bộ của cơ sở ngày {b:%d/%m/%Y}'
     return False, 'Chưa đủ điều kiện dẫn điều khoản'
 
 # ---- câu bị cấm: ai (công cụ) + việc làm ra bài, mọi cách nói; phần trăm; lời kết tội
@@ -111,6 +127,15 @@ def _bi_cam(c, hoi=False):
 _VBPL = r'\b\d{1,4}/(?:19|20)\d\d/(?:TT|NĐ|ND|QH|NQ|TTLT|PL|L|QĐ-TTg|QĐ-UBND)[\w-]*|\b(?:thông tư(?: liên tịch)?|nghị định|nghị quyết|pháp lệnh|bộ luật|luật|TTLT|NĐ|circular|decree)\s*(?:số\s*)?\d{1,4}(?:/\d{2,4})?(?:/[\w-]+)?|\bTT\s*(?:số\s*)?\d{1,4}/\d{2,4}(?:/[\w-]+)?|\b(?i:bộ luật|luật)\s+(?!sư\b)(?:[A-ZĐ][^\W\d_]*)(?:\s+[^\W\d_]+){0,5}|\bLaw on [A-Z]\w+'
 _DK = re.compile(r'(?i:\b(?:khoản|điểm [a-zđ]\b|điều)\s*\d*[^.\n]{0,25}\b(?:điều \d+|thông tư|nghị định|luật)|\bđiều\s+\d+|\bkhoản\s+\d+|\barticle\s+\d+)|' + _VBPL.replace(r'\b(?:thông tư', r'\b(?i:thông tư'))
 GIU = '[điều khoản, văn bản chưa đối chiếu: giữ lại]'
+# chuẩn quốc tế: chỉ tham khảo, và cũng chỉ được nhắc tên khi có người mở bản gốc đối chiếu
+CHUAN = {'COPE': r'\bCOPE\b|(?i:Committee on Publication Ethics)', 'ICMJE': r'\bICMJE\b|(?i:International Committee of Medical Journal Editors)', 'WAME': r'\bWAME\b|(?i:World Association of Medical Editors)',
+         'European Code of Conduct': r'\bALLEA\b|(?i:European Code of Conduct)|(?i:bộ quy tắc (?:ứng xử )?(?:của )?châu âu)', 'ERA Living Guidelines': r'(?i:\bERA\b[^.;\n]{0,15}guidelines?|living guidelines?|hướng dẫn sống)'}
+GIU_C = '[chuẩn quốc tế chưa đối chiếu: giữ lại]'
+def chuan_du(x):
+    """Các chuẩn quốc tế đã có người đối chiếu: đủ họ tên, chức danh, phiên bản, mục, ngày."""
+    p = x['phap_ly']; return [] if loi_doi_chieu(p) else [z for z in p['chuan_quoc_te'] if ngay(z['ngay_doi_chieu']) and z['phien_ban'].strip() and z['muc'].strip()]
+def _chuan_thieu(x):
+    co = {z['chuan'] for z in chuan_du(x)}; v = [r for t, r in CHUAN.items() if t not in co]; return re.compile('|'.join(v)) if v else re.compile(r'(?!)')
 
 def _chu(v, noi=''):
     """Mọi ô chữ trong nhận xét, kèm đường dẫn. Trường mới thêm vào khuôn tự được soát, không phải kê tay."""
@@ -127,7 +152,7 @@ def _goc(k):
 
 def loi_van(x, du_pl, k=None):
     """Soát mọi chữ sẽ in ra báo cáo: câu bị cấm; điều khoản, tên văn bản dẫn khi chưa đối chiếu."""
-    o = []; goc = None
+    o = []; goc = None; rc = _chuan_thieu(x)
     for noi, t in _chu(x):
         dau, _, duoi = noi.partition('.'); ten = _TEN_O.get(dau.split()[0], dau.split()[0]) + (' ' + dau.split()[1] if ' ' in dau else '') + (f' ({duoi})' if duoi else '')
         if noi == 'giai_trinh.noi_dung': continue  # lời của chính tác giả, chép nguyên văn
@@ -142,6 +167,7 @@ def loi_van(x, du_pl, k=None):
             if m: o.append(f'{ten}: "{m}" là cách viết bị cấm (phần trăm AI, "do AI viết", "gian lận", "chắc chắn", đề nghị xử lý)')
             elif cau_ho_dau_vet(c) and dau.split()[0] in ('ket_luan', 'ly_do_muc', 'nguoi_doc', 'liem_chinh', 'chua_xac_minh') and duoi not in ('ten', 'vai_tro', 'nguoi_xac_minh'): o.append(f'{ten}: câu "{c.strip()[:60]}" nhắc tới AI mà không nêu dấu vết, vị trí hoặc việc cần làm rõ')
             if not du_pl and _mien_dk(noi, x) is None and _DK.search(sach(c)): o.append(f'{ten}: dẫn điều khoản hoặc tên văn bản khi chưa đối chiếu Công báo và quy định nội bộ')
+            if _mien_chuan(noi, x, rc) is None and rc.search(sach(c)): o.append(f'{ten}: nhắc chuẩn quốc tế khi chưa có người mở bản gốc đối chiếu (phap_ly.chuan_quoc_te)')
     return o
 
 def _mien_dk(noi, x):
@@ -150,12 +176,25 @@ def _mien_dk(noi, x):
     m = re.match(r'phat_hien (\d+)\.', noi)
     return 'miễn' if m and _DK.search(sach(x['phat_hien'][int(m[1]) - 1]['trich'])) else None
 
+def _mien_chuan(noi, x, r):
+    if noi in ('hanh_chinh.de_tai', 'giai_trinh.noi_dung') or noi.startswith('phap_ly'): return 'miễn'
+    m = re.match(r'phat_hien (\d+)\.', noi); return 'miễn' if m and r.search(sach(x['phat_hien'][int(m[1]) - 1]['trich'])) else None
+
 def giu_dieu_khoan(x):
     """Bản sơ bộ chưa đối chiếu: thay điều khoản, tên văn bản trong lời văn bằng câu giữ lại, để không bản nào in ra căn cứ chưa kiểm."""
     def di(v, noi=''):
         if isinstance(v, dict): return {k: di(z, f'{noi}.{k}' if noi else k) for k, z in v.items()}
         if isinstance(v, list): return [di(z, f'{noi} {i}') for i, z in enumerate(v, 1)]
         return re.sub(re.escape(GIU) + r'(?:[\s,;và]*' + re.escape(GIU) + ')+', GIU, _DK.sub(GIU, v)) if isinstance(v, str) and _mien_dk(noi, x) is None and _DK.search(v) else v
+    return di(x)
+
+def giu_chuan(x):
+    """Bản sơ bộ: thay tên chuẩn quốc tế chưa có người đối chiếu bằng câu giữ lại."""
+    r = _chuan_thieu(x)
+    def di(v, noi=''):
+        if isinstance(v, dict): return {k: di(z, f'{noi}.{k}' if noi else k) for k, z in v.items()}
+        if isinstance(v, list): return [di(z, f'{noi} {i}') for i, z in enumerate(v, 1)]
+        return r.sub(GIU_C, v) if isinstance(v, str) and _mien_chuan(noi, x, r) is None else v
     return di(x)
 
 def van_ban_hop_le(t):
@@ -190,7 +229,7 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
     if mc is None: o.append('chưa ghi mức cuối cùng (muc_cuoi)')
     cao = max([may, mc or 0] + [z['muc'] for z in nd]); xm = any(z['trang_thai'] == 'Đã xác minh có' for z in x['liem_chinh']); cau = any(z.startswith('Câu giống lời chatbot') for z in k['tong_hop']['nhom']); can = 2 if cao >= 2 or xm or cau else 1; tot = []
     for i, z in enumerate(nd, 1):
-        n = ngay(z['ngay']); l = [t for t, d in ((loi_nguoi(z['ten']), loi_nguoi(z['ten'])), ('thiếu chức danh, đơn vị', len(z['vai_tro'].strip()) < 3 or z['vai_tro'].startswith('Chưa')), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not n), (f'ngày đọc trước ngày chạy công cụ ({tu_ngay:%d/%m/%Y})', n and n < tu_ngay), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap'])) if d]
+        n = ngay(z['ngay']); l = [t for t, d in ((loi_nguoi(z['ten']), loi_nguoi(z['ten'])), ('thiếu chức danh, đơn vị', len(z['vai_tro'].strip()) < 3 or z['vai_tro'].startswith('Chưa')), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not n), (f'ngày đọc trước ngày chạy công cụ ({tu_ngay:%d/%m/%Y})', n and n < tu_ngay), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap']), (loi_xung_dot(z, hc['tac_gia']), loi_xung_dot(z, hc['tac_gia']))) if d]
         trung = [j for j, y in tot if cung_nguoi(y['ten'], z['ten'])]
         if trung: l.append(f'có vẻ cùng một người với người đọc {trung[0]} (đã bỏ học hàm, dấu, phụ chú khi so tên); nếu đúng là hai người thì ghi thêm tên đệm hoặc ngày sinh ở chức danh và dùng họ tên đầy đủ khác nhau')
         if l: o.append(f'người đọc {i}: ' + '; '.join(l))
@@ -212,5 +251,6 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
         if l: o.append(f'kết luận B dòng {z["ma"]}: {l}')
     for t, z in (('người lập', x['ky']['nguoi_lap']), ('phản biện', x['ky']['phan_bien']), ('chủ tịch', x['ky']['chu_tich'])):
         if z.strip() and loi_nguoi(z): o.append(f'phần ký, {t}: {loi_nguoi(z)}')
-    if x['phap_ly']['dieu_khoan_dan'] and not du: o.append('có dẫn điều khoản nhưng chưa đủ điều kiện (thiếu ngày đối chiếu Công báo, ngày quy định nội bộ, hoặc tên người đối chiếu)')
+    if x['phap_ly']['dieu_khoan_dan'] and not du: o.append('có dẫn điều khoản nhưng chưa đủ điều kiện (thiếu ngày đối chiếu Công báo, ngày quy định nội bộ, họ tên hoặc chức danh người đối chiếu)')
+    if len(chuan_du(x)) < len(x['phap_ly']['chuan_quoc_te']): o.append('có dẫn chuẩn quốc tế nhưng thiếu phiên bản, mục, ngày đối chiếu, họ tên hoặc chức danh người đối chiếu')
     return o + loi_van(x, du, k)

@@ -333,7 +333,7 @@
     "nguoi_doi_chieu": {
      "type": "string",
      "default": "Chưa ghi",
-     "description": "Người đối chiếu"
+     "description": "Họ tên đầy đủ của NGƯỜI đã mở bản chính để đối chiếu; trợ lý AI không tính"
     },
     "dieu_khoan_dan": {
      "type": "array",
@@ -341,7 +341,56 @@
       "type": "string"
      },
      "default": [],
-     "description": "Điều khoản muốn dẫn; chỉ in ra khi đủ hai ngày trên"
+     "description": "Điều khoản muốn dẫn; chỉ in ra khi đủ hai ngày, họ tên và chức danh người đối chiếu"
+    },
+    "vai_tro_doi_chieu": {
+     "type": "string",
+     "default": "Chưa ghi",
+     "description": "Chức danh, đơn vị của người đối chiếu"
+    },
+    "chuan_quoc_te": {
+     "type": "array",
+     "default": [],
+     "description": "Chuẩn quốc tế muốn nhắc tên trong báo cáo. Chỉ để tham khảo, không thay pháp luật và quy định nội bộ",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "chuan",
+       "phien_ban",
+       "muc",
+       "ngay_doi_chieu"
+      ],
+      "properties": {
+       "chuan": {
+        "type": "string",
+        "enum": [
+         "COPE",
+         "ICMJE",
+         "WAME",
+         "European Code of Conduct",
+         "ERA Living Guidelines"
+        ],
+        "default": "COPE",
+        "description": "Tên chuẩn"
+       },
+       "phien_ban": {
+        "type": "string",
+        "default": "",
+        "description": "Phiên bản hoặc ngày cập nhật của bản đã mở"
+       },
+       "muc": {
+        "type": "string",
+        "default": "",
+        "description": "Mục, tiểu mục"
+       },
+       "ngay_doi_chieu": {
+        "type": "string",
+        "default": "",
+        "description": "Ngày người đối chiếu mở bản gốc, dd/mm/yyyy"
+       }
+      }
+     }
     }
    }
   },
@@ -432,6 +481,64 @@
       "type": "boolean",
       "default": false,
       "description": "Không hướng dẫn, không đồng tác giả; ghi mức trước khi biết mức của người kia"
+     },
+     "xung_dot": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "description": "Khai báo xung đột lợi ích, do chính người đọc khai. Chưa khai đủ thì không được chấp nhận là người đọc",
+      "properties": {
+       "tac_gia": {
+        "type": "string",
+        "enum": [
+         "Không liên quan",
+         "Có liên quan",
+         "Chưa khai"
+        ],
+        "default": "Chưa khai",
+        "description": "Với tác giả: họ hàng, hướng dẫn, đồng tác giả, cấp trên hoặc cấp dưới trực tiếp, mâu thuẫn, tiền bạc"
+       },
+       "nguoi_huong_dan": {
+        "type": "string",
+        "enum": [
+         "Không liên quan",
+         "Có liên quan",
+         "Chưa khai"
+        ],
+        "default": "Chưa khai",
+        "description": "Với người hướng dẫn: như trên"
+       },
+       "co_so": {
+        "type": "string",
+        "enum": [
+         "Không liên quan",
+         "Có liên quan",
+         "Chưa khai"
+        ],
+        "default": "Chưa khai",
+        "description": "Với cơ sở đào tạo hoặc nơi lấy số liệu: đang làm việc, giảng dạy, nhận thù lao. Có thì phải mô tả ở mo_ta"
+       },
+       "mo_ta": {
+        "type": "string",
+        "default": "",
+        "description": "Mô tả mối liên quan; bắt buộc khi có ô ghi \"Có liên quan\""
+       },
+       "khai_bao": {
+        "type": "string",
+        "enum": [
+         "Đã khai báo không xung đột",
+         "Có xung đột",
+         "Chưa khai báo"
+        ],
+        "default": "Chưa khai báo",
+        "description": "Chỉ \"Đã khai báo không xung đột\" mới được chấp nhận"
+       },
+       "ngay": {
+        "type": "string",
+        "default": "",
+        "description": "Ngày khai, dd/mm/yyyy; không sau ngày đọc"
+       }
+      }
      }
     }
    }

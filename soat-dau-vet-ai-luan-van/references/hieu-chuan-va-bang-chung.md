@@ -1,5 +1,28 @@
 # Hiệu chuẩn, độ chính xác và nguồn
 
+## Đọc trước: bốn lỗ hổng của mẫu
+Mọi con số trong tệp này chịu bốn giới hạn sau. Dẫn số thì phải dẫn kèm giới hạn.
+
+| Giới hạn | Nên hiểu là |
+|---|---|
+| **Cả 41 luận văn là PDF, chưa có tệp `.docx` thật nào** | Mọi quy tắc chỉ có ở Word (chữ ẩn, nền, khung chữ, metadata, biểu đồ) chưa có số báo oan thật; mới thử bằng tệp tự dựng |
+| **Một cơ sở chiếm 20/41 quyển (49%)**; không có cơ sở miền Nam | Tỷ lệ báo oan nghiêng theo lối viết của cơ sở đó. Trường khác, vùng khác: chưa biết |
+| **Chưa có luận văn nào mà tác giả xác nhận đã dùng AI** | Tỷ lệ bỏ lọt trên luận văn thật là **chưa biết**. Các số 95 đến 97% đo trên đoạn AI viết sẵn, không áp dụng cho luận văn |
+| **16 quyển thử đã chạy lại nhiều lần** | Không còn là phép thử độc lập |
+
+Vì vậy "mức 0" không chứng minh bài sạch, và "mức 1, 2" do văn phong không chứng minh điều gì về tác giả.
+
+## Khi nào bắt buộc hiệu chuẩn lại
+| Tình huống | Phải làm | Chưa làm thì |
+|---|---|---|
+| Ngành ngoài y khoa | Chạy `--nganh khac`; từ 20 quyển cùng ngành trước 12/2022 để mở phần văn phong, từ 60 quyển để dùng cho hội đồng | Script khóa phần văn phong |
+| Cơ sở chưa có trong 6 cơ sở của mẫu, nhất là miền Nam | Chạy trên 20 đến 30 quyển cũ của trường để xem mức nền; từ 60 quyển để dùng cho hội đồng | Phần văn phong chỉ để chọn đoạn cần đọc, không nêu làm căn cứ. **Script không tự chặn trường hợp này**, người dùng phải tự giữ |
+| Bậc học hoặc thể loại khác (khóa luận đại học, bài báo, đề tài cơ sở) | Như trên, theo đúng bậc và thể loại | Như trên |
+| Đổi mô hình, ngưỡng, cách chuẩn hóa chữ | Đo lại toàn bộ | Không dùng số cũ |
+| Có họ AI mới phổ biến, hoặc đã quá 12 tháng | Đo lại phần bắt được | Ghi rõ ngày đo |
+
+Các phần không dựa vào văn phong (dấu vết trong tệp, tra tài liệu tham khảo, số liệu, trùng lặp) không cần hiệu chuẩn theo ngành, nhưng vẫn phải có người mở ra xem. Cách làm ở mục "Hiệu chuẩn lại cho đơn vị". Hiệu chuẩn xong thì điền `hanh_chinh.hieu_chuan_lai`: bao nhiêu quyển, của đâu, ngày nào.
+
 ## Mô hình điểm máy
 Hồi quy logistic trên cụm 1 đến 3 tiếng (6.593 cụm), chỉ giữ cụm có tần suất gần nhau (chênh không quá 5 lần) giữa năm nguồn văn người viết, để máy không học theo chủ đề. Đọc được từng cụm kéo điểm. Thuần Python, không cần GPU. Dựng ngày 25/12/2026, học lại ngày 26/12/2026 (bản 1.2).
 

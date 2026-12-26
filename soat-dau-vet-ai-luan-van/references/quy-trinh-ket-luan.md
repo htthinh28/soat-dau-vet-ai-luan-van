@@ -15,9 +15,24 @@ Bắt buộc trước khi xuất báo cáo chính thức khi có một trong ba:
 
 1. Không hướng dẫn, không đồng tác giả, không có quyền lợi liên quan. Phải là người; trợ lý AI không tính.
 2. Mỗi người đọc và ghi mức **trước khi** biết mức của người kia.
-3. Ghi đủ: họ tên, chức danh, ngày đọc, mức, lý do giữ, nâng hoặc hạ.
+3. Ghi đủ: họ tên, chức danh, ngày đọc, mức, lý do giữ, nâng hoặc hạ, và **khai báo xung đột lợi ích** (mục dưới).
 4. Lệch nhau: họp đối chiếu từng phát hiện, mức cuối phải trùng mức của một trong hai người và có `ly_do_muc`. Không lấy trung bình. Lệch từ 2 mức, hoặc không thống nhất được, thì mời người thứ ba; script chặn báo cáo chính thức khi lệch từ 2 mức mà chưa có người thứ ba.
 5. Từ mức 1 trở lên: đủ 11 tình huống báo oan ở mục 8 phải được xét.
+
+## Khai báo xung đột lợi ích của người đọc
+**Chưa ghi "Đã khai báo không xung đột" thì chưa được chấp nhận là người đọc.** Khai trước khi mở bài, chậm nhất trong ngày đọc. Người đọc tự khai; người khác, kể cả trợ lý AI, không điền thay. Điền ở `nguoi_doc[].xung_dot`:
+
+| Trường | Hỏi gì | Nếu "Có liên quan" |
+|---|---|---|
+| `tac_gia` | Họ hàng, hướng dẫn, đồng tác giả, cấp trên hoặc cấp dưới trực tiếp, đang tranh chấp, có quan hệ tiền bạc với tác giả | Thay người khác |
+| `nguoi_huong_dan` | Như trên, với người hướng dẫn | Thay người khác |
+| `co_so` | Đang làm việc, giảng dạy, nhận thù lao ở cơ sở đào tạo hoặc nơi lấy số liệu | Mô tả ở `mo_ta`; vẫn được nhận nếu người đọc khai không xung đột |
+| `khai_bao` | "Đã khai báo không xung đột", "Có xung đột", "Chưa khai báo" | "Có xung đột" thì thay người khác |
+| `ngay` | Ngày khai | Không được sau ngày đọc |
+
+Vì sao cùng cơ sở không bị loại hẳn: hội đồng thường gồm giảng viên của chính trường, loại hết thì không còn người đọc. Mối liên quan được in ra báo cáo để hội đồng và tác giả tự xét. Nên có ít nhất một người đọc ngoài cơ sở khi mức từ 2. Quy định của trường chặt hơn thì theo trường.
+
+Script chặn khi thiếu ô, khi ghi "không xung đột" mà có liên quan với tác giả hoặc người hướng dẫn, và khi người đọc trùng tên tác giả. **Script không biết lời khai có đúng không.** Giữ bản khai có chữ ký tay trong hồ sơ. Phát hiện khai sai thì bỏ kết quả của người đó và đọc lại.
 
 ## Quy tắc xếp mức
 Đếm **nhóm độc lập**, không đếm số dấu vết:

@@ -108,7 +108,15 @@
    "ngay": "20/12/2026",
    "muc": 1,
    "ly_do": "Đã mở đoạn 45 và bài gốc, nội dung khớp, không có dấu vết khác.",
-   "doc_lap": true
+   "doc_lap": true,
+   "xung_dot": {
+    "tac_gia": "Không liên quan",
+    "nguoi_huong_dan": "Không liên quan",
+    "co_so": "Có liên quan",
+    "mo_ta": "Giảng viên cùng trường, khác bộ môn với tác giả và người hướng dẫn.",
+    "khai_bao": "Đã khai báo không xung đột",
+    "ngay": "19/12/2026"
+   }
   },
   {
    "ten": "VÍ DỤ - Người đọc 2",
@@ -116,7 +124,15 @@
    "ngay": "20/12/2026",
    "muc": 1,
    "ly_do": "Đã mở đoạn 45 và bài gốc, nội dung khớp, không có dấu vết khác.",
-   "doc_lap": true
+   "doc_lap": true,
+   "xung_dot": {
+    "tac_gia": "Không liên quan",
+    "nguoi_huong_dan": "Không liên quan",
+    "co_so": "Không liên quan",
+    "mo_ta": "",
+    "khai_bao": "Đã khai báo không xung đột",
+    "ngay": "19/12/2026"
+   }
   }
  ],
  "liem_chinh": [],

@@ -22,6 +22,8 @@ BAO_OAN = ['Đoạn dịch từ hướng dẫn, sách', 'Định nghĩa, cơ ch�
            'Lỗi PDF, OCR, phông chữ', 'Từ chuyên ngành trùng giọng AI (y tế công cộng, điều dưỡng)', 'Luận văn nghiên cứu về AI, trích chuỗi máy hợp lệ', 'Chữ ẩn hoặc chữ trắng do mẫu Word, kiểu bảng', 'Tài liệu tiếng Việt, sách không có trong Crossref, PubMed']
 MINH_CHUNG = ['Các bản nháp có ngày, lịch sử phiên bản', 'Tệp số liệu gốc và cú pháp phân tích (SPSS, R, Stata)', 'Thư viện EndNote hoặc Zotero, toàn văn các bài đã trích', 'Phiếu thu thập, sổ thu thập số liệu', 'Nhật ký câu lệnh (prompt) và lịch sử trao đổi với công cụ AI', 'Phiếu khai báo sử dụng AI']
 CAN_CU_CI = [['Dữ liệu hiệu chuẩn', 'Chủ yếu luận văn, luận án y khoa trước 2023: 25 quyển để chỉnh (dùng được 22, 3 quyển hỏng lớp chữ), 16 quyển để thử, từ 6 cơ sở; thêm Tạp chí Y học Việt Nam 2017 đến 10/2022 (hai tập, xem hieu-chuan-va-bang-chung.md). Chưa có luận văn của cơ sở đang dùng, trừ khi đã tự hiệu chuẩn lại'],
+             ['Giới hạn của mẫu', '20/41 quyển từ một cơ sở, không có cơ sở miền Nam. Cả 41 quyển là PDF: chưa có số báo oan trên tệp Word thật. Chưa có luận văn nào mà tác giả xác nhận đã dùng AI, nên chưa biết tỷ lệ bỏ lọt thật. 16 quyển thử đã được chạy lại nhiều lần, không còn là phép thử độc lập'],
+             ['Khi nào phải hiệu chuẩn lại', 'Trước khi dùng phần văn phong cho ngành ngoài y khoa, cho cơ sở chưa có trong mẫu, cho bậc học hoặc thể loại khác, hoặc khi đổi mô hình. Chưa làm thì phần văn phong chỉ để chọn đoạn cần đọc'],
              ['Báo oan theo quyển', '0/16 quyển thử bị xếp từ mức 1. Khoảng tin cậy 95%: 0 đến 20,6% (cận trên một phía 17,1%). Mẫu nhỏ, chưa đủ để nói "không báo oan"'],
              ['Báo oan theo đoạn', '3/1.977 đoạn vượt ngưỡng vừa (0,15%). Khoảng tin cậy 95%: 0,03 đến 0,44%; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn'],
              ['Bỏ lọt', 'Văn do mô hình mới viết trọn: bắt 1/8 đoạn (khoảng tin cậy 95%: 0,3 đến 52,7%). Văn người viết được mô hình mới trau chuốt: bắt 0/6 đoạn (0 đến 45,9%). Phần lớn việc trau chuốt có thể lọt'],
@@ -37,6 +39,10 @@ vn = lambda v: f'{v:g}'.replace('.', ',') if isinstance(v, float) else '—' if 
 sach = lambda v: ''.join(c for c in str(v) if c in '\n\t' or ord(c) >= 32 and not 0xd800 <= ord(c) <= 0xdfff and ord(c) not in (0xfffe, 0xffff))
 def rut(t, n):
     t = ' '.join(str(t).split()); return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
+
+def xung_dot(z, tac_gia):
+    d = z['xung_dot']; l = KS.loi_xung_dot(z, tac_gia)
+    return f"{d['khai_bao']}. Tác giả: {d['tac_gia'].lower()}; người hướng dẫn: {d['nguoi_huong_dan'].lower()}; cơ sở: {d['co_so'].lower()}" + (f" ({d['mo_ta'].strip()})" if d['mo_ta'].strip() else '') + (f'. CHƯA CHẤP NHẬN: {l}' if l else '')
 
 class BaoCao:
     def __init__(self, k, x, da_doc, chinh_thuc=False, thieu=(), bam_kq='', ma_nk=''):
@@ -129,7 +135,7 @@ class BaoCao:
         self.h2('1.3. Ma trận ba tầng và căn cứ pháp lý'); self.doan('Khung tham khảo; quy định nội bộ của cơ sở đào tạo được ưu tiên.', nghieng=True)
         gd = {z['ma']: z['trang_thai'] for z in x['ma_tran_ai']}
         self.bang(['Số', 'Tầng', 'Việc dùng AI', 'Trạng thái ở luận văn này'], [[i, a, b, gd.get(i) or c] for i, (a, b, c) in enumerate(self.ma_tran(), 1)], [1, 3.3, 6, 5.7])
-        self.bang(['Căn cứ pháp lý', 'Nội dung'], [['Tình trạng đối chiếu', cau_pl], ['Người đối chiếu', x['phap_ly']['nguoi_doi_chieu']], ['Điều khoản được dẫn', '; '.join(x['phap_ly']['dieu_khoan_dan']) or 'Không dẫn điều khoản nào' if du_pl else 'Không in điều khoản' + (f" ({len(x['phap_ly']['dieu_khoan_dan'])} điều khoản bị giữ lại)" if x['phap_ly']['dieu_khoan_dan'] else '')]], [4.5, 11.5])
+        self.bang(['Căn cứ pháp lý', 'Nội dung'], [['Tình trạng đối chiếu', cau_pl], ['Người đối chiếu', x['phap_ly']['nguoi_doi_chieu'] + (', ' + x['phap_ly']['vai_tro_doi_chieu'] if not x['phap_ly']['vai_tro_doi_chieu'].startswith('Chưa') else ' (chưa ghi chức danh)')], ['Điều khoản được dẫn', '; '.join(x['phap_ly']['dieu_khoan_dan']) or 'Không dẫn điều khoản nào' if du_pl else 'Không in điều khoản' + (f" ({len(x['phap_ly']['dieu_khoan_dan'])} điều khoản bị giữ lại)" if x['phap_ly']['dieu_khoan_dan'] else '')], ['Chuẩn quốc tế (chỉ tham khảo, không thay pháp luật Việt Nam và quy định nội bộ)', '; '.join(f"{z['chuan']}, {z['phien_ban']}, {z['muc']} (đối chiếu ngày {z['ngay_doi_chieu']})" for z in KS.chuan_du(x)) or ('Không in: chưa có người đối chiếu' if x['phap_ly']['chuan_quoc_te'] else 'Không dẫn')]], [4.5, 11.5])
         # 2
         self.h1(2); tt = k['truc_tiep']; kt = k['ky_thuat']; ky = k['ky_tu']
         self.h2('2.1. Dấu vết chatbot và trích dẫn AI làm nguồn sơ cấp')
@@ -167,8 +173,8 @@ class BaoCao:
         self.muc5(); self.muc6()
         # 7
         self.h1(7); self.h2('7.1. Người đọc độc lập')
-        self.bang(['Người đọc', 'Chức danh, đơn vị', 'Ngày đọc', 'Mức', 'Lý do giữ, nâng hoặc hạ mức', 'Độc lập'], [[z['ten'] or 'Chưa ghi', z['vai_tro'], z['ngay'] or 'Chưa ghi', str(z['muc']), z['ly_do'] or 'Chưa ghi', 'Có cam kết' if z['doc_lap'] else 'Chưa cam kết'] for z in x['nguoi_doc']], [3, 3, 2.2, 1.2, 4.8, 1.8], trong='Chưa thực hiện')
-        self.doan('Báo cáo chính thức cần ít nhất hai người đọc độc lập khi có mức từ 2 trở lên, có câu giống lời chatbot hoặc câu lệnh, hoặc có vi phạm liêm chính đã xác minh. Hai người lệch nhau từ 2 mức thì cần người thứ ba.', nghieng=True, co=10.5)
+        self.bang(['Người đọc', 'Chức danh, đơn vị', 'Ngày đọc', 'Mức', 'Lý do giữ, nâng hoặc hạ mức', 'Độc lập', 'Xung đột lợi ích'], [[z['ten'] or 'Chưa ghi', z['vai_tro'], z['ngay'] or 'Chưa ghi', str(z['muc']), z['ly_do'] or 'Chưa ghi', 'Có cam kết' if z['doc_lap'] else 'Chưa cam kết', xung_dot(z, hc['tac_gia'])] for z in x['nguoi_doc']], [2.3, 2.2, 2.1, 1.4, 3.1, 1.5, 3.4], trong='Chưa thực hiện')
+        self.doan('Báo cáo chính thức cần ít nhất hai người đọc độc lập khi có mức từ 2 trở lên, có câu giống lời chatbot hoặc câu lệnh, hoặc có vi phạm liêm chính đã xác minh. Hai người lệch nhau từ 2 mức thì cần người thứ ba. Người đọc nào chưa ghi "Đã khai báo không xung đột" thì không được tính.', nghieng=True, co=10.5)
         self.h2('7.2. Phát hiện khi đọc bằng mắt'); self.doan('Trạng thái: ' + ('đã đọc thẩm định bằng mắt.' if self.da_doc else 'Chưa thực hiện bước đọc thẩm định chuyên gia.'), True)
         self.bang(['Vị trí', 'Trích dẫn', 'Dấu vết', 'Mức độ', 'Cách giải thích khác'], [[z['vi_tri'], z['trich'], z['dau_vet'], z['muc_do'], z['giai_thich_khac']] for z in x['phat_hien']], [2.5, 4.8, 3.5, 1.7, 3.5], trong=KHONG if self.da_doc else 'Chưa thực hiện')
         # 8
@@ -194,9 +200,9 @@ class BaoCao:
         self.bang(['Nội dung', 'Số đo và cách hiểu'], [[a, b.replace('{nganh}', ng)] for a, b in CAN_CU_CI], [4, 12])
         for z in GIOI_HAN: self.doan(z, st='List Bullet')
         self.h2('10.3. Chuỗi giám sát và lưu giữ dữ liệu')
-        self.bang(['Thông tin', 'Giá trị'], [['Phiên bản skill', f"v{gs['phien_ban']}"], ['SHA-256 bộ script', gs['bam_script']], ['SHA-256 tài liệu hướng dẫn của skill', gs.get('bam_tai_lieu') or 'Chưa ghi'], ['SHA-256 mô hình điểm máy', gs['bam_mo_hinh']], ['SHA-256 tệp gốc', gs['bam_tep_goc']], ['Người chạy', gs['nguoi_chay']], ['Thời điểm chạy', gs['thoi_diem']], ['Thời điểm lập báo cáo', GS.luc()], ['Tùy chọn khi chạy', '; '.join(f'{a} = {b}' for a, b in gs['tuy_chon'].items())], ['SHA-256 ket_qua.json', self.bam_kq], ['Mã dòng cuối của nhật ký trước khi lập báo cáo', self.ma_nk or 'Chưa ghi'], ['Ký nhật ký bằng khóa HMAC', 'Có; khóa do người khác giữ mới có giá trị' if GS.KHOA else 'Không'], ['SHA-256 văn bản cho phép dùng AI đám mây', dl['bam_van_ban_cho_phep'] or (KAD if dl['ai_dam_may'] != 'Có' else 'Chưa ghi')],
+        self.bang(['Thông tin', 'Giá trị'], [['Phiên bản skill', f"v{gs['phien_ban']}"], ['SHA-256 bộ script', gs['bam_script']], ['SHA-256 tài liệu hướng dẫn của skill', gs.get('bam_tai_lieu') or 'Chưa ghi'], ['SHA-256 mô hình điểm máy', gs['bam_mo_hinh']], ['SHA-256 tệp gốc', gs['bam_tep_goc']], ['Người chạy', gs['nguoi_chay']], ['Thời điểm chạy', gs['thoi_diem']], ['Thời điểm lập báo cáo', GS.luc()], ['Tùy chọn khi chạy', '; '.join(f'{a} = {b}' for a, b in gs['tuy_chon'].items())], ['SHA-256 ket_qua.json', self.bam_kq], ['Mã dòng cuối của nhật ký trước khi lập báo cáo', self.ma_nk or 'Chưa ghi'], ['Khóa bí mật (HMAC)', 'Có; khóa do người khác giữ mới có giá trị' if GS.KHOA else 'KHÔNG CÓ: chuỗi băm này tự nó không chứng minh được nhật ký chưa bị dựng lại'], ['Biên bản giấy đã chép mã dòng cuối (điền tay sau khi in)', 'Số ………… ngày …/…/……; mã dòng cuối …………………………; người có trách nhiệm ký, ghi rõ họ tên, chức danh …………………'], ['SHA-256 văn bản cho phép dùng AI đám mây', dl['bam_van_ban_cho_phep'] or (KAD if dl['ai_dam_may'] != 'Có' else 'Chưa ghi')],
             ['Hạn lưu ket_qua.json', f"Xóa trước {gs['xoa_truoc']} ({gs['luu_ngay']} ngày), trừ khi đang có khiếu nại; tệp chứa nguyên văn nhiều đoạn luận văn"], ['Quyền truy cập', dl['quyen_truy_cap']]], [4.5, 11.5])
-        self.doan('Giới hạn của chuỗi giám sát: mã băm phát hiện việc sửa, xóa, cắt bớt sau khi chạy, nhưng nếu không có khóa bí mật thì người có quyền ghi vào thư mục vẫn có thể dựng lại toàn bộ nhật ký; có khóa HMAC thì người giữ khóa vẫn làm được. Nên giao phiếu biên nhận mã băm cho người thứ ba giữ. Muốn dùng làm chứng cứ, chép mã dòng cuối ở bảng trên vào biên bản có chữ ký tay, hoặc ký số có dấu thời gian.', nghieng=True, co=10.5)
+        self.doan('Giới hạn của chuỗi giám sát: mã băm phát hiện việc sửa, xóa, cắt bớt sau khi chạy, nhưng nếu không có khóa bí mật thì người có quyền ghi vào thư mục vẫn có thể dựng lại toàn bộ nhật ký; có khóa HMAC thì người giữ khóa vẫn làm được. Nên giao phiếu biên nhận mã băm cho người thứ ba giữ. Khi dùng làm hồ sơ chính thức, BẮT BUỘC chép mã dòng cuối của nhật ký vào biên bản có chữ ký tay của người có trách nhiệm, không phải người chạy công cụ. Việc lập báo cáo này ghi thêm một dòng vào nhật ký, nên mã phải chép là mã script in ra màn hình sau khi lập báo cáo; mã ở bảng trên là mã ngay trước đó.', nghieng=True, co=10.5)
         t = self.g.add_table(rows=1, cols=3); t.autofit = False
         for c, (a, b) in zip(t.rows[0].cells, (('NGƯỜI LẬP BÁO CÁO', x['ky']['nguoi_lap']), ('PHẢN BIỆN / THẨM ĐỊNH VIÊN', x['ky']['phan_bien']), ('CHỦ TỊCH HỘI ĐỒNG HOẶC TRƯỞNG ĐƠN VỊ', x['ky']['chu_tich']))):
             c.width = Cm(5.33); q = c.paragraphs[0]; q.alignment = CAN.CENTER; s = q.add_run(a); s.bold = True; s.font.size = Pt(10.5)
@@ -288,6 +294,7 @@ def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False, tep_goc=None):
     if cam: raise SystemExit('Không xuất báo cáo, kể cả bản sơ bộ, khi lời văn có câu kết tội hoặc phần trăm AI:\n  - ' + '\n  - '.join(cam))
     if chinh_thuc and thieu: raise SystemExit('CHƯA ĐỦ ĐIỀU KIỆN xuất báo cáo chính thức:\n  - ' + '\n  - '.join(thieu) + '\nBỏ --chinh-thuc để ra bản sơ bộ.')
     if not KS.phap_ly(x)[0]: x = KS.giu_dieu_khoan(x)
+    x = KS.giu_chuan(x)
     b = GS.bam(kq); ra = str(ra); cha = os.path.dirname(os.path.abspath(ra))
     if not ra.lower().endswith('.docx'): raise SystemExit(f'Tên báo cáo phải có đuôi .docx: {ra}')
     if not os.path.isdir(cha): GS.thu_muc_rieng(cha)
@@ -300,4 +307,4 @@ def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False, tep_goc=None):
     GS.ghi(thu_muc, 'bao_cao_chinh_thuc' if chinh_thuc else 'bao_cao_so_bo', bam_ket_qua=b, bam_nhan_xet=GS.bam(nx) if nx else '', duong_dan_nhan_xet=os.path.abspath(nx) if nx else '', tep_bao_cao=os.path.basename(ra), duong_dan_bao_cao=os.path.abspath(ra), bam_bao_cao=GS.bam(ra)); return ra
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(); p.add_argument('kq'); p.add_argument('nx', nargs='?'); p.add_argument('-o', default='Bao_cao.docx'); p.add_argument('--chinh-thuc', action='store_true', help='chỉ xuất khi đủ điều kiện'); p.add_argument('--khoa-hmac', help='tệp khóa đã dùng khi chạy phan_tich.py'); p.add_argument('--tep-goc', help='đường dẫn tệp luận văn gốc, nếu đã chuyển chỗ sau khi chạy'); a = p.parse_args(); GS.dat_khoa(a.khoa_hmac); print(lap(a.kq, a.nx, a.o, a.chinh_thuc, a.tep_goc))
+    p = argparse.ArgumentParser(); p.add_argument('kq'); p.add_argument('nx', nargs='?'); p.add_argument('-o', default='Bao_cao.docx'); p.add_argument('--chinh-thuc', action='store_true', help='chỉ xuất khi đủ điều kiện'); p.add_argument('--khoa-hmac', help='tệp khóa đã dùng khi chạy phan_tich.py'); p.add_argument('--tep-goc', help='đường dẫn tệp luận văn gốc, nếu đã chuyển chỗ sau khi chạy'); a = p.parse_args(); GS.dat_khoa(a.khoa_hmac); print(lap(a.kq, a.nx, a.o, a.chinh_thuc, a.tep_goc)); print('Mã dòng cuối của nhật ký:', GS.kiem_nhat_ky(os.path.dirname(os.path.abspath(a.kq)))[0][-1]['ma']); print('Dùng làm hồ sơ chính thức: chép mã này vào biên bản có chữ ký tay của người có trách nhiệm.' + ('' if GS.KHOA else ' Nhật ký không có khóa bí mật nên tự nó không chứng minh được là chưa bị dựng lại.'))

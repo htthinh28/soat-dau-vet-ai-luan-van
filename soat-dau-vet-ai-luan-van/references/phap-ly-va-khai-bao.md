@@ -6,9 +6,19 @@
 Trước khi dẫn, một người có trách nhiệm phải:
 1. Mở bản đăng Công báo, đọc đúng điều, khoản, điểm; kiểm văn bản sửa đổi, thay thế và thời điểm áp dụng cho khóa học đó.
 2. Lấy quy định nội bộ của cơ sở về liêm chính và dùng AI đang có hiệu lực, ghi ngày.
-3. Điền `phap_ly` trong `nhan_xet.json`: `doi_chieu_cong_bao`, `quy_dinh_noi_bo` (dd/mm/yyyy), `nguoi_doi_chieu`, `dieu_khoan_dan`.
+3. Điền `phap_ly` trong `nhan_xet.json`: `doi_chieu_cong_bao`, `quy_dinh_noi_bo` (dd/mm/yyyy), `nguoi_doi_chieu` (họ tên đầy đủ), `vai_tro_doi_chieu` (chức danh, đơn vị), `dieu_khoan_dan`.
 
-Đủ thì báo cáo ghi: **"đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …"**. Thiếu một ngày, hoặc thiếu tên người đối chiếu, thì báo cáo ghi **"Chưa đủ điều kiện dẫn điều khoản"** và script giữ lại, không in điều khoản.
+**Cổng này chạy thế nào.** Báo cáo chính thức chỉ được dẫn điều khoản khi `phap_ly` có đủ **bốn thứ**: ngày đối chiếu Công báo, ngày quy định nội bộ, họ tên và chức danh một người thật.
+
+| Tình huống | Bản sơ bộ | Bản chính thức |
+|---|---|---|
+| Không dẫn điều khoản nào | Xuất bình thường | Xuất bình thường, ghi "Chưa đủ điều kiện dẫn điều khoản" |
+| Có dẫn, thiếu một trong bốn thứ, hoặc tên là tên AI | Thay bằng câu giữ lại | **Chặn** |
+| Có dẫn, đủ bốn thứ | In | In kèm tên, chức danh, hai ngày |
+
+Script chỉ kiểm được là các ô đã điền và không phải tên AI. **Script không biết người đó có mở bản Công báo thật hay không**; người ký báo cáo chịu trách nhiệm về việc này. Trợ lý AI không được điền thay.
+
+Đủ thì báo cáo ghi: **"đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …"**. Thiếu một ngày, hoặc thiếu họ tên, chức danh người đối chiếu, thì báo cáo ghi **"Chưa đủ điều kiện dẫn điều khoản"** và script giữ lại, không in điều khoản.
 
 | Văn bản | Bản Công báo | Tình trạng đối chiếu của skill |
 |---|---|---|
@@ -57,15 +67,25 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 
 **Mức xác minh (26/12/2026):** các điều nêu trên đã xem trực tiếp trên bản Công báo (TT 53/2026) và bản có dấu (TT 95/2026, Điều 17 đến 25). Các điều của TT 23/2021, TT 18/2021 trong bảng trên cũng đã xem trên trang Công báo điện tử; phần còn lại của hai văn bản này chưa đọc hết. Các điều khác đọc qua công cụ tóm tắt. Mọi trích dẫn vào biên bản phải do người mở lại bản chính.
 
-## Chuẩn quốc tế
-- **ICMJE, cập nhật 01/2026, mục V.A:** AI không được là tác giả; con người chịu trách nhiệm về toàn bộ nội dung; phải khai có dùng AI hay không và dùng ra sao; không dùng nội dung do AI tạo làm nguồn sơ cấp. Mục V cũng lưu ý đưa bản thảo của người khác lên hệ thống AI có thể vi phạm bảo mật. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html
-- **COPE (13/02/2023):** AI không đủ tư cách tác giả; dùng AI để viết, tạo hình, thu thập và phân tích dữ liệu thì phải công khai trong bài. https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools (địa chỉ cũ node/56046 đã đổi)
-- **WAME (sửa 31/05/2023):** chatbot không được là tác giả; tác giả phải minh bạch khi dùng. https://wame.org/page3.php?id=106
+## Tham chiếu chuẩn quốc tế
+**Chỉ để tham khảo.** Các chuẩn này không thay pháp luật Việt Nam và quy định nội bộ của cơ sở đào tạo; khác nhau thì theo pháp luật và quy định nội bộ. Phần lớn viết cho bài báo hoặc dự án nghiên cứu, không viết cho luận văn. Không dùng một mình để kết luận ai vi phạm.
 
-Đây là chuẩn cho **bài báo**. Với luận văn chỉ dùng để tham khảo, trừ khi trường dẫn chiếu.
+**Chỉ được dẫn vào báo cáo sau khi có người đối chiếu.** Người đó mở bản gốc, rồi điền `phap_ly.chuan_quoc_te` (tên chuẩn, phiên bản, mục, ngày) cùng họ tên, chức danh ở `nguoi_doi_chieu`, `vai_tro_doi_chieu`. Thiếu thì bản sơ bộ tự thay tên chuẩn bằng "[chuẩn quốc tế chưa đối chiếu: giữ lại]", bản chính thức bị chặn.
+
+Bảng dưới do trợ lý AI đọc qua công cụ tóm tắt ngày 26/12/2026. **Chưa có người đối chiếu.**
+
+| Chuẩn | Phiên bản đã xem | Điểm liên quan |
+|---|---|---|
+| **COPE, Authorship and AI tools** (tuyên bố lập trường) | Rà soát 13/02/2023; trang ghi Version 1 đăng 20/08/2024. https://doi.org/10.24318/cCVRZBms | AI không được là tác giả. Dùng AI để viết, tạo hình, thu thập hoặc phân tích dữ liệu thì khai công cụ nào, dùng ra sao. Tác giả chịu trách nhiệm toàn bộ |
+| **ICMJE Recommendations, mục V.A** | Cập nhật 01/2026. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html | Khai có dùng AI hay không và dùng ra sao; không ghi AI là tác giả; không dùng nội dung AI làm nguồn sơ cấp; không khai có thể phải đính chính, có trường hợp bị coi là sai phạm |
+| **The European Code of Conduct for Research Integrity** (ALLEA) | Bản sửa đổi 2023, tháng 6/2023. https://doi.org/10.26356/ECOC | 3.1: sai phạm gồm bịa đặt, làm sai lệch, đạo văn; giấu việc dùng AI và tự đạo văn thuộc nhóm hành vi không chấp nhận được. 3.2: suy đoán vô tội, khai báo xung đột lợi ích, giữ kín, cho người bị nêu biết đủ nội dung và được trả lời. 2.8: người thẩm định cũng phải công khai việc dùng AI |
+| **ERA Living Guidelines on the responsible use of generative AI in research** (Ủy ban châu Âu, Diễn đàn ERA) | **Bản thứ tư, 15/10/2026**; dự kiến sửa tiếp quý 3/2027. https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en?filename=ec_rtd_ai-guidelines.pdf | Không ràng buộc; tự ghi là đứng sau pháp luật và quy định của cơ sở. Khai việc dùng AI ở mức đáng kể; sửa chính tả, ngữ pháp thường không cần khai. Không đưa bản thảo chưa công bố, dữ liệu nhạy cảm, dữ liệu người khác lên hệ thống ngoài khi chưa có bảo đảm. Người thẩm định không giao việc phán xét cho AI. Có nói tới câu lệnh ẩn trong hồ sơ. Không thấy khuyến nghị nào về máy dò AI |
+| **WAME, Chatbots and Scholarly Manuscripts** | Sửa 31/05/2023. https://wame.org/page3.php?id=106 | Chatbot không được là tác giả; tác giả phải minh bạch khi dùng |
+
+"Living" nghĩa là tài liệu được sửa thường xuyên: trong năm 2026 hướng dẫn ERA đã có hai bản (tháng 5 và tháng 10). Luôn mở lại bản đang có hiệu lực và ghi đúng phiên bản.
 
 ## Kết luận B theo bốn nhóm hành vi
-Khung của skill để báo cáo dễ đọc, **không phải phân loại của một văn bản duy nhất**. Ba nhóm đầu theo định nghĩa sai phạm nghiên cứu của Hoa Kỳ (42 CFR Part 93: fabrication, falsification, plagiarism). Nhóm thứ tư dựa trên yêu cầu khai báo của ICMJE, COPE, WAME và điểm đ khoản 2 Điều 10 TT 49/2026. ICMJE, COPE, WAME không tự đặt ra bốn nhóm này.
+Khung của skill để báo cáo dễ đọc, **không phải phân loại của một văn bản duy nhất**. Ba nhóm đầu là định nghĩa sai phạm nghiên cứu ở mục 3.1 European Code of Conduct 2023, trùng với định nghĩa của Hoa Kỳ (42 CFR Part 93). Nhóm thứ tư: cùng mục 3.1 xếp việc giấu dùng AI là hành vi không chấp nhận được, **không** xếp ngang ba nhóm đầu; COPE, ICMJE, WAME yêu cầu khai báo; ở Việt Nam là điểm đ khoản 2 Điều 10 TT 49/2026, chỉ khi có yêu cầu.
 
 | Nhóm | Dòng kết luận B | Công cụ chỉ ra được | Người phải làm trước khi ghi "Đã xác minh có" |
 |---|---|---|---|
@@ -74,16 +94,16 @@ Khung của skill để báo cáo dễ đọc, **không phải phân loại củ
 | Đạo văn, tự đạo văn, viết lại bằng AI (Plagiarism) | Trùng nguồn, trùng bài cũ, viết lại không ghi nguồn | Mục 5.3, 5.4, 5.5 | Đặt hai đoạn cạnh nhau; xem quy định của trường về dùng lại bài của chính mình |
 | Không khai báo dùng AI (Undisclosed AI use) | Có dấu vết công cụ AI mà không khai báo | Dấu vết trực tiếp ở kết luận A | Kiểm quy định có yêu cầu khai báo không; hỏi tác giả |
 
-Tự đạo văn: nhiều nơi xử lý khác đạo văn, và dùng lại bài đã đăng của chính đề tài thường được phép nếu ghi rõ. Theo quy định của trường.
+Tự đạo văn: European Code of Conduct xếp vào hành vi không chấp nhận được, tách khỏi đạo văn; nhiều nơi cũng xử lý khác nhau, và dùng lại bài đã đăng của chính đề tài thường được phép nếu ghi rõ. Theo quy định của trường.
 
 Lỗi vô ý, khác biệt quan điểm khoa học không phải vi phạm. Công cụ không phân biệt được cố ý với vô ý.
 
 ## Trình tự bảo đảm quyền của tác giả
-Khuyến nghị của skill; trường có quy trình riêng thì theo trường.
+Khuyến nghị của skill, dựa trên các nguyên tắc ở mục 3.2 European Code of Conduct 2023; trường có quy trình riêng thì theo trường. **Tác giả được coi là không vi phạm cho tới khi có kết luận.**
 
 1. **Báo cho tác giả** bằng văn bản: phát hiện nào, ở đâu, bằng chứng gì. Giao cả báo cáo, không chỉ kết luận.
 2. **Cho thời gian giải trình** và nộp bản nháp, số liệu gốc, nhật ký câu lệnh. Chép nguyên văn lời giải trình vào mục 9.1.
-3. **Người xét không có xung đột lợi ích:** không là người hướng dẫn, không là người tố cáo.
+3. **Người xét không có xung đột lợi ích,** và khai điều đó bằng văn bản trước khi đọc: không là người hướng dẫn, không là người tố cáo. Xem `quy-trinh-ket-luan.md`.
 4. **Giữ kín** tới khi có kết luận; chỉ người có trách nhiệm được xem.
 5. **Kết luận bằng văn bản, nêu lý do,** kể cả khi không có vi phạm. Có lời giải thích hợp lý chưa bị bác bỏ thì không kết luận vi phạm.
 6. **Quyền khiếu nại:** ghi rõ nơi nhận, thời hạn. Giữ hồ sơ tới khi khiếu nại xong.
