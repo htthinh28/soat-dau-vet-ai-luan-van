@@ -64,6 +64,11 @@
      "type": "string",
      "default": "Chưa hiệu chuẩn lại",
      "description": "Ngành khác: đã hiệu chuẩn lại thế nào, trên bao nhiêu quyển, ngày"
+    },
+    "nguoi_huong_dan": {
+     "type": "string",
+     "default": "Chưa cung cấp",
+     "description": "Người hướng dẫn, nhiều người thì ngăn bằng dấu chấm phẩy; dùng để đối chiếu với tên người đọc"
     }
    }
   },
@@ -486,7 +491,7 @@
       "type": "object",
       "additionalProperties": false,
       "default": {},
-      "description": "Khai báo xung đột lợi ích, do chính người đọc khai. Chưa khai đủ thì không được chấp nhận là người đọc",
+      "description": "Khai báo xung đột lợi ích, do chính người đọc khai. Chưa khai đủ thì không được chấp nhận là người đọc. Công cụ tự đối chiếu với tên tác giả, người hướng dẫn và cơ sở đào tạo",
       "properties": {
        "tac_gia": {
         "type": "string",

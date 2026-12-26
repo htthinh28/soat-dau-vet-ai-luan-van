@@ -60,10 +60,13 @@ def loi_doi_chieu(p):
     """'' nếu người đối chiếu là người thật có họ tên đầy đủ và chức danh."""
     return loi_nguoi(p['nguoi_doi_chieu']) or ('thiếu chức danh, đơn vị' if len(p['vai_tro_doi_chieu'].strip()) < 3 or p['vai_tro_doi_chieu'].startswith('Chưa') else '')
 
-def loi_xung_dot(z, tac_gia=''):
+def loi_xung_dot(z, tac_gia='', huong_dan='', co_so=''):
     """'' nếu khai báo xung đột lợi ích của người đọc z cho phép chấp nhận; không thì lý do."""
     d = z['xung_dot']; n, m = ngay(d['ngay']), ngay(z['ngay'])
     if tac_gia and cung_nguoi(tac_gia, z['ten']): return 'trùng tên với tác giả luận văn'
+    if any(t.strip() and not t.startswith('Chưa') and cung_nguoi(t, z['ten']) for t in huong_dan.split(';')): return 'trùng tên với người hướng dẫn'
+    cs = ' '.join(khong_dau(co_so).lower().split())
+    if d['co_so'] == 'Không liên quan' and len(cs) > 8 and not cs.startswith('chua') and cs in ' '.join(khong_dau(z['vai_tro']).lower().split()): return 'khai không liên quan với cơ sở nhưng chức danh, đơn vị lại ghi đúng cơ sở đào tạo'
     if d['khai_bao'] != 'Đã khai báo không xung đột': return 'có xung đột lợi ích, phải thay người khác' if d['khai_bao'] == 'Có xung đột' else 'chưa ghi "Đã khai báo không xung đột" (xung_dot.khai_bao)'
     con = [t for o, t in (('tac_gia', 'tác giả'), ('nguoi_huong_dan', 'người hướng dẫn'), ('co_so', 'cơ sở')) if d[o] == 'Chưa khai']
     if con: return 'chưa khai có liên quan hay không với ' + ', '.join(con)
@@ -98,7 +101,7 @@ _CAM = re.compile('|'.join([
     r'\bkhông (?:phải )?(?:là )?(?:do|của|phải(?: là)? của|được)\s+(?:chính |bởi )?(?:con )?(?:người|học viên|tác giả|nghiên cứu sinh|sinh viên)\b(?! (?:bệnh|đọc|hướng dẫn|khác))(?=[^.;\n]{0,20}\b(?:viết|soạn|làm|thực hiện)\b|\s*[.,;!?]|\s*$|\s+mà\b)', r'\b(?:tác giả|người viết) (?:thật|thực|đích thực)(?: sự)?\b[^.;\n]{0,15}\b(?:là|của)\s+(?:một )?' + _CC, r'\bcâu trả lời (?:của|từ) ' + _AI + r'[^.;\n]{0,15}\bvào (?:bài|luận|chương|đoạn|phần)', r'\bmáy (?:đã |tự )?làm (?:thay|hộ)', r'\bkhông do\s+(?:chính )?(?:con )?(?:người|học viên|tác giả)\b[^.;\n]{0,20}\b(?:viết|soạn|làm)',
     r'\b(?:đoạn|câu|chữ|bài|nội dung|văn bản|phần|chương)\b[^.;\n]{0,25}\b' + _NT[_NT.index('máy'):-1], r'\b(?:nội dung|văn bản|bài|đoạn) nhân tạo\b',
     r'\b(?:là|đúng là) (?:một )?(?:văn|văn bản|bài|bài viết|sản phẩm|chữ|nội dung)(?: của| từ)? ' + _AI, r'\b(?:bài|luận văn|luận án|chương|toàn bộ|phần này)\s+(?:này )?(?:là|của)\s+' + _AI, r'\b(?:văn|chữ|bài|sản phẩm|nội dung)(?: viết)? (?:của|từ) máy\b' + _KHAC, r'\b(?:viết|làm|soạn) hộ\b(?! (?:khẩu|gia))|\b(?:học viên|người học|tác giả|nghiên cứu sinh)\b[^.;\n]{0,10}\b(?:không|chẳng) (?:hề )?(?:trực tiếp |thật sự |phải là người )(?:viết|soạn|làm)', r'\b(?:câu trả lời|đầu ra|kết quả sinh) (?:của|từ) ' + _AI + r'(?=\s*[.,;!]|\s*$)', _AI + r'\s+(?:đã )?(?:thay|làm thay|giúp)\s+(?:học viên|tác giả|người)', _AI + r'(?: tools?| models?)? (?:produced|wrote|generated|created|made)\b', r'(?:không|chẳng|chưa) (?:hề )?(?:phải )?(?:là )?tự (?:mình |tay |thân )*(?:viết|soạn|làm (?:bài|luận))', _AI + r'\s+(?:mới )?(?:là|chính là) (?:đồng )?tác giả',
-    r'gian (?:lận|dối|trá)|dối trá|man trá|lừa dối|chắc chắn(?! rồi)|thu hồi bằng|tước bằng|đạo văn (?:nghiêm trọng|trắng trợn|rõ ràng)|(?:nhờ|thuê) (?:người (?:khác )?|dịch vụ )(?:viết|làm)\b(?: hộ| thay| thuê)?|mua (?:bài|luận)', _AI + r'[^.;\n]{0,12}\b(?:chiếm|đứng sau)\b', r'\b(?:là|thuộc) của\s+' + _AI, r'đạo văn[^.;\n]{0,15}' + _AI, r'\b(?:phần lớn|hầu hết|đa số|toàn bộ|hoàn toàn|gần như toàn)\b[^.;,\n]{0,30}\b(?:được|do|là|của|bởi)\s+' + _AI,
+    r'\b(?:đánh giá|xếp loại|xếp hạng|kết quả bảo vệ|kết luận|kết quả)\s*:?\s*(?:là |mức )?không đạt(?=\s*(?:[.,;!]|$|yêu cầu))', r'\b(?:luận văn|luận án|khóa luận|đề tài|bài|học viên|tác giả)\b[^.;\n]{0,40}\b(?:không|chưa) đạt\b(?! (?:mục tiêu|cỡ mẫu|huyết|đường|HbA1c|LDL|ngưỡng|mức|chuẩn hóa|được mục))', r'\b(?:bác bỏ|bác|loại bỏ|hủy|huỷ|không công nhận|từ chối)\s+(?:kết quả bảo vệ|luận văn|luận án|khóa luận|đề tài|bài(?: này)?\b)', r'\bđánh (?:trượt|rớt)\b|\bkhông (?:cho|được|nên cho)(?: phép)? bảo vệ\b|\bđình chỉ (?:học|bảo vệ)', r'gian (?:lận|dối|trá)|dối trá|man trá|lừa dối|chắc chắn(?! rồi)|thu hồi bằng|tước bằng|đạo văn (?:nghiêm trọng|trắng trợn|rõ ràng)|(?:nhờ|thuê) (?:người (?:khác )?|dịch vụ )(?:viết|làm)\b(?: hộ| thay| thuê)?|mua (?:bài|luận)', _AI + r'[^.;\n]{0,12}\b(?:chiếm|đứng sau)\b', r'\b(?:là|thuộc) của\s+' + _AI, r'đạo văn[^.;\n]{0,15}' + _AI, r'\b(?:phần lớn|hầu hết|đa số|toàn bộ|hoàn toàn|gần như toàn)\b[^.;,\n]{0,30}\b(?:được|do|là|của|bởi)\s+' + _AI,
     r'\b(?:written|generated|produced|created|authored|composed|drafted|made|done|rewritten|paraphrased)\s+(?:\w+ly )?(?:by|with|using|from|via)\s+(?:an? |the )?(?:' + _AI + r'|machine|robot|bot\b|software|artificial)', r'\b(?:' + _AI + r'|machine|artificially)[- ](?:generated|written|authored|produced|made|composed)', _AI + r'\s+(?:has |had )?(?:wrote|written|generated|produced|authored|composed|created)\b', r'\b(?:not|never) (?:been )?(?:written|authored|composed|produced) by (?:an? |the )?(?:human|student|author|candidate|person)', r'\bnot (?:human|the student\'?s?|the author\'?s?)[- ](?:written|own|work)', r'\b(?:cheat(?:ed|ing)?|fraud(?:ulent)?|academic misconduct|plagiari[sz]ed)\b', r'\b(?:almost certainly|definitely|undoubtedly)\b|\bmáy (?:đã |tự |móc )?(?:viết|soạn|sinh|tạo)\b']), _CO)
 # phủ định chỉ có tác dụng khi đứng ngay trước mệnh đề bị cấm: "không đủ căn cứ kết luận bài do AI viết"; "không phải học viên viết mà do AI viết" vẫn bị chặn
 _PHU = re.compile(r'\b(?:không|chưa)\s+(?:đủ|thể|chứng minh|khẳng định|kết luận|cho biết|nói|được|nêu|suy|thấy|xác định|đo|dùng|sử dụng|viết|loại trừ|tính|phải (?:do|là)|đồng nghĩa|có (?:nghĩa|căn cứ|bằng chứng|cơ sở|dấu hiệu|đủ)|(?=chắc chắn))\b[^,;:]*$|\b(?:không|chưa)\s+(?:phải\s+)?$|\b(?:cannot|does not|do not|no evidence|not enough|insufficient)\b[^,;:]*$|\b(?:cấm|tránh|không được) (?:viết|ghi|nêu)\b[^,;:]*$', _CO)
@@ -185,7 +188,7 @@ def giu_dieu_khoan(x):
     def di(v, noi=''):
         if isinstance(v, dict): return {k: di(z, f'{noi}.{k}' if noi else k) for k, z in v.items()}
         if isinstance(v, list): return [di(z, f'{noi} {i}') for i, z in enumerate(v, 1)]
-        return re.sub(re.escape(GIU) + r'(?:[\s,;và]*' + re.escape(GIU) + ')+', GIU, _DK.sub(GIU, v)) if isinstance(v, str) and _mien_dk(noi, x) is None and _DK.search(v) else v
+        return re.sub(re.escape(GIU) + r'(?:[\s,;và]*' + re.escape(GIU) + ')+', GIU, re.sub(re.escape(GIU) + r'\s*(?:số\s*)?\d{1,4}(?:/\d{2,4}(?:/[\w-]+)?|(?=\s*(?:[.,;:)]|$)))', GIU, _DK.sub(GIU, v))) if isinstance(v, str) and _mien_dk(noi, x) is None and _DK.search(v) else v
     return di(x)
 
 def giu_chuan(x):
@@ -229,7 +232,7 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
     if mc is None: o.append('chưa ghi mức cuối cùng (muc_cuoi)')
     cao = max([may, mc or 0] + [z['muc'] for z in nd]); xm = any(z['trang_thai'] == 'Đã xác minh có' for z in x['liem_chinh']); cau = any(z.startswith('Câu giống lời chatbot') for z in k['tong_hop']['nhom']); can = 2 if cao >= 2 or xm or cau else 1; tot = []
     for i, z in enumerate(nd, 1):
-        n = ngay(z['ngay']); l = [t for t, d in ((loi_nguoi(z['ten']), loi_nguoi(z['ten'])), ('thiếu chức danh, đơn vị', len(z['vai_tro'].strip()) < 3 or z['vai_tro'].startswith('Chưa')), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not n), (f'ngày đọc trước ngày chạy công cụ ({tu_ngay:%d/%m/%Y})', n and n < tu_ngay), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap']), (loi_xung_dot(z, hc['tac_gia']), loi_xung_dot(z, hc['tac_gia']))) if d]
+        n = ngay(z['ngay']); l = [t for t, d in ((loi_nguoi(z['ten']), loi_nguoi(z['ten'])), ('thiếu chức danh, đơn vị', len(z['vai_tro'].strip()) < 3 or z['vai_tro'].startswith('Chưa')), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not n), (f'ngày đọc trước ngày chạy công cụ ({tu_ngay:%d/%m/%Y})', n and n < tu_ngay), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap']), (lambda t: (t, t))(loi_xung_dot(z, hc['tac_gia'], hc['nguoi_huong_dan'], hc['co_so_dao_tao']))) if d]
         trung = [j for j, y in tot if cung_nguoi(y['ten'], z['ten'])]
         if trung: l.append(f'có vẻ cùng một người với người đọc {trung[0]} (đã bỏ học hàm, dấu, phụ chú khi so tên); nếu đúng là hai người thì ghi thêm tên đệm hoặc ngày sinh ở chức danh và dùng họ tên đầy đủ khác nhau')
         if l: o.append(f'người đọc {i}: ' + '; '.join(l))
@@ -251,6 +254,4 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
         if l: o.append(f'kết luận B dòng {z["ma"]}: {l}')
     for t, z in (('người lập', x['ky']['nguoi_lap']), ('phản biện', x['ky']['phan_bien']), ('chủ tịch', x['ky']['chu_tich'])):
         if z.strip() and loi_nguoi(z): o.append(f'phần ký, {t}: {loi_nguoi(z)}')
-    if x['phap_ly']['dieu_khoan_dan'] and not du: o.append('có dẫn điều khoản nhưng chưa đủ điều kiện (thiếu ngày đối chiếu Công báo, ngày quy định nội bộ, họ tên hoặc chức danh người đối chiếu)')
-    if len(chuan_du(x)) < len(x['phap_ly']['chuan_quoc_te']): o.append('có dẫn chuẩn quốc tế nhưng thiếu phiên bản, mục, ngày đối chiếu, họ tên hoặc chức danh người đối chiếu')
     return o + loi_van(x, du, k)

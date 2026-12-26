@@ -1,5 +1,22 @@
 # Nhật ký thay đổi
 
+## 4.2 (26/12/2026): nói rõ mục đích, kiểm trên nguồn mới
+Mô hình, ngưỡng, quy tắc dò **không đổi**.
+
+| Thay đổi | Lý do |
+|---|---|
+| Thêm câu mục đích ngay dưới banner: chỉ ra chỗ chưa tốt, không dùng để bác bỏ hay đánh giá không đạt. Chặn câu đề nghị đánh trượt, bác bỏ, "không đạt" ở mọi bản | Yêu cầu của chủ kho. Độ chính xác hiện có không đủ để quyết định số phận một luận văn |
+| Người đối chiếu Công báo và chuẩn quốc tế không còn bắt buộc. Chưa có thì điều khoản, tên chuẩn **không in ra**, báo cáo vẫn xuất | Yêu cầu của chủ kho. Trước đây bản chính thức bị chặn. Vẫn giữ nguyên tắc không in căn cứ chưa kiểm |
+| Bỏ biên bản giấy. Mục 10.3 thay bằng kết quả máy kiểm lại nhật ký, tệp gốc, mô hình, script lúc lập báo cáo | Báo cáo chỉ nên ghi điều kiểm được |
+| Lời khai xung đột lợi ích được đối chiếu với tên người hướng dẫn và cơ sở đào tạo trong hồ sơ; phần còn lại ghi là "tự khai" | Như trên |
+| Kiểm trên 34 luận văn dược và 264 bài Tạp chí Y Dược học Cần Thơ, chưa từng dùng để chỉnh: 0 trường hợp bị báo oan từ mức 1 | Mẫu gốc nghiêng về một cơ sở, thiếu miền Nam |
+
+**Lỗi cũ tìm ra khi sửa:** câu "Điều 10 Thông tư 49/2026" ở bản sơ bộ chỉ bị thay một phần, còn sót số "49/2026". Đã sửa.
+
+**Ca kiểm đổi kỳ vọng:** 5 ca về dẫn điều khoản, chuẩn quốc tế đổi từ "bản chính thức bị chặn" sang "không in và không chặn"; 1 ca bỏ đòi hỏi biên bản giấy.
+
+**Còn lại:** chưa có luận văn đủ quyển miền Nam trước ChatGPT; chưa có tệp Word thật; chưa có luận văn mà tác giả xác nhận đã dùng AI. **Chưa đạt thẩm định độc lập**, và hiện không triển khai bước đó.
+
 ## 4.1 (26/12/2026): xung đột lợi ích, chuẩn quốc tế, siết cổng pháp lý
 Mô hình, ngưỡng, quy tắc dò, cách xếp mức **không đổi** so với 4.0. Không cơ chế bảo vệ nào bị bỏ hay nới. Yêu cầu sửa viết cho bản 3.2; thực hiện trên bản 4.0 vì bản này đã gồm đủ 3.2.
 

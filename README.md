@@ -1,8 +1,10 @@
 # Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
 
-Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **4.1**.
+Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **4.2**.
 
 > Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
+
+**Mục đích: chỉ ra chỗ chưa tốt để tác giả và hội đồng xem lại, làm rõ hoặc sửa. Không dùng kết quả này để bác bỏ hay đánh giá không đạt bất kỳ luận văn nào.**
 
 **Trạng thái: CHỜ THẨM ĐỊNH, chưa đưa vào sử dụng.**
 
@@ -14,7 +16,7 @@ Dùng được với mọi trợ lý AI đọc tệp và chạy được Python 
 
 ## Hai cửa trước khi dùng
 1. **Vòng lặp AI thẩm định:** ba vòng độc lập liên tiếp, ba hãng khác nhau, AI hãng nào cũng được trừ hãng đã dựng bản đang chấm (bản này: Anthropic); vòng nào cũng từ 95/100, không mục liệt. Rớt thì sửa và làm lại từ vòng 1. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
-2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. Qua thì mới dùng cho hội đồng.
+2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. **Hiện không triển khai bước này**, nên skill chỉ dùng để chỉ ra chỗ cần xem lại, không làm căn cứ kết luận về một người.
 
 ## Cách nạp vào từng loại AI
 | Loại | Cách làm |

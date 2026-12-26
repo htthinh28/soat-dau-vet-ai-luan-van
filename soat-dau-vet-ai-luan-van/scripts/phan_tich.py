@@ -169,7 +169,7 @@ if __name__ == '__main__':
     try: pathlib.Path(f).write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
     except OSError as e: raise SystemExit(f'Không ghi được {f}: {e.strerror}. Kiểm quyền ghi, hoặc đóng chương trình đang mở tệp.')
     GS.rieng(f); g = k['giam_sat']; GS.ghi(a.ra, 'phan_tich', nguoi=g['nguoi_chay'], phien_ban=GS.PHIEN_BAN, bam_mo_hinh=g['bam_mo_hinh'], bam_script=g['bam_script'], bam_tai_lieu=g['bam_tai_lieu'], bam_tep_goc=g['bam_tep_goc'], ten_tep_goc=os.path.basename(a.tep), duong_dan_goc=os.path.abspath(a.tep), tep_ket_qua='ket_qua.json', bam_ket_qua=GS.bam(f))
-    print(GS.BANNER, '\n'); t = k['tong_hop']; print(t['ten']); [print('  +', x, ':', y) for x, y in t['nhom'].items()]
+    print(GS.BANNER, GS.MUC_DICH, '\n'); t = k['tong_hop']; print(t['ten']); [print('  +', x, ':', y) for x, y in t['nhom'].items()]
     if t['nhom']: import kiem_soat; print(kiem_soat.vo_can(k))
     che = lambda t, n=90: t[:n] if a.in_trich else f'[{len(D.tok(t))} tiếng, xem ket_qua.json]'
     kt = k['ky_thuat'] if a.in_trich else {x: (y if isinstance(y, (int, bool)) or x in ('dinh_danh', 'canh_bao', 'so_rsid', 'revision', 'TotalTime') else f'{len(y)} mục' if isinstance(y, list) else 'có, không in') for x, y in k['ky_thuat'].items() if y not in (None, '', [], {})}

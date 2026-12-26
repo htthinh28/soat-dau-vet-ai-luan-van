@@ -1,4 +1,4 @@
-# Mẫu báo cáo chuẩn (áp dụng từ bản 4.1)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 4.2)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
@@ -22,6 +22,8 @@ Sáu nhóm ở mục 1 dùng: **Không ghi nhận**, **Không vượt nền**, *
 Mở đầu, theo thứ tự: **banner bắt buộc** (nguyên văn, đóng khung), khung tên cơ quan, tiêu đề, dòng loại báo cáo, bảng hành chính 10 dòng.
 
 Banner: "Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc."
+
+Ngay dưới banner là câu mục đích: "Mục đích: chỉ ra chỗ chưa tốt để xem lại, làm rõ hoặc sửa. Không dùng kết quả này để bác bỏ hay đánh giá không đạt bất kỳ luận văn nào." Câu đề nghị đánh trượt, bác bỏ, "không đạt" bị chặn ở cả hai bản.
 
 | Mục | Bảng cố định (tên cột) |
 |---|---|
@@ -47,9 +49,8 @@ Mặc định là bản sơ bộ, ghi ở đầu trang và chân trang, kèm s�
 3. Đã đọc bằng mắt; có mức cuối. Từ mức 2, có câu giống lời chatbot hoặc câu lệnh chờ xác nhận, hoặc có vi phạm liêm chính đã xác minh: hai người đọc độc lập hợp lệ (họ tên đầy đủ, chức danh, ngày không trước ngày chạy, đã ghi "Đã khai báo không xung đột"). Lệch từ 2 mức: thêm người thứ ba. Nâng lên mức 3: phải có phát hiện loại "Dấu vết trực tiếp" hoặc "Thao túng kỹ thuật", mức "nặng".
 4. Từ mức 1: đã xét đủ 11 tình huống báo oan; đã yêu cầu tác giả giải trình.
 5. Đã khai việc dùng AI đám mây; nếu có thì metadata sạch tên, và văn bản cho phép có số hiệu, ngày, đơn vị ký; nên ghi thêm SHA-256 của bản quét văn bản đó ở `du_lieu.bam_van_ban_cho_phep` (script kiểm đúng dạng mã, không kiểm được nội dung văn bản).
-6. Không dẫn điều khoản, số hiệu, tên văn bản khi chưa đối chiếu Công báo và quy định nội bộ; phải có họ tên, chức danh người đối chiếu. Chuẩn quốc tế (COPE, ICMJE, WAME, European Code of Conduct, ERA) cũng vậy, và chỉ để tham khảo. Bản sơ bộ tự thay bằng câu "giữ lại".
-7. Dùng làm hồ sơ: chép mã dòng cuối của nhật ký, in ra màn hình sau khi lập báo cáo, vào biên bản có chữ ký tay (dòng để trống ở mục 10.3). Script nhắc, không kiểm được.
-8. "Đã xác minh có", "Đã loại trừ" ở kết luận B có tên người và căn cứ.
+6. (Không chặn báo cáo.) Không in điều khoản, số hiệu, tên văn bản khi chưa đối chiếu Công báo và quy định nội bộ; phải có họ tên, chức danh người đối chiếu. Chuẩn quốc tế (COPE, ICMJE, WAME, European Code of Conduct, ERA) cũng vậy, và chỉ để tham khảo. Cả hai bản tự thay bằng câu "giữ lại".
+7. "Đã xác minh có", "Đã loại trừ" ở kết luận B có tên người và căn cứ.
 
 Câu "do AI viết", "X% AI", "gian lận", "chắc chắn" bị chặn ở **cả bản sơ bộ**, trong mọi ô chữ kể cả tên đề tài, chức danh; cả cách nói vòng, tiếng Anh, phần trăm viết bằng chữ. Trích nguyên văn từ luận văn được miễn khi câu đó có thật trong tệp. Bộ lọc dựa trên mẫu câu nên vẫn có thể lọt cách nói mới: người ký chịu trách nhiệm đọc lại.
 

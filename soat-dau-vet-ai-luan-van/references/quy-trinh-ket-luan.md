@@ -1,5 +1,7 @@
 # Xếp mức và làm rõ với tác giả
 
+**Mục đích: chỉ ra chỗ chưa tốt để tác giả và hội đồng xem lại, làm rõ hoặc sửa. Không dùng kết quả này để bác bỏ hay đánh giá không đạt bất kỳ luận văn nào.** Mức 1, 2, 3 là thứ tự ưu tiên để xem lại, không phải thang đậu, rớt.
+
 ## Hai loại kết luận
 | | A. Dấu vết công cụ AI | B. Dấu hiệu vi phạm liêm chính học thuật |
 |---|---|---|
@@ -32,7 +34,7 @@ Bắt buộc trước khi xuất báo cáo chính thức khi có một trong ba:
 
 Vì sao cùng cơ sở không bị loại hẳn: hội đồng thường gồm giảng viên của chính trường, loại hết thì không còn người đọc. Mối liên quan được in ra báo cáo để hội đồng và tác giả tự xét. Nên có ít nhất một người đọc ngoài cơ sở khi mức từ 2. Quy định của trường chặt hơn thì theo trường.
 
-Script chặn khi thiếu ô, khi ghi "không xung đột" mà có liên quan với tác giả hoặc người hướng dẫn, và khi người đọc trùng tên tác giả. **Script không biết lời khai có đúng không.** Giữ bản khai có chữ ký tay trong hồ sơ. Phát hiện khai sai thì bỏ kết quả của người đó và đọc lại.
+Script chặn khi thiếu ô, khi ghi "không xung đột" mà có liên quan với tác giả hoặc người hướng dẫn, và khi người đọc trùng tên tác giả. Khi hồ sơ có tên người hướng dẫn, cơ sở đào tạo (`hanh_chinh`), script đối chiếu và chặn lời khai trái ngược: người đọc trùng tên người hướng dẫn, hoặc khai không liên quan cơ sở mà đơn vị công tác chính là cơ sở đó. Phần còn lại là lời tự khai, báo cáo ghi rõ như vậy. Phát hiện khai sai thì bỏ kết quả của người đó và đọc lại.
 
 ## Quy tắc xếp mức
 Đếm **nhóm độc lập**, không đếm số dấu vết:

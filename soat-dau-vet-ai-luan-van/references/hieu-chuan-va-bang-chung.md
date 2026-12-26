@@ -6,17 +6,31 @@ Mọi con số trong tệp này chịu bốn giới hạn sau. Dẫn số thì p
 | Giới hạn | Nên hiểu là |
 |---|---|
 | **Cả 41 luận văn là PDF, chưa có tệp `.docx` thật nào** | Mọi quy tắc chỉ có ở Word (chữ ẩn, nền, khung chữ, metadata, biểu đồ) chưa có số báo oan thật; mới thử bằng tệp tự dựng |
-| **Một cơ sở chiếm 20/41 quyển (49%)**; không có cơ sở miền Nam | Tỷ lệ báo oan nghiêng theo lối viết của cơ sở đó. Trường khác, vùng khác: chưa biết |
+| **Một cơ sở chiếm 20/41 quyển (49%)** của mẫu gốc | Đã kiểm thêm trên nguồn mới, kết quả tương tự (mục dưới). Miền Nam mới có bài tạp chí, chưa có luận văn đủ quyển trước ChatGPT |
 | **Chưa có luận văn nào mà tác giả xác nhận đã dùng AI** | Tỷ lệ bỏ lọt trên luận văn thật là **chưa biết**. Các số 95 đến 97% đo trên đoạn AI viết sẵn, không áp dụng cho luận văn |
 | **16 quyển thử đã chạy lại nhiều lần** | Không còn là phép thử độc lập |
 
 Vì vậy "mức 0" không chứng minh bài sạch, và "mức 1, 2" do văn phong không chứng minh điều gì về tác giả.
 
-## Khi nào bắt buộc hiệu chuẩn lại
+## Kiểm trên nguồn mới, chưa từng dùng để chỉnh (26/12/2026)
+Tải từ trang công khai, chạy **một lần** bằng mô hình và ngưỡng đang có, không sửa gì theo kết quả. Không lưu tên tác giả.
+
+| Nguồn | Số lượng | Bị xếp từ mức 1 | Đoạn vượt ngưỡng vừa | Nghiêm | Kênh trau chuốt |
+|---|---|---|---|---|---|
+| Luận văn, khóa luận Trường Đại học Dược Hà Nội, đăng trên trang Trung tâm DI & ADR Quốc gia, từ 45 trang, bìa 2015 đến 2020 | 34 quyển, 2.860 đoạn | **0/34** (0-10,3%) | 5 = 0,17% (0,06-0,41) | 1 = 0,03% (0,00-0,19) | 6 = 0,21% (0,08-0,46) |
+| Tạp chí Y Dược học Cần Thơ 2020 đến 2022, 12 số, lấy ngẫu nhiên 22 bài mỗi số | 264 bài (2 bài hỏng lớp chữ), 3.502 đoạn | **0/262** (0-1,4%) | 7 = 0,20% (0,08-0,41) | 2 = 0,06% (0,01-0,21) | 1 = 0,03% (0,00-0,16) |
+
+Tỷ lệ báo oan theo đoạn ngang với 16 quyển thử ban đầu (0,15%). Đây là bằng chứng độc lập đầu tiên cho thấy kết quả không chỉ đúng với các cơ sở trong mẫu.
+
+**Sau ChatGPT, cùng tạp chí, cùng cách lấy:** 2025: 19/565 đoạn vượt ngưỡng vừa (3,36%; 2,04-5,20), 2/44 bài ở mức 1. 2026: 9/588 (1,53%; 0,70-2,89), 0/44 bài. Cao hơn trước 2023 nhiều lần. Các bài này **không có nhãn**: không biết bài nào dùng AI, dùng để làm gì, và văn phong, quy định của tạp chí cũng có thể đã đổi. Không suy ra điều gì về bài hay tác giả cụ thể.
+
+**Còn thiếu:** bài tạp chí ngắn hơn và khuôn mẫu hơn luận văn, nên hàng thứ hai chỉ là gần đúng cho luận văn miền Nam. Luận văn của Đại học Y Dược TP. Hồ Chí Minh có công khai nhưng máy chủ từ chối kết nối từ máy chạy thử; liên kết luận án của Trường Đại học Y Dược Cần Thơ tải không được. Mới có 1 luận văn đủ quyển ở miền Nam (2023, sau ChatGPT, không nhãn): 0/72 đoạn vượt ngưỡng nào. Vẫn chưa có tệp Word.
+
+## Khi nào phải hiệu chuẩn lại
 | Tình huống | Phải làm | Chưa làm thì |
 |---|---|---|
 | Ngành ngoài y khoa | Chạy `--nganh khac`; từ 20 quyển cùng ngành trước 12/2022 để mở phần văn phong, từ 60 quyển để dùng cho hội đồng | Script khóa phần văn phong |
-| Cơ sở chưa có trong 6 cơ sở của mẫu, nhất là miền Nam | Chạy trên 20 đến 30 quyển cũ của trường để xem mức nền; từ 60 quyển để dùng cho hội đồng | Phần văn phong chỉ để chọn đoạn cần đọc, không nêu làm căn cứ. **Script không tự chặn trường hợp này**, người dùng phải tự giữ |
+| Cơ sở chưa có trong mẫu, cùng khối sức khỏe | Nên chạy trên 20 đến 30 quyển cũ của trường để xem mức nền | Vẫn dùng được để chọn đoạn cần đọc, vì nguồn mới cho kết quả tương tự. Script không tự chặn |
 | Bậc học hoặc thể loại khác (khóa luận đại học, bài báo, đề tài cơ sở) | Như trên, theo đúng bậc và thể loại | Như trên |
 | Đổi mô hình, ngưỡng, cách chuẩn hóa chữ | Đo lại toàn bộ | Không dùng số cũ |
 | Có họ AI mới phổ biến, hoặc đã quá 12 tháng | Đo lại phần bắt được | Ghi rõ ngày đo |

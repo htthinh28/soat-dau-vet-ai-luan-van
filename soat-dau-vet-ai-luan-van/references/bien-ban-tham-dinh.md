@@ -1,6 +1,6 @@
 # Kiểm thử và thẩm định
 
-**Trạng thái (cập nhật ở bản 4.1, 26/12/2026): đã qua kiểm thử tự động, CHƯA đạt thẩm định độc lập.** Người chấm ngoài đã tìm ra nhiều lỗi ở bản 3.1; bản 3.2 sửa các lỗi đó, bản 4.0 thêm nhiều quy tắc mới, bản 4.1 siết cổng người đọc và cổng pháp lý (xem `CHANGELOG.md`). Cả ba chưa được chấm lại, và **chưa bản nào được thử trên luận văn `.docx` thật có nhãn, do hội đồng bên ngoài kiểm**. Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
+**Trạng thái (cập nhật ở bản 4.2, 26/12/2026): đã qua kiểm thử tự động, CHƯA đạt thẩm định độc lập.** Người chấm ngoài đã tìm ra nhiều lỗi ở bản 3.1; bản 3.2 sửa các lỗi đó, bản 4.0 thêm nhiều quy tắc mới, bản 4.1 siết cổng người đọc và cổng pháp lý (xem `CHANGELOG.md`). Cả ba chưa được chấm lại, và **chưa bản nào được thử trên luận văn `.docx` thật có nhãn, do hội đồng bên ngoài kiểm**. Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
 
 Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Claude) tự chấm. Bảng đó đã bỏ: tự chấm không phải bằng chứng. Dưới đây chỉ giữ số đo lặp lại được và lỗi đã tìm ra.
 
@@ -29,6 +29,8 @@ Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Cl
 **Con số đáng tin là 13/24**, không phải 22/24: sau khi sửa theo ca thì đợt 2 cũng hết độc lập. Cả hai đợt do cùng một AI viết với phần mã, nên không thay được người chấm ngoài. Hai ca còn rớt: câu lệnh mã hóa ROT13; câu lệnh xẻ nhiều đoạn mà đoạn nào cũng có dấu chấm.
 
 ## Kế hoạch thẩm định độc lập
+**Hiện không triển khai (quyết định của chủ kho, 26/12/2026).** Giữ lại để tham khảo. Vì chưa có bước này nên kết quả chỉ dùng để chỉ ra chỗ cần xem lại.
+
 | Bước | Nội dung | Ai làm | Tiêu chí dừng |
 |---|---|---|---|
 | 1 | Lập bộ mẫu mù: ít nhất 90 luận văn .docx của trường. 60 bảo vệ trước 12/2022; 30 có phần dùng AI do tác giả tình nguyện xác nhận, đủ kiểu viết trọn, trau chuốt, dịch, bằng mô hình đang phổ biến | Phòng Sau đại học | Có văn bản đồng ý, đã ẩn danh |

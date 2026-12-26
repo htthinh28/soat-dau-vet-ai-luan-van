@@ -8,12 +8,12 @@ Trước khi dẫn, một người có trách nhiệm phải:
 2. Lấy quy định nội bộ của cơ sở về liêm chính và dùng AI đang có hiệu lực, ghi ngày.
 3. Điền `phap_ly` trong `nhan_xet.json`: `doi_chieu_cong_bao`, `quy_dinh_noi_bo` (dd/mm/yyyy), `nguoi_doi_chieu` (họ tên đầy đủ), `vai_tro_doi_chieu` (chức danh, đơn vị), `dieu_khoan_dan`.
 
-**Cổng này chạy thế nào.** Báo cáo chính thức chỉ được dẫn điều khoản khi `phap_ly` có đủ **bốn thứ**: ngày đối chiếu Công báo, ngày quy định nội bộ, họ tên và chức danh một người thật.
+**Cổng này chạy thế nào.** Người đối chiếu không bắt buộc để ra báo cáo; chỉ bắt buộc nếu muốn điều khoản được in ra. Báo cáo chính thức chỉ được dẫn điều khoản khi `phap_ly` có đủ **bốn thứ**: ngày đối chiếu Công báo, ngày quy định nội bộ, họ tên và chức danh một người thật.
 
 | Tình huống | Bản sơ bộ | Bản chính thức |
 |---|---|---|
 | Không dẫn điều khoản nào | Xuất bình thường | Xuất bình thường, ghi "Chưa đủ điều kiện dẫn điều khoản" |
-| Có dẫn, thiếu một trong bốn thứ, hoặc tên là tên AI | Thay bằng câu giữ lại | **Chặn** |
+| Có dẫn, thiếu một trong bốn thứ, hoặc tên là tên AI | Thay bằng câu giữ lại | Thay bằng câu giữ lại, vẫn xuất |
 | Có dẫn, đủ bốn thứ | In | In kèm tên, chức danh, hai ngày |
 
 Script chỉ kiểm được là các ô đã điền và không phải tên AI. **Script không biết người đó có mở bản Công báo thật hay không**; người ký báo cáo chịu trách nhiệm về việc này. Trợ lý AI không được điền thay.
@@ -70,7 +70,7 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 ## Tham chiếu chuẩn quốc tế
 **Chỉ để tham khảo.** Các chuẩn này không thay pháp luật Việt Nam và quy định nội bộ của cơ sở đào tạo; khác nhau thì theo pháp luật và quy định nội bộ. Phần lớn viết cho bài báo hoặc dự án nghiên cứu, không viết cho luận văn. Không dùng một mình để kết luận ai vi phạm.
 
-**Chỉ được dẫn vào báo cáo sau khi có người đối chiếu.** Người đó mở bản gốc, rồi điền `phap_ly.chuan_quoc_te` (tên chuẩn, phiên bản, mục, ngày) cùng họ tên, chức danh ở `nguoi_doi_chieu`, `vai_tro_doi_chieu`. Thiếu thì bản sơ bộ tự thay tên chuẩn bằng "[chuẩn quốc tế chưa đối chiếu: giữ lại]", bản chính thức bị chặn.
+**Chỉ được dẫn vào báo cáo sau khi có người đối chiếu.** Người đó mở bản gốc, rồi điền `phap_ly.chuan_quoc_te` (tên chuẩn, phiên bản, mục, ngày) cùng họ tên, chức danh ở `nguoi_doi_chieu`, `vai_tro_doi_chieu`. Việc này không bắt buộc: chưa có thì báo cáo vẫn xuất, tên chuẩn được thay bằng "[chuẩn quốc tế chưa đối chiếu: giữ lại]".
 
 Bảng dưới do trợ lý AI đọc qua công cụ tóm tắt ngày 26/12/2026. **Chưa có người đối chiếu.**
 
