@@ -47,13 +47,15 @@ Ba dòng sau đo ở bản 1.1, chưa đo lại:
 
 **Đo lại ở bản 2.0 (26/12/2026).** Mô hình và ngưỡng điểm máy giữ nguyên bản 1.2. Đổi độ lệch chuẩn sang loại mẫu (n - 1) nên CV trung vị thành: văn AI 0,22; HUST 0,42; tạp chí 0,59; 38 luận văn y khoa 0,53 (thấp nhất 0,42). Mốc "nhịp câu đều" đổi từ 0,28 sang 0,30 theo cùng tỷ lệ. Trên 41 luận văn trước ChatGPT: 0 quyển bị xếp từ mức 1 (3 quyển hỏng lớp chữ báo riêng), 0 quyển dính quy tắc câu lệnh AI, trích AI làm nguồn hay dấu vết trực tiếp. Phép so khoảng tin cậy với p kiểm được 52 chỗ, 3 chỗ sát biên (cùng một câu lặp lại), 0 chỗ rõ. 68 tài liệu quốc tế trước đây bị bỏ qua vì có chữ Việt trong dòng nay được tra. **Chưa thử trên .docx luận văn thật:** 41 quyển đều là PDF, nên phần chữ ẩn, metadata ảnh, bảng cộng tỷ lệ mới chỉ thử trên tệp dựng sẵn.
 
-**Đo lại ở bản 2.2 (26/12/2026).** Mô hình và ngưỡng điểm máy không đổi. Quy tắc lời chatbot và câu lệnh viết lại vì 44 câu đối kháng cho thấy bản 2.1 đẩy oan câu bình thường lên mức 3. Bộ một (22 câu, dùng để sửa): bản 2.1 sai 12, trong đó 7 câu bị xếp oan mức 3; bản 2.2 sai 0. Bộ hai (22 câu, viết sau khi sửa): sai 1, là bỏ sót một câu, đã vá. Trên 41 luận văn trước ChatGPT: 0 quyển từ mức 1, 0 dấu vết trực tiếp; 414 tệp bài tạp chí: 0 lần khớp. Các câu do Claude soạn nên không đại diện cho mọi cách viết. **Bản 2.1 cũng ra 0 trên 41 quyển:** luận văn thật ít có loại câu này, nên con số đó không chứng minh hết báo oan.
+**Đo lại ở bản 2.2 (26/12/2026).** Mô hình và ngưỡng điểm máy không đổi. Quy tắc lời chatbot và câu lệnh viết lại vì 44 câu đối kháng cho thấy bản 2.1 đẩy oan câu bình thường lên mức 3. Bộ một (22 câu, dùng để sửa): bản 2.1 sai 12, trong đó 7 câu bị xếp oan mức 3; bản 2.2 sai 0. Bộ hai (22 câu, viết sau khi sửa): sai 1, là bỏ sót một câu, đã vá. Trên 41 luận văn trước ChatGPT: 0 quyển từ mức 1, 0 dấu vết trực tiếp; 414 tệp bài tạp chí: 0 lần khớp. Bộ ba (17 câu, viết sau bản 2.2): sai 5, trong đó 1 câu bị xếp oan mức 3; sửa ở bản 2.3. Bộ bốn (19 câu): sai 1, xếp oan mức 3, đã sửa. Bộ năm (15 câu, viết sau cùng): sai 0. **Bốn bộ đầu bộ nào cũng tìm ra lỗi mới**, nên phải coi mức 3 do lời chatbot là gợi ý để mở tệp xem, không phải kết quả. Các câu do Claude soạn nên không đại diện cho mọi cách viết. **Bản 2.1 cũng ra 0 trên 41 quyển:** luận văn thật ít có loại câu này, nên con số đó không chứng minh hết báo oan.
 
 **Kết quả xấu phải nhớ** (mẫu nhỏ, văn do Claude viết 12/2026):
-- 8 đoạn luận văn y khoa viết trọn: bản 1.2 bắt được **1 đoạn** (bản 1.1 bắt 2). Đổi lấy ít báo oan hơn là nhạy kém hơn một chút với văn đời mới.
-- 6 đoạn y văn thật được trau chuốt lại: **0 đoạn** bị gắn cờ. Ở bản 1.1, điểm trau chuốt của cả 6 đoạn đều tăng so với bản gốc (từ 1,3 đến 3,0). Vì thế có bản nháp để so thì hơn hẳn chấm một mình bản cuối.
+- 8 đoạn luận văn y khoa viết trọn: bản 1.2 bắt được **1 đoạn** (khoảng tin cậy 95%: 0,3 đến 52,7%; bản 1.1 bắt 2). Đổi lấy ít báo oan hơn là nhạy kém hơn một chút với văn đời mới.
+- 6 đoạn y văn thật được trau chuốt lại: **0 đoạn** bị gắn cờ (0 đến 45,9%). Ở bản 1.1, điểm trau chuốt của cả 6 đoạn đều tăng so với bản gốc (từ 1,3 đến 3,0). Vì thế có bản nháp để so thì hơn hẳn chấm một mình bản cuối.
 
 Các con số 95 đến 97% và 52% ở bảng trên **không** áp dụng được cho mô hình mới hay văn đã sửa tay.
+
+**Tập niêm phong không còn mới:** 16 quyển này đã được chạy lại ở mọi bản sau 1.2 để kiểm quy tắc, nên chỉ còn giá trị phát hiện hỏng hóc, không còn là phép thử độc lập.
 
 **Chưa làm:** chưa có luận văn y khoa thật mà tác giả xác nhận đã dùng AI để đo tỷ lệ bỏ sót; phần người viết và phần AI trong FAIDSet có độ dài, mật độ số liệu khác nhau; các đoạn cùng một luận văn không độc lập nên sai số thật có thể rộng hơn.
 

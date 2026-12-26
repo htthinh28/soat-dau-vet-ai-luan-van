@@ -1,5 +1,18 @@
 # Nhật ký thay đổi
 
+## 2.3 (26/12/2026): vá tiếp quy tắc lời chatbot
+Mô hình, ngưỡng, cách xếp mức không đổi so với 2.2.
+
+| Lỗi ở 2.2 | Hậu quả | Đã sửa |
+|---|---|---|
+| "Vâng, đây là lần thứ ba bác quên thuốc" bị coi là lời chatbot | Xếp oan mức 3 | Sau "đây là" phải là bản, đoạn, phần, dàn ý |
+| Văn bản gõ Unicode tổ hợp (NFD) không khớp quy tắc nào | Lọt mọi dấu vết tiếng Việt | Chuẩn hóa NFC trước khi dò |
+| "Tôi đã viết lại tên thuốc vào sổ của bạn cùng phòng" bị coi là lời chatbot | Xếp oan mức 3 | Phải nói về đoạn, phần, bài, văn bản |
+| Độ nhạy 1/8 và 0/6 không kèm khoảng tin cậy | Người đọc tưởng số chắc | Thêm khoảng Clopper-Pearson |
+| Bỏ sót "Nếu cần, tôi có thể rút gọn đoạn này", "Mình đã chỉnh sửa đoạn văn của bạn", "Bạn có thể thay [tên bệnh viện]" | Lọt dấu vết rõ | Thêm quy tắc |
+| Bài chưa đủ dữ liệu vẫn in "Mức 0" ở dòng "Mức nếu không tính nhóm tài liệu tham khảo" | Hiểu nhầm là đã đo và sạch | In "Chưa đủ dữ liệu để xếp mức" |
+| Thiếu `ket_qua.json` thì `lap_bao_cao.py` đổ lỗi máy khó hiểu | Người mới bị vướng | Báo cần chạy bước nào trước |
+
 ## 2.2 (26/12/2026): sửa báo oan mức 3 và bộ lọc câu cấm
 Mô hình và ngưỡng điểm máy **không đổi**. Mức A có thể **đổi so với 2.1** ở bài có câu giống lời chatbot: bài đã soát bằng 2.1 mà lên mức 3 vì "lời chatbot còn sót" phải chạy lại.
 

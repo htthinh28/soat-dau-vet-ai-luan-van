@@ -56,7 +56,7 @@ Tùy chọn thêm:
 
 Cần Python 3.9+; `.pdf` cần `pdftotext` hoặc `pypdf`; báo cáo Word cần `python-docx`. Không có mạng thì bỏ `--tra-mang` và ghi rõ là chưa tra tài liệu tham khảo.
 
-Lần đầu dùng trên máy mới: `python3 scripts/tu_kiem.py` phải ra 60/60 ĐẠT.
+Lần đầu dùng trên máy mới: `python3 scripts/tu_kiem.py` phải ra 64/64 ĐẠT.
 
 Đọc `ket_qua.json`. Xem bảng **theo chương** trước con số toàn bài: một chương AI nằm giữa các chương người viết sẽ hiện ra ở đó. Có dòng CẢNH BÁO (PDF scan, phông TCVN3/VNI, lớp chữ bị mất ký tự) thì chuyển mã hoặc OCR rồi chạy lại, không dùng kết quả văn phong lần đó.
 

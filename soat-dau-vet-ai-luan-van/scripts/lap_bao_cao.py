@@ -24,7 +24,7 @@ MINH_CHUNG = ['Các bản nháp có ngày, lịch sử phiên bản', 'Tệp s�
 CAN_CU_CI = [['Dữ liệu hiệu chuẩn', 'Chủ yếu luận văn, luận án y khoa trước 2023: 25 quyển để chỉnh (dùng được 22, 3 quyển hỏng lớp chữ), 16 quyển để thử, từ 6 cơ sở; thêm Tạp chí Y học Việt Nam 2017 đến 2022. Chưa có luận văn của cơ sở đang dùng, trừ khi đã tự hiệu chuẩn lại'],
              ['Báo oan theo quyển', '0/16 quyển thử bị xếp từ mức 1. Khoảng tin cậy 95%: 0 đến 20,6% (cận trên một phía 17,1%). Mẫu nhỏ, chưa đủ để nói "không báo oan"'],
              ['Báo oan theo đoạn', '3/1.977 đoạn vượt ngưỡng vừa (0,15%). Khoảng tin cậy 95%: 0,03 đến 0,44%; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn'],
-             ['Bỏ lọt', 'Văn do mô hình mới viết trọn: bắt 1/8 đoạn. Văn người viết được mô hình mới trau chuốt: bắt 0/6 đoạn. Phần lớn việc trau chuốt có thể lọt'],
+             ['Bỏ lọt', 'Văn do mô hình mới viết trọn: bắt 1/8 đoạn (khoảng tin cậy 95%: 0,3 đến 52,7%). Văn người viết được mô hình mới trau chuốt: bắt 0/6 đoạn (0 đến 45,9%). Phần lớn việc trau chuốt có thể lọt'],
              ['Ngành áp dụng', '{nganh}']]
 GIOI_HAN = ['Điểm máy không phải phần trăm nội dung do AI viết và không đủ để kết luận về một người.', 'Mức 0 không có nghĩa là không dùng AI. Đoạn người viết rồi nhờ AI trau chuốt phần lớn không bị phát hiện: kênh thử nghiệm bắt được 52% trên bộ dữ liệu chuẩn nhưng 0/6 đoạn y văn do mô hình mới trau chuốt; văn do mô hình mới viết trọn chỉ bắt 1/8 đoạn.',
             'Người viết theo khuôn mẫu, bản dịch, đoạn định nghĩa và phần mở đầu dễ bị báo oan hơn. Bài ngoài ngành y chưa được hiệu chuẩn đủ.', 'Thao túng kỹ thuật (chữ giấu, câu lệnh nhắm vào AI) là việc phải giải trình, không tự chứng minh bài do AI viết.', 'Lỗi số liệu, thống kê gặp cả ở bài người viết: phải sửa và giải trình bằng dữ liệu gốc, không tính vào mức dấu vết AI.',
@@ -116,7 +116,7 @@ class BaoCao:
         # 1
         self.h1(1); so_bo = th['ten']; self.h2('1.1. Kết luận A: dấu vết công cụ AI (mức 0 đến 3)'); mk = KS.muc_khong_tltk(k)
         self.bang(['Kết luận', 'Nội dung'], [['Mức sơ bộ (công cụ)', so_bo], ['Mức cuối cùng', ('Chưa đủ dữ liệu để xếp mức' if thieu and x['muc_cuoi'] is None else f'Mức {self.mc}: {TEN_MUC[self.mc]}') + (' (giữ mức sơ bộ, người đọc chưa ghi mức cuối)' if x['muc_cuoi'] is None else '')],
-            ['Lý do điều chỉnh', 'Không điều chỉnh' if x['muc_cuoi'] is None or (x['muc_cuoi'] == th['muc'] and not thieu) else x['ly_do_muc']], ['Mức nếu không tính nhóm tài liệu tham khảo', f'Mức {mk}' + ('' if mk == th['muc'] else ' (tài liệu không xác minh được là vấn đề liêm chính ở 1.2; tự nó không chứng minh dùng AI)')], ['Nhận định của người đọc', x['ket_luan']]], [4.5, 11.5])
+            ['Lý do điều chỉnh', 'Không điều chỉnh' if x['muc_cuoi'] is None or (x['muc_cuoi'] == th['muc'] and not thieu) else x['ly_do_muc']], ['Mức nếu không tính nhóm tài liệu tham khảo', 'Chưa đủ dữ liệu để xếp mức' if thieu and mk == 0 else f'Mức {mk}' + ('' if mk == th['muc'] else ' (tài liệu không xác minh được là vấn đề liêm chính ở 1.2; tự nó không chứng minh dùng AI)')], ['Nhận định của người đọc', x['ket_luan']]], [4.5, 11.5])
         self.bang(['Nhóm kiểm định', 'Trạng thái', 'Ghi chú'], [[f'{i}. {z["ten"]}', z['trang_thai'], z['ghi_chu']] for i, z in enumerate(th['sau_nhom'], 1)], [5.5, 3, 7.5])
         self.doan('"Đạt" nghĩa là không vượt ngưỡng đo, không phải xác nhận không dùng AI. "Vi phạm kỹ thuật" chỉ việc thao túng tệp, không phải kết luận vi phạm liêm chính.', nghieng=True, co=10.5)
         self.h2('1.2. Kết luận B: dấu hiệu vi phạm liêm chính học thuật (độc lập với AI)')
@@ -242,7 +242,8 @@ class BaoCao:
         return o + [(f'Cỡ mẫu {n}: ' if n else 'Cỡ mẫu: ') + 'ai thu thập số liệu, ở đâu, bao nhiêu phiếu bị loại và vì sao?', 'Chọn một bảng ở chương Kết quả: mở tệp số liệu gốc và chạy lại bảng đó.', 'Anh/chị có dùng AI, dịch máy, công cụ sửa câu chữ không? Ở phần nào, dùng ra sao, đã khai báo chưa?']
 
 def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False):
-    k = json.loads(pathlib.Path(kq).read_text(encoding='utf-8'))
+    try: k = json.loads(pathlib.Path(kq).read_text(encoding='utf-8'))
+    except (OSError, ValueError) as e: raise SystemExit(f'Không đọc được {kq}: chạy phan_tich.py trước, hoặc kiểm lại đường dẫn. ({type(e).__name__})')
     if 'giam_sat' not in k: raise SystemExit(f"ket_qua.json do bản {k.get('phien_ban', 'cũ')} tạo, chưa có chuỗi giám sát; chạy lại phan_tich.py bản {GS.PHIEN_BAN} rồi lập báo cáo.")
     x, da_doc, nhac = N.nap(nx); [print('nhắc:', z, file=sys.stderr) for z in nhac]
     thieu = KS.thieu_chinh_thuc(k, x, da_doc, BAO_OAN, GS.kiem(kq))

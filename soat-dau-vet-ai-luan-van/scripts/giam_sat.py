@@ -3,7 +3,7 @@
   python3 giam_sat.py --kiem thu_muc_ket_qua      kiểm nhật ký và ket_qua.json có bị sửa không
   python3 giam_sat.py --het-han thu_muc           liệt kê ket_qua.json quá hạn lưu (chỉ liệt kê, không xóa)"""
 import datetime, hashlib, json, os, pathlib, platform, sys
-PHIEN_BAN = '2.2'; LUU_NGAY = 90
+PHIEN_BAN = '2.3'; LUU_NGAY = 90
 BANNER = 'Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.'
 GOC = pathlib.Path(__file__).resolve().parent.parent; TEN_NK = 'nhat_ky.jsonl'
 bam = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()

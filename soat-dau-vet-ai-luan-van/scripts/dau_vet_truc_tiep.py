@@ -9,9 +9,10 @@ TRUC_TIEP = [
     ('lời chatbot còn sót', '|'.join([
         r'(?:hy vọng|mong rằng|mong) (?:những |các )?(?:thông tin|nội dung|bài viết|phần|gợi ý|câu trả lời)[^.\n]{0,40}(?:hữu ích|giúp ích|giúp được)[^.\n]{0,30}\b(?:cho |với |của )?bạn\b(?! (?:đọc|bè|đồng nghiệp))',
         r'(?:bạn có muốn|nếu bạn (?:cần|muốn)[^.\n]{0,40}?,?) (?:thì )?(?:tôi|mình|em)(?: có thể| sẽ| xin)?(?: giúp)?(?: tiếp tục)? (?:viết|soạn|chỉnh sửa|bổ sung|tóm tắt|mở rộng|điều chỉnh|rút gọn|trình bày lại|triển khai|chuyển (?:sang|thành)|tạo (?:bảng|thêm|phiên bản|dàn ý))',
-        r'tôi (?:đã|vừa) (?:viết lại|chỉnh sửa|biên tập|rút gọn|mở rộng)[^.\n]{0,60}(?:cho bạn|của bạn|bạn (?:cung cấp|gửi|yêu cầu))',
+        r'\b(?:tôi|mình|em) (?:đã|vừa) (?:viết lại|chỉnh sửa|biên tập|rút gọn|mở rộng)[^.\n]{0,20}\b(?:đoạn|phần|bài|nội dung|văn bản|bản thảo|chương|câu|luận văn)\b[^.\n]{0,50}(?:cho bạn|của bạn|bạn (?:cung cấp|gửi|yêu cầu))\b(?! (?:cùng|bè|học|đồng nghiệp))',
         r'dưới đây là (?:một )?(?:phiên bản|bản|đoạn văn|đoạn|phần|nội dung|bài)[^.:\n]{0,80}(?:học thuật hơn|theo (?:văn phong|giọng văn|yêu cầu của bạn)|mạch lạc hơn|tự nhiên hơn|trang trọng hơn|dành cho bạn|cho bạn|bạn (?:yêu cầu|cung cấp|gửi))',
-        r'(?:chắc chắn rồi|tất nhiên rồi|tất nhiên|vâng|được chứ|câu hỏi rất hay)\s*[!,.]\s*(?:sau đây|dưới đây|đây) là',
+        r'(?:chắc chắn rồi|tất nhiên rồi|tất nhiên|vâng|được chứ|tuyệt vời|câu hỏi rất hay)\s*[!,.]\s*(?:(?:sau đây|dưới đây) là|đây là (?:phiên bản|bản|đoạn văn|đoạn|phần|nội dung|dàn ý|gợi ý)\b)',
+        r'nếu cần,? (?:thì )?(?:tôi|mình|em) (?:có thể|sẽ) (?:viết|soạn|chỉnh sửa|bổ sung|tóm tắt|mở rộng|điều chỉnh|rút gọn|trình bày lại)[^.\n]{0,20}\b(?:đoạn|phần|bài|nội dung|bản|chương|câu|văn phong|cho bạn)\b', r'bạn (?:có thể|hãy|nên|chỉ cần) (?:thay|điền|chèn|thêm|bổ sung|cập nhật)[^.\n]{0,30}\[[^\]\n]{2,60}\]',
         r'(?:^|[.!?:,]\s*|\btôi )(?:với tư cách )?là (?:một )?(?:mô hình ngôn ngữ|trợ lý ai|ai\b)[^.\n]{0,20}(?:,|\btôi\b|được (?:tạo|phát triển|huấn luyện) bởi)', r'với tư cách là (?:một )?(?:mô hình ngôn ngữ|trợ lý ai|ai\b)[^.\n]{0,30}\btôi\b',
         r'(?:kiến thức|dữ liệu huấn luyện|thông tin) của tôi[^.\n]{0,25}(?:cập nhật|giới hạn|dừng)[^.\n]{0,12}(?:đến|tới|ở)', r'tính đến (?:lần|thời điểm) cập nhật kiến thức(?: cuối| gần nhất)?(?: của tôi)?', r'tôi không thể truy cập (?:trực tiếp|thời gian thực|(?:vào )?(?:internet|tệp|đường dẫn|liên kết)[^.\n]{0,30}(?:bạn|thời gian thực))',
         r'as an ai(?: language)? model\W+i\b', r'i hope this helps', r'here(?:\'s| is) (?:a|the|your) (?:revised|rewritten|improved|polished) (?:version )?(?:of your|paragraph|text|section)', r'(?:certainly|sure|of course|absolutely)\s*[!,.]\s*(?:here|below|i(?:\'ve| have|\'ll| will| can))\b', r'(?:would you like me to|let me know if you(?:\'d| would)? (?:like|want|need) me to)\b'])),
@@ -44,6 +45,7 @@ def truc_tiep(d, md_goc=False):
     nguon += [(f'bảng {i+1}', ' | '.join(' | '.join(r) for r in b)) for i, b in enumerate(d['bang'])]
     # chữ ẩn đã nằm trong các nguồn trên (thân bài, bảng, đầu trang…), không quét lại để khỏi đếm hai lần
     for vt, t in nguon:
+        t = unicodedata.normalize('NFC', t)  # chữ gõ Unicode tổ hợp vẫn phải khớp quy tắc
         da = set(); loi = []
         for ten, r in TRUC_TIEP:
             if md_goc and 'markdown' in ten: continue

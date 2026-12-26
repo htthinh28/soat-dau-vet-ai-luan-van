@@ -1,6 +1,6 @@
 # Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
 
-Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện tại: **2.2**.
+Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện tại: **2.3**.
 
 > Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
 
