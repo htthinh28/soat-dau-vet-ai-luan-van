@@ -10,10 +10,10 @@ Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện t�
 |---|---|
 | `soat-dau-vet-ai-luan-van/` | Mã nguồn skill, bắt đầu từ `SKILL.md`; thay đổi ở `CHANGELOG.md` |
 | `goi/` | Gói `.skill` để cài hoặc gửi cho AI thẩm định |
-| `tham-dinh/` | Prompt thẩm định, thang điểm 24 mục, script tổng hợp điểm |
+| `tham-dinh/` | Prompt thẩm định và prompt sửa lỗi, thang điểm 24 mục, script vòng lặp |
 
 ## Hai cửa trước khi dùng
-1. **AI thẩm định:** ba AI của ba hãng khác nhau, không tính Anthropic; mỗi AI trên 95/100, không mục liệt. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
+1. **Vòng lặp AI thẩm định:** ba vòng độc lập liên tiếp, ba hãng khác nhau, không tính Anthropic; vòng nào cũng từ 95/100, không mục liệt. Rớt thì sửa và làm lại từ vòng 1. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
 2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. Qua thì mới dùng cho hội đồng.
 
 ## Tự kiểm

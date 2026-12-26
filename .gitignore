@@ -7,3 +7,6 @@ nhan_xet*.json
 *.docx
 *.pdf
 !soat-dau-vet-ai-luan-van/assets/nhan_xet.schema.json
+# phiếu và sổ vòng lặp để riêng, AI chấm sau không được thấy
+tham-dinh/ket-qua/
+phieu*.json
