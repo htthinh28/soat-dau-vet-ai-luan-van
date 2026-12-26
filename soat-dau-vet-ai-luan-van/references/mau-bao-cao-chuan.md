@@ -1,11 +1,11 @@
-# Mẫu báo cáo chuẩn (bản 2.1)
+# Mẫu báo cáo chuẩn (bản 2.2)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
 ## Thể thức
 - A4; lề trái 3 cm, phải 2 cm, trên 2 cm, dưới 2 cm. Times New Roman toàn bộ: thân 12 pt, bảng 10,5 pt, chân trang 9 pt.
 - Đề mục và viền trên bảng `#1B365D`; nền dòng tiêu đề bảng `#E8EEF5`. Không dùng màu khác.
-- Số trang giữa lề trên, từ trang 2. Chân trang: `Mã hồ sơ | Tệp | SHA-256 (12 ký tự đầu) | Phiên bản công cụ v2.1 | BẢN SƠ BỘ hoặc CHÍNH THỨC`.
+- Số trang giữa lề trên, từ trang 2. Chân trang: `Mã hồ sơ | Tệp | SHA-256 (12 ký tự đầu) | Phiên bản công cụ v2.2 | BẢN SƠ BỘ hoặc CHÍNH THỨC`.
 
 ## Quy ước trạng thái
 | Ghi | Khi nào |

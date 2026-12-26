@@ -3,7 +3,7 @@
   python3 giam_sat.py --kiem thu_muc_ket_qua      kiểm nhật ký và ket_qua.json có bị sửa không
   python3 giam_sat.py --het-han thu_muc           liệt kê ket_qua.json quá hạn lưu (chỉ liệt kê, không xóa)"""
 import datetime, hashlib, json, os, pathlib, platform, sys
-PHIEN_BAN = '2.1'; LUU_NGAY = 90
+PHIEN_BAN = '2.2'; LUU_NGAY = 90
 BANNER = 'Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.'
 GOC = pathlib.Path(__file__).resolve().parent.parent; TEN_NK = 'nhat_ky.jsonl'
 bam = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -19,7 +19,11 @@ def tao(tep, nguoi_chay='', tuy_chon=None, luu_ngay=LUU_NGAY):
     return dict(phien_ban=PHIEN_BAN, bam_mo_hinh=bam(GOC / 'assets' / 'mo_hinh.json.gz'), bam_script=bam_script(), bam_tep_goc=bam(tep), dung_luong=os.path.getsize(tep), nguoi_chay=nguoi_chay.strip() or 'Chưa ghi',
                 thoi_diem=n.isoformat(timespec='seconds'), tuy_chon=tuy_chon or {}, python=platform.python_version(), luu_ngay=luu_ngay, xoa_truoc=(n + datetime.timedelta(days=luu_ngay)).strftime('%d/%m/%Y'))
 
-def _doc(p): return [json.loads(z) for z in pathlib.Path(p).read_text(encoding='utf-8').splitlines() if z.strip()]
+def _doc(p):
+    v = [json.loads(z) for z in pathlib.Path(p).read_text(encoding='utf-8').splitlines() if z.strip()]
+    if not all(isinstance(z, dict) for z in v): raise ValueError('dòng nhật ký không phải đối tượng JSON')
+    return v
+
 _ma = lambda d: hashlib.sha256(json.dumps({k: v for k, v in d.items() if k != 'ma'}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 def ghi(thu_muc, viec, **k):
@@ -44,9 +48,9 @@ def kiem(kq):
     for i, d in enumerate(v, 1):
         if d.get('stt') != i or d.get('truoc') != truoc or d.get('ma') != _ma(d): return [f'nhật ký bị sửa hoặc thiếu ở dòng {i}']
         truoc = d['ma']
-    chay = [d for d in v if d['viec'] == 'phan_tich' and d.get('tep_ket_qua') == kq.name]
+    chay = [d for d in v if d.get('viec') == 'phan_tich' and d.get('tep_ket_qua') == kq.name]
     if not chay: return ['nhật ký không có lần chạy nào cho tệp này']
-    return [] if chay[-1]['bam_ket_qua'] == bam(kq) else ['ket_qua.json đã bị sửa sau khi chạy']
+    return [] if chay[-1].get('bam_ket_qua') == bam(kq) else ['ket_qua.json đã bị sửa sau khi chạy']
 
 def het_han(thu_muc):
     o = []; nay = datetime.date.today()

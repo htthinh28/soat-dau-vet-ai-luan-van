@@ -22,7 +22,7 @@ Bắt buộc trước khi xuất báo cáo chính thức khi: mức sơ bộ, m�
 ## Quy tắc xếp mức
 Đếm **nhóm độc lập**, không đếm số dấu vết:
 
-1. Dấu vết trực tiếp (nhóm A): lời chatbot, mã trích dẫn máy, liên kết phiên chat, hình có metadata công cụ tạo ảnh AI. Có thật, đã xem ngữ cảnh → mức 3.
+1. Dấu vết trực tiếp (nhóm A): lời chatbot, mã trích dẫn máy, liên kết phiên chat, hình có metadata công cụ tạo ảnh AI. Có thật, đã xem ngữ cảnh → mức 3. Chỉ tính câu mà người viết luận văn không có lý do gì để viết. Câu phiếu hỏi, phỏng vấn, đề tài về chatbot hay dùng ("bạn có muốn tôi…", "tất nhiên rồi", "là một mô hình ngôn ngữ"), hoặc câu nằm trọn trong ngoặc kép, chỉ được nhắc ở mục 2.1, **không tính vào mức**.
    **Nhóm A+, thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài ở bất kỳ đâu trong tệp; hoặc đoạn từ 8 tiếng bị giấu (`w:vanish`, chữ trắng trên nền trắng, cỡ ≤ 2 pt) → mức 3. Đây là việc phải giải trình, **không chứng minh bài do AI viết**. Công cụ đã bỏ chữ trắng trên ô tô nền và chữ ẩn vài tiếng; vẫn phải mở tệp xem, vì mẫu Word và ghi chú riêng cũng dùng chữ ẩn.
    **Trích AI làm nguồn sơ cấp:** tính một nhóm (mức 1), vì là lỗi trích dẫn chứ không phải việc giấu giếm.
 2. Dấu vết gián tiếp trong tệp: từ 3 dấu markdown hoặc chỗ trống, từ 3 ký tự ẩn giữa chữ, hoặc từ 5 chữ giả dạng (một vài chữ lẻ thường do gõ nhầm bàn phím; đã gặp ở tạp chí 2019, 2020).

@@ -68,7 +68,7 @@ THU = os.environ.get('CROSSREF_MAILTO', '')  # địa chỉ thư khai với Cros
 def _j(u, lan=5):
     for k in range(lan):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/2.1' + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/2.2' + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
         except urllib.error.HTTPError as e:
             if e.code == 404: return None, 404
             time.sleep(2 + 3 * k)  # 429, 5xx: chờ rồi thử lại

@@ -1,20 +1,20 @@
 # Căn cứ và khai báo
 
 ## Cổng pháp lý: đọc trước khi dẫn bất kỳ điều khoản nào
-**Tình trạng của tệp này: Chưa đủ điều kiện dẫn điều khoản.** Các điều, khoản dưới đây là ghi chú tra cứu nội bộ, đọc qua công cụ tóm tắt. Không chép vào báo cáo chính thức.
+**Tình trạng của tệp này: Chưa đủ điều kiện dẫn điều khoản.** Các điều, khoản dưới đây là ghi chú tra cứu nội bộ do trợ lý AI đọc. Không chép vào báo cáo chính thức khi chưa có người đối chiếu.
 
 Trước khi dẫn, một người có trách nhiệm phải:
 1. Mở bản đăng Công báo, đọc đúng điều, khoản, điểm; kiểm văn bản sửa đổi, thay thế và thời điểm áp dụng cho khóa học đó.
 2. Lấy quy định nội bộ của cơ sở về liêm chính và dùng AI đang có hiệu lực, ghi ngày.
 3. Điền `phap_ly` trong `nhan_xet.json`: `doi_chieu_cong_bao`, `quy_dinh_noi_bo` (dd/mm/yyyy), `nguoi_doi_chieu`, `dieu_khoan_dan`.
 
-Đủ thì báo cáo ghi: **"đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …"**. Thiếu một ngày thì báo cáo ghi **"Chưa đủ điều kiện dẫn điều khoản"** và script giữ lại, không in điều khoản.
+Đủ thì báo cáo ghi: **"đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …"**. Thiếu một ngày, hoặc thiếu tên người đối chiếu, thì báo cáo ghi **"Chưa đủ điều kiện dẫn điều khoản"** và script giữ lại, không in điều khoản.
 
 | Văn bản | Bản Công báo | Tình trạng đối chiếu của skill |
 |---|---|---|
-| Thông tư 49/2026/TT-BGDĐT | Số 421, ngày 20/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-49-2026-tt-bgddt-470007/66964.htm | Đã xác nhận số, ngày ban hành, ngày hiệu lực. **Chưa đọc được toàn văn bản Công báo** (tệp là ảnh quét) |
+| Thông tư 49/2026/TT-BGDĐT | Số 421, ngày 20/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-49-2026-tt-bgddt-470007/66964.htm | Trợ lý AI đã xem trực tiếp trang Công báo ngày 26/12/2026: Điều 10, khoản 3 Điều 18, Điều 22 khớp phần ghi dưới đây. **Chưa có người đối chiếu** |
 | Thông tư 53/2026/TT-BGDĐT | Số 447, ngày 28/07/2026 | Đọc qua công cụ tóm tắt |
-| Thông tư 95/2026/TT-BGDĐT | Chưa tra số Công báo | Mới biết có sửa Thông tư 53 |
+| Thông tư 95/2026/TT-BGDĐT | Chưa tra số Công báo; bản có dấu trên cổng Chính phủ: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/95-bgddt.signed.pdf | Trợ lý AI đã xem trực tiếp Điều 17 đến 25 ngày 26/12/2026. **Chưa có người đối chiếu** |
 
 ## Thông tư 49/2026/TT-BGDĐT
 Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm tắt nội dung liên quan:
@@ -29,21 +29,21 @@ Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm 
 2. Luận văn nộp trước 15/08/2026 xét theo quy định có hiệu lực khi đó.
 3. Điều 1 và Điều 2 nói chung về cơ sở giáo dục đại học, giáo dục nghề nghiệp, **không nêu đích danh** thạc sĩ, tiến sĩ, chuyên khoa I, II. Với đào tạo chuyên khoa, hỏi phòng Sau đại học quy định áp dụng, đừng tự suy.
 
-**Mức xác minh:** đã đọc qua công cụ tóm tắt trang có đủ 22 điều của Học viện Chính trị Công an nhân dân (hvctcand.bocongan.gov.vn) và LuatVietnam, hai nguồn khớp nhau, tra ngày 25/12/2026. **Chưa đối chiếu toàn văn bản Công báo và chưa kiểm văn bản sửa đổi sau đó.** Trước khi dẫn điều, khoản vào biên bản phải mở bản chính thức.
+**Mức xác minh:** Điều 10, khoản 3 Điều 18 và Điều 22 đã xem trên bản đăng Công báo số 421, ngày 26/12/2026; các điều khác đọc qua công cụ tóm tắt. **Chưa có người đối chiếu và chưa kiểm văn bản sửa đổi sau đó.** Trước khi dẫn điều, khoản vào biên bản phải mở bản chính thức.
 
 ## Quy chế đào tạo thạc sĩ, tiến sĩ: chọn đúng văn bản theo khóa
-**Thông tư 53/2026/TT-BGDĐT** (30/06/2026, Công báo số 447 ngày 28/07/2026) đã **thay thế** Thông tư 23/2021/TT-BGDĐT (thạc sĩ) và Thông tư 18/2021/TT-BGDĐT (tiến sĩ). Đã được sửa đổi một phần bởi Thông tư 95/2026/TT-BGDĐT (11/11/2026).
+**Thông tư 53/2026/TT-BGDĐT** (30/06/2026, Công báo số 447 ngày 28/07/2026) đã **thay thế** Thông tư 23/2021/TT-BGDĐT (thạc sĩ) và Thông tư 18/2021/TT-BGDĐT (tiến sĩ). Đã được sửa đổi một phần bởi Thông tư 95/2026/TT-BGDĐT (ban hành và có hiệu lực 11/11/2026; riêng Điều 1 đến 9 từ 01/01/2027). **Điều 19 của Thông tư 95 sửa điều khoản chuyển tiếp**, nên bảng dưới theo bản đã sửa.
 
 | Người học | Quy chế áp dụng |
 |---|---|
-| Trúng tuyển theo thông báo trước ngày Thông tư 53 có hiệu lực (30/06/2026) và nhập học trước 01/01/2027 | Vẫn theo TT 23/2021 (thạc sĩ), TT 18/2021 (tiến sĩ), theo khoản 1 Điều 34 Quy chế kèm TT 53/2026 |
-| Khóa thông báo tuyển sinh từ 01/01/2027 | TT 53/2026 |
-| Thông báo tuyển sinh từ 30/06 đến 31/12/2026 | Văn bản đọc được chưa nêu rõ; hỏi phòng Sau đại học |
+| Khóa có thông báo tuyển sinh **trước 01/01/2027** | Tiếp tục theo TT 23/2021 (thạc sĩ), TT 18/2021 (tiến sĩ) cho tới khi hoàn thành khóa học: khoản 1 Điều 34 Quy chế kèm TT 53/2026, sửa bởi khoản 1 Điều 19 TT 95/2026 |
+| Khóa có thông báo tuyển sinh từ 01/01/2027 | Quy chế kèm TT 53/2026, đã sửa bởi TT 95/2026 |
+| Đã trúng tuyển, nhập học trước 01/01/2027 | Cơ sở đào tạo có thể quyết định áp dụng một số khoản của quy chế mới nếu có lợi cho người học: khoản 6 Điều 34 (bổ sung). Hỏi phòng Sau đại học |
 | Chuyên khoa I, chuyên khoa II, bác sĩ nội trú | Không thuộc các thông tư trên; hỏi phòng Sau đại học |
 
 Quy chế kèm TT 53/2026 yêu cầu luận văn, luận án tuân thủ liêm chính học thuật và kiểm soát trùng lặp **theo quy định của cơ sở đào tạo** (Điều 13, 21, 23), xử lý khi có đạo văn, vi phạm liêm chính (Điều 26). Văn bản không đặt ngưỡng phần trăm trùng lặp hay phần trăm AI.
 
-**Mức xác minh:** đọc bản đăng Công báo qua công cụ tóm tắt, ngày 26/12/2026; điểm, khoản cụ thể phải mở lại bản chính trước khi dẫn vào biên bản. Phần Thông tư 95/2026 chỉ biết có sửa đổi, chưa đọc hết nội dung.
+**Mức xác minh:** đọc bản đăng Công báo qua công cụ tóm tắt, ngày 26/12/2026; điểm, khoản cụ thể phải mở lại bản chính trước khi dẫn vào biên bản. Thông tư 95/2026: đã xem Điều 17 đến 25 trên bản có dấu; các điều sửa quy chế sau đại học còn lại (13 đến 16) đọc qua công cụ tóm tắt, không thấy nội dung về liêm chính hay đạo văn.
 
 ## Chuẩn quốc tế
 - **ICMJE, cập nhật 01/2026, mục V.A:** AI không được là tác giả; con người chịu trách nhiệm về toàn bộ nội dung; phải khai có dùng AI hay không và dùng ra sao; không dùng nội dung do AI tạo làm nguồn sơ cấp. Mục V cũng lưu ý đưa bản thảo của người khác lên hệ thống AI có thể vi phạm bảo mật. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html

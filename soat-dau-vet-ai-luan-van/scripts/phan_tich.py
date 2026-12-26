@@ -79,7 +79,7 @@ def tong_hop(k):
     a = [x for x in k['truc_tiep'] if x['loai'] in ('mã trích dẫn của chatbot', 'liên kết mang tham số chatbot', 'lời chatbot còn sót')]
     anh = [x for x in k['ky_thuat'].get('anh_metadata', []) if x['loai'] == 'AI']
     lenh = [x for x in k['truc_tiep'] if x['loai'] == 'câu lệnh nhắm vào AI chấm bài']; giau = [x for x in k['ky_thuat'].get('chu_an', []) if x['tieng'] >= 8]  # vài chữ lẻ thường do định dạng sót
-    ng = [x for x in k['truc_tiep'] if x['loai'] == 'trích dẫn AI làm nguồn']
+    ng = [x for x in k['truc_tiep'] if x['loai'] == 'trích dẫn AI làm nguồn']; xem = sum(x['loai'] == T.XEM for x in k['truc_tiep'])
     gt = [x for x in k['truc_tiep'] if x['loai'] in ('dấu định dạng markdown', 'chỗ trống mẫu chưa điền')]; an = [x for x in k['ky_tu']['an'] if x['giua_chu']]
     if a or anh: nhom['Dấu vết trực tiếp'] = '; '.join(([f'{len(a)} chỗ trong chữ hoặc liên kết'] if a else []) + ([f'{len(anh)} hình có metadata của công cụ tạo ảnh AI'] if anh else []))
     if lenh or giau: nhom['Thao túng kỹ thuật cố ý (nhóm A+)'] = '; '.join(([f'{len(lenh)} câu lệnh nhắm vào AI chấm bài'] if lenh else []) + ([f'{len(giau)} đoạn chữ bị giấu'] if giau else []))
@@ -114,7 +114,7 @@ def tong_hop(k):
     r = k['trich_dan']; xau = 'Tài liệu tham khảo không xác minh được' in nhom; rut = [z for z in k.get('tltk', []) if z.get('rut')]
     vp1 = nhom.get('Văn phong (điểm máy + danh mục)'); dc = 'Lệch so với bài cũ của chính tác giả' in nhom; loi_tl = r['khong_co_trong_danh_muc'] or len(r['khong_duoc_trich']) >= max(3, .1 * r['so_tai_lieu']) or r.get('canh_bao') or r['trung']
     lech_sl = len(pt['sai']) + len(s['ktc_p']['lech']) + len(s['tong_phan_tram']['lech']) + len(s['bang']['lech']); kiem_sl = pt['da_kiem'] + s['ktc_p']['da_kiem'] + s['tong_phan_tram']['da_kiem'] + s['bang']['da_kiem']
-    sau = [('Dấu vết trực tiếp của công cụ AI', 'Cảnh báo' if a or anh or ng else 'Đạt', '; '.join(nhom[z] for z in ('Dấu vết trực tiếp', 'Trích dẫn AI làm nguồn') if z in nhom) or 'Không ghi nhận'),
+    sau = [('Dấu vết trực tiếp của công cụ AI', 'Cảnh báo' if a or anh or ng else 'Đạt', '; '.join(nhom[z] for z in ('Dấu vết trực tiếp', 'Trích dẫn AI làm nguồn') if z in nhom) or (f'{xem} câu giống lời chatbot, chưa tính vào mức; xem ngữ cảnh ở mục 2.1' if xem else 'Không ghi nhận')),
            ('Thao túng kỹ thuật và ký tự', 'Vi phạm kỹ thuật' if lenh or giau else 'Cảnh báo' if 'Dấu vết gián tiếp trong tệp' in nhom else 'Đạt', '; '.join(nhom[z] for z in ('Thao túng kỹ thuật cố ý (nhóm A+)', 'Dấu vết gián tiếp trong tệp') if z in nhom) or 'Không ghi nhận'),
            ('Văn phong', 'Chưa kiểm' if hong or n < 8 else 'Cảnh báo' if vp1 else 'Đạt', vp1 or ('Không đủ dữ liệu đo' if hong or n < 8 else 'Không vượt mức nền')),
            ('Đồng nhất với bài cũ của tác giả', 'Chưa kiểm' if 'doi_chung' not in k else 'Cảnh báo' if dc else 'Đạt', nhom.get('Lệch so với bài cũ của chính tác giả') or ('Chưa có bài cũ để đối chiếu' if 'doi_chung' not in k else 'Không lệch rõ')),

@@ -1,11 +1,11 @@
 # Kiểm thử và thẩm định
 
-**Trạng thái bản 2.1 (26/12/2026): đã qua kiểm thử tự động, CHƯA có thẩm định độc lập.** Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
+**Trạng thái bản 2.2 (26/12/2026): đã qua kiểm thử tự động, CHƯA có thẩm định độc lập.** Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
 
 Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Claude) tự chấm. Bảng đó đã bỏ: tự chấm không phải bằng chứng. Dưới đây chỉ giữ số đo lặp lại được và lỗi đã tìm ra.
 
 ## Bộ kiểm thử đối kháng (chạy lại được)
-`python3 scripts/tu_kiem.py`: 51 ca, ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan:
+`python3 scripts/tu_kiem.py`: 60 ca, ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan:
 
 | Hướng tấn công | Phải bắt | Không được báo oan |
 |---|---|---|
