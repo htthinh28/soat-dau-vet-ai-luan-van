@@ -9,9 +9,23 @@ def ngay(s):
     return d if d <= datetime.date.today() else None
 
 def muc_khong_tltk(k):
-    """Mức AI khi bỏ nhóm tài liệu tham khảo. Nhóm này vừa là gợi ý dùng AI vừa là vấn đề liêm chính, nên phải cho hội đồng thấy phần đóng góp của nó."""
-    t = k['tong_hop']; n = [z for z in t['nhom'] if z != TLTK]
-    return t['muc'] if t['muc'] == 3 or TLTK not in t['nhom'] else 2 if len(n) >= 2 else 1 if n else 0
+    """Từ bản 3.0 nhóm tài liệu tham khảo nằm hẳn ở kết luận B nên bằng đúng mức A; giữ hàm để báo cáo ghi rõ điều đó."""
+    return k['tong_hop']['muc']
+
+def vo_can(k):
+    """Cách giải thích vô can hợp lý cho từng loại phát hiện, in ngay dưới mức để không ai đọc mức mà bỏ qua."""
+    n = k['tong_hop']['nhom']; o = []; lo = {z['loai'] for z in k['truc_tiep']}
+    if k['ky_thuat'].get('chu_an') and AP in n: o.append('chữ ẩn có sẵn trong mẫu Word của trường, ghi chú riêng quên xóa')
+    if 'câu lệnh nhắm vào AI chấm bài' in lo: o.append('đề tài về AI in câu lệnh mẫu; người khác chèn vào tệp')
+    if 'liên kết mang tham số chatbot' in lo: o.append('chỉ tìm nguồn qua chatbot rồi chép liên kết, không nhờ viết')
+    if 'lời chatbot còn sót' in lo: o.append('lời phỏng vấn, phiếu hỏi, câu trích trong đề tài về chatbot')
+    if 'mã trích dẫn của chatbot' in lo: o.append('chép một câu tra cứu có dẫn nguồn, không phải cả đoạn')
+    if any(z['loai'] == 'AI' for z in k['ky_thuat'].get('anh_metadata', [])): o.append('hình minh họa được phép dùng AI và đã khai báo')
+    if any('Văn phong' in z for z in n): o.append('đoạn dịch, định nghĩa, khuôn mẫu của trường, có người sửa câu chữ')
+    if 'Trích dẫn AI làm nguồn' in n: o.append('chatbot là đối tượng nghiên cứu, không phải nguồn')
+    if 'Dấu vết gián tiếp trong tệp' in n: o.append('lỗi gõ, bộ gõ, chép từ web hoặc PDF')
+    if 'Lệch so với bài cũ của chính tác giả' in n: o.append('khác thể loại, có người sửa câu chữ')
+    return 'Khả năng vô can: ' + '; '.join(o) + '. Chưa loại trừ được thì không dùng mức này để kết luận.' if o else 'Không áp dụng'
 
 def liem_chinh(k, x):
     """8 dòng cố định: (tên, trạng thái, căn cứ, người xác minh). Máy chỉ nêu dấu hiệu; 'Đã xác minh có' phải do người ghi."""
@@ -36,12 +50,13 @@ def phap_ly(x):
 _AI = r'(?:\bAI\b|ChatGPT|\bGPT\b|Gemini|Claude|Copilot|DeepSeek|Grok|chatbot|trí tuệ nhân tạo|mô hình ngôn ngữ|\bdo máy\b)'; _PT = r'(?:\d+(?:[.,]\d+)?\s*(?:%|phần trăm)|\b(?:mười|mươi|chục|trăm|hai|ba|bốn|năm|sáu|bảy|tám|chín)\s+phần trăm|\b(?:quá |hơn |gần |một )?nửa\b)'
 _CAM = re.compile('|'.join([_PT + r'[^.;\n]{0,40}(?<!nghiên cứu dùng )(?<!nghiên cứu về )' + _AI, r'(?:(?:tỷ|tỉ) lệ|mức độ|xác suất|khả năng|phần trăm)[^.;\n]{0,30}' + _AI + r'[^.;\n]{0,25}' + _PT,
     _AI + r'[^.;\n]{0,15}\b(?:viết|soạn|sinh ra|tạo ra|tạo nên|làm hộ|làm thay)\b(?! (?:mã|lệnh|code)\b)', r'\b(?:viết|soạn|sinh ra|tạo ra|tạo nên|làm)\b[^.,;\n]{0,15}\b(?:bởi|bằng|từ|nhờ)\s+' + _AI,
-    r'\b(?:là|đúng là) (?:một )?(?:văn|bài|bài viết|sản phẩm|chữ|nội dung)(?: của| từ)? ' + _AI, r'gian (?:lận|dối|trá)|lừa dối|chắc chắn']), re.I)
+    r'\b(?:là|đúng là) (?:một )?(?:văn|văn bản|bài|bài viết|sản phẩm|chữ|nội dung)(?: của| từ)? ' + _AI, r'\b(?:văn|chữ|bài|sản phẩm|nội dung)(?: viết)? (?:của|từ) máy\b|\bmáy (?:đã |tự |móc )?(?:viết|soạn) |không (?:phải )?(?:là )?tự (?:mình )?(?:viết|soạn|làm (?:bài|luận))', _AI + r'\s+(?:mới )?(?:là|chính là) (?:đồng )?tác giả', r'gian (?:lận|dối|trá)|dối trá|man trá|lừa dối|chắc chắn', _AI + r'[^.;\n]{0,12}\b(?:chiếm|đứng sau)\b', r'\b(?:do|để|nhờ|được)\s+' + _AI + r'[^.;\n]{0,12}\b(?:thực hiện|làm|tạo)\b(?! (?:hình|ảnh|sinh|mã|lệnh))', r'\b(?:là|thuộc) của\s+' + _AI, r'đạo văn[^.;\n]{0,15}' + _AI, r'\b(?:phần lớn|hầu hết|đa số|toàn bộ|hoàn toàn)\b[^.;,\n]{0,30}\b(?:được|do|là|của|bởi)\s+' + _AI]), re.I)
 # phủ định chỉ có tác dụng khi đứng ngay trước mệnh đề bị cấm: "không đủ căn cứ kết luận bài do AI viết"; "không phải học viên viết mà do AI viết" vẫn bị chặn
-_PHU = re.compile(r'\b(?:không|chưa)\s+(?:đủ|thể|chứng minh|khẳng định|kết luận|cho biết|nói|được|nêu|suy|xác định|đo|dùng|sử dụng|viết|loại trừ|tính|phải (?:do|là)|có (?:căn cứ|bằng chứng|cơ sở|dấu hiệu|đủ)|(?=chắc chắn))\b[^,;:]*$|\b(?:không|chưa)\s+$', re.I)
+_PHU = re.compile(r'\b(?:không|chưa)\s+(?:đủ|thể|chứng minh|khẳng định|kết luận|cho biết|nói|được|nêu|suy|xác định|đo|dùng|sử dụng|viết|loại trừ|tính|phải (?:do|là)|đồng nghĩa|có (?:nghĩa|căn cứ|bằng chứng|cơ sở|dấu hiệu|đủ)|(?=chắc chắn))\b[^,;:]*$|\b(?:không|chưa)\s+$', re.I)
 def _bi_cam(c):
     """Cụm bị cấm đầu tiên trong câu c mà không có phủ định đúng chỗ."""
     for m in _CAM.finditer(c):
+        if re.search(r'\b(?:hình|ảnh|metadata|nhãn)\b[^.;]{0,40}$', c[:m.start()], re.I) and 'tạo' in m[0].lower(): continue  # hình có metadata AI là dấu vết trực tiếp, được phép nêu
         p = _PHU.search(c[:m.start()])
         if not p or re.search(r'\b(?:nhưng|mà|song|không còn|nghi ngờ|nữa)\b', p[0], re.I): return m[0].strip()
 
@@ -68,14 +83,16 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky):
     dl = x['du_lieu']
     if dl['ai_dam_may'] == 'Chưa ghi': o.append('chưa khai có đưa nội dung luận văn lên AI đám mây hay không')
     if dl['ai_dam_may'] == 'Có' and not (dl['an_danh_hoan_toan'] and dl['van_ban_cho_phep'].strip()): o.append('đã đưa nội dung lên AI đám mây nhưng thiếu ẩn danh hoàn toàn hoặc văn bản cho phép')
+    if dl['an_danh_hoan_toan'] and any(str(k['ky_thuat'].get(z) or '').strip() for z in ('creator', 'lastModifiedBy')): o.append('khai đã ẩn danh hoàn toàn nhưng metadata tệp gốc còn tên người tạo hoặc người sửa; xóa trong Word (Kiểm tra tài liệu) rồi chạy lại')
+    if any('ví dụ' in z.lower() for z in [hc['co_quan'], hc['ma_ho_so']] + [y['ten'] for y in nd]): o.append('còn dữ liệu của tệp ví dụ, chưa thay bằng thông tin thật')
     if not da_doc: o.append('chưa có kết quả đọc bằng mắt (phat_hien)')
     if mc is None: o.append('chưa ghi mức cuối cùng (muc_cuoi)')
-    cao = max([may, mc or 0] + [z['muc'] for z in nd]); xm = any(z['trang_thai'] == 'Đã xác minh có' for z in x['liem_chinh']); can = 2 if cao >= 2 or xm else 1; tot = {}
+    cao = max([may, mc or 0] + [z['muc'] for z in nd]); xm = any(z['trang_thai'] == 'Đã xác minh có' for z in x['liem_chinh']); cau = any(z.startswith('Câu giống lời chatbot') for z in k['tong_hop']['nhom']); can = 2 if cao >= 2 or xm or cau else 1; tot = {}
     for i, z in enumerate(nd, 1):
         l = [t for t, d in (('thiếu họ tên', not z['ten'].strip()), ('phải là người, không phải công cụ AI', re.search(r'\b(?:AI|Claude|ChatGPT|GPT|Gemini|Copilot|chatbot)\b', z['ten'], re.I)), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not ngay(z['ngay'])), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap'])) if d]
         if l: o.append(f'người đọc {i}: ' + '; '.join(l))
         else: tot[' '.join(z['ten'].lower().split())] = z['muc']
-    if len(tot) < can: o.append(f'cần ít nhất {can} người đọc độc lập hợp lệ, mới có {len(tot)}' + (' (có mức từ 2 trở lên)' if cao >= 2 else ' (có vi phạm liêm chính đã xác minh)' if xm else ''))
+    if len(tot) < can: o.append(f'cần ít nhất {can} người đọc độc lập hợp lệ, mới có {len(tot)}' + (' (có mức từ 2 trở lên)' if cao >= 2 else ' (có vi phạm liêm chính đã xác minh)' if xm else ' (có câu giống lời chatbot hoặc câu lệnh nhắm vào AI)' if cau else ''))
     if mc is not None:
         if tot and mc not in tot.values(): o.append('mức cuối không trùng mức của người đọc nào')
         if (mc != may or len(set(tot.values())) > 1) and x['ly_do_muc'].startswith('Chưa ghi'): o.append('mức cuối khác mức sơ bộ hoặc hai người đọc lệch nhau mà chưa ghi lý do (ly_do_muc)')

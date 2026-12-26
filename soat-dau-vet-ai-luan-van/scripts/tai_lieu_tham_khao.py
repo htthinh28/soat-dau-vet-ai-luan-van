@@ -23,11 +23,15 @@ def tach(tl):
                 if sum(g) < len(g) / 2: return o[:i]
         return o
     return [(i + 1, re.sub(r'\s+', ' ', x)) for i, x in enumerate(z for z in tl if len(z) > 25)]
-def trich(d):
+def trich(d, co=frozenset()):
     v = []
     for x in d['doan']:
         if x['chuong'] in ('TLTK', 'BỎ'): continue
-        for m in re.finditer(r'\[(\d{1,3}(?:\s*[-–,;]\s*\d{1,3})*)\]', re.sub(r'(\d)\]\s*[-–]\s*\[(\d)', r'\1-\2', x['t'])):
+        for m in re.finditer(r'\[\s*(\d{1,3}(?:\s*[-–—−,;]\s*\d{1,3})*)\s*\]', y := re.sub(r'(\d)\]\s*[-–—−]\s*\[(\d)', r'\1-\2', x['t'])):
+            so = [int(q) for q in re.findall(r'\d+', m[1])]
+            # [18; 72] ngay sau "trung vị", "KTC"… là khoảng số liệu, không phải số trích
+            if re.fullmatch(r'\s*(\d+),\d+\s*(?:[-–—]|đến|;)\s*(\d+),\d+\s*', m[0].strip('[]')) and so != sorted(so): continue  # [18,5 - 24,9] là khoảng số thập phân
+            if len(so) == 2 and co and not set(so) <= co and re.search(r'(?:trung vị|tứ phân vị|IQR|KTC|\bCI\b|khoảng|dao động|min|max|điểm|tuổi|thang|giá trị|mức)[^\[\]]{0,40}$', y[:m.start()], re.I): continue
             for p in re.split(r'[,;]', m[1]):
                 z = [int(q) for q in re.findall(r'\d+', p)]
                 v += [(n, x['i']) for n in (range(z[0], z[1] + 1) if len(z) == 2 and z[0] < z[1] < z[0] + 40 else z) if n]
@@ -37,13 +41,13 @@ def trich_ngoac(d, toi_da):
     v = []
     for x in d['doan']:
         if x['chuong'] in ('TLTK', 'BỎ'): continue
-        for m in re.finditer(r'(?<=[^\W\d_][ .,;])\((\d{1,3}(?:\s*[-–,;]\s*\d{1,3})*)\)', x['t']):
+        for m in re.finditer(r'(?<=[^\W\d_][ .,;])\((\d{1,3}(?:\s*[-–—−,;]\s*\d{1,3})*)\)', x['t']):
             for p in re.split(r'[,;]', m[1]):
                 z = [int(q) for q in re.findall(r'\d+', p)]
                 v += [(n, x['i']) for n in (range(z[0], z[1] + 1) if len(z) == 2 and z[0] < z[1] < z[0] + 40 else z) if 0 < n <= toi_da]
     return v
 def doi_chieu(d):
-    ds = tach(d['tltk']); so = [n for n, _ in ds]; tr = trich(d)
+    ds = tach(d['tltk']); so = [n for n, _ in ds]; tr = trich(d, frozenset(so))
     if ds and len({n for n, _ in tr}) < .35 * len(ds):
         tn = trich_ngoac(d, max(so))
         if len({n for n, _ in tn}) > max(.5 * len(ds), len({n for n, _ in tr})): tr = tn
@@ -68,7 +72,7 @@ THU = os.environ.get('CROSSREF_MAILTO', '')  # địa chỉ thư khai với Cros
 def _j(u, lan=5):
     for k in range(lan):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/2.3' + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'soat-dau-vet-ai-luan-van/3.0' + (f' (mailto:{THU})' if THU else '')}), timeout=20) as r: return json.load(r), 200
         except urllib.error.HTTPError as e:
             if e.code == 404: return None, 404
             time.sleep(2 + 3 * k)  # 429, 5xx: chờ rồi thử lại

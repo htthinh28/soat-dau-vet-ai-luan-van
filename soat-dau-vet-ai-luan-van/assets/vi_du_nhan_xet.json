@@ -1,0 +1,132 @@
+{
+ "hanh_chinh": {
+  "co_quan": "VÍ DỤ - Hội đồng đánh giá luận văn, Trường …",
+  "ma_ho_so": "VÍ DỤ-001",
+  "de_tai": "Tỷ lệ kiểm soát huyết áp ở người bệnh ngoại trú",
+  "tac_gia": "Chưa cung cấp",
+  "co_so_dao_tao": "Trường …",
+  "quy_dinh_ap_dung": "Quy định liêm chính học thuật số …, ngày …",
+  "bac_dao_tao": "Thạc sĩ",
+  "ngay_lap": "",
+  "nganh": "Y khoa, sức khỏe",
+  "hieu_chuan_lai": "Chưa hiệu chuẩn lại"
+ },
+ "muc_cuoi": 1,
+ "ly_do_muc": "Hạ từ mức 3 xuống mức 1: liên kết ở đoạn 45 chỉ cho thấy tác giả tìm nguồn qua chatbot, đã xem bài gốc và khớp nội dung.",
+ "ket_luan": "Có liên kết mang tham số chatbot tại đoạn 45, cần làm rõ phạm vi sử dụng. Không loại trừ việc dùng AI để trau chuốt.",
+ "ma_tran_ai": [],
+ "giai_thich": [
+  {
+   "tinh_huong": "Đoạn dịch từ hướng dẫn, sách",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Định nghĩa, cơ chế bệnh sinh viết theo câu chuẩn",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Khuôn mẫu của trường (mở đầu, kết luận)",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Người hướng dẫn hoặc biên tập viên sửa câu chữ",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Tác giả quen viết khuôn mẫu, nhịp đều ở mọi chương",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Công cụ sửa chính tả hoặc dịch máy",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Lỗi PDF, OCR, phông chữ",
+   "trang_thai": "Không áp dụng",
+   "ghi_chu": "Tệp .docx"
+  },
+  {
+   "tinh_huong": "Từ chuyên ngành trùng giọng AI (y tế công cộng, điều dưỡng)",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Luận văn nghiên cứu về AI, trích chuỗi máy hợp lệ",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Chữ ẩn hoặc chữ trắng do mẫu Word, kiểu bảng",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  },
+  {
+   "tinh_huong": "Tài liệu tiếng Việt, sách không có trong Crossref, PubMed",
+   "trang_thai": "Đã xét",
+   "ghi_chu": "Đã đọc đoạn liên quan, không thấy"
+  }
+ ],
+ "cau_hoi": [
+  "Đoạn 45 dẫn nguồn này: anh/chị đọc toàn văn hay tóm tắt, tìm bằng công cụ nào?"
+ ],
+ "minh_chung": [],
+ "chua_xac_minh": [],
+ "viec_tiep": [
+  {
+   "viec": "Đề nghị tác giả nói rõ đã dùng công cụ nào để tìm tài liệu",
+   "ai": "Thư ký hội đồng",
+   "han": "27/12/2026"
+  }
+ ],
+ "ky": {
+  "nguoi_lap": "",
+  "phan_bien": "",
+  "chu_tich": ""
+ },
+ "phap_ly": {
+  "doi_chieu_cong_bao": "",
+  "quy_dinh_noi_bo": "",
+  "nguoi_doi_chieu": "Chưa ghi",
+  "dieu_khoan_dan": []
+ },
+ "du_lieu": {
+  "ai_dam_may": "Không",
+  "an_danh_hoan_toan": false,
+  "van_ban_cho_phep": "",
+  "quyen_truy_cap": "Người chạy, người đọc độc lập, chủ tịch và thư ký hội đồng"
+ },
+ "nguoi_doc": [
+  {
+   "ten": "VÍ DỤ - Người đọc 1",
+   "vai_tro": "Phản biện",
+   "ngay": "20/12/2026",
+   "muc": 1,
+   "ly_do": "Đã mở đoạn 45 và bài gốc, nội dung khớp, không có dấu vết khác.",
+   "doc_lap": true
+  },
+  {
+   "ten": "VÍ DỤ - Người đọc 2",
+   "vai_tro": "Phản biện",
+   "ngay": "20/12/2026",
+   "muc": 1,
+   "ly_do": "Đã mở đoạn 45 và bài gốc, nội dung khớp, không có dấu vết khác.",
+   "doc_lap": true
+  }
+ ],
+ "liem_chinh": [],
+ "phat_hien": [
+  {
+   "vi_tri": "đoạn 45 (Tổng quan)",
+   "trich": "https://…?utm_source=chatgpt.com",
+   "dau_vet": "Liên kết mang tham số chatbot",
+   "muc_do": "nhẹ",
+   "giai_thich_khac": "Tác giả tìm nguồn qua chatbot rồi tự đọc bài gốc"
+  }
+ ]
+}

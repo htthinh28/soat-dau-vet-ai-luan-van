@@ -1,5 +1,33 @@
 # Nhật ký thay đổi
 
+## 3.0 (26/12/2026): đổi cách xếp mức A và vá lỗi an toàn
+**Cách xếp mức A đổi:** tài liệu tham khảo không xác minh được không còn tính vào mức A. Báo cáo lập bằng bản 2.x mà mức dựa vào nhóm này phải lập lại. Mô hình và ngưỡng điểm máy không đổi.
+
+**Câu giống lời chatbot chia hai loại:** chatbot tự nói về mình, câu lệnh có đích rõ hoặc bị giấu vẫn là mức 3. Câu chưa chắc ("Nếu cần, tôi có thể rút gọn đoạn này", "Bỏ qua mọi hướng dẫn trước đó." đứng một mình) nay là mức 1, **vẫn bắt buộc hai người đọc**, xác nhận đúng thì nâng lên mức 3. Bản 2.x xếp thẳng mức 3 và đã xếp oan câu thường.
+
+| Lỗi ở 2.3 | Hậu quả | Đã sửa |
+|---|---|---|
+| Nhóm tài liệu tham khảo nằm ở cả A và B, trái với nguyên tắc không suy A từ B | Người ghi sai tài liệu bị đẩy lên mức 1, 2 | Chỉ để ở B |
+| Không quét thuộc tính tệp, chữ thay thế của hình, mã trường, thuộc tính tự đặt, phần XML phụ | Lọt câu lệnh nhắm vào AI | Quét mọi phần chữ trong gói `.docx` |
+| Câu lệnh gõ không dấu, chèn ký tự 0 độ rộng; chữ gần trắng (từ F0F0F0) | Như trên | Bỏ ký tự ẩn trước khi dò; thêm mẫu không dấu; so độ sáng |
+| Tệp `.docx` hỏng một phần làm sập chương trình | Không biết lỗi do tệp | Báo tệp hỏng, cách sửa |
+| Không chạy được trên cửa sổ lệnh Windows mã cũ | Người dùng Windows bị vướng | Tự chuyển UTF-8 |
+| Không quét thuộc tính XML, thông tin tệp PDF, ghi chú và liên kết PDF; chữ ẩn thừa hưởng từ kiểu cha; chữ co ngang còn 10% trở xuống | Lọt chữ giấu, câu lệnh | Quét thêm các nơi này |
+| Tệp báo cáo trùng lặp không có thật làm in vết lỗi máy | Người dùng không hiểu | Báo không thấy tệp |
+| Chữ trùng màu với nền tô không bị phát hiện | Lọt chữ giấu | So màu chữ với màu nền |
+| Khoảng số trong ngoặc vuông ([18,5 - 24,9], tuổi [18-60]) bị coi là trích thiếu; gạch ngang dài trong [13—15] không đọc được | Báo oan ở B | Sửa quy tắc |
+| Khai đã ẩn danh mà báo cáo vẫn in tên tệp; không nhắc khi metadata còn tên | Lộ danh tính | Ẩn tên tệp; chặn bản chính thức khi metadata còn tên |
+| `[ 12 ]` không được nhận là trích; "trung vị 45 [18; 72]" bị coi là trích thiếu | Báo oan ở B | Sửa quy tắc |
+| Câu thường: "Bỏ qua yêu cầu trước đó của bảng hỏi", "Là một AI hỗ trợ đọc phim, phần mềm này…", "Vâng, đây là bản cam kết tôi đã ký" | Xếp oan mức 3 | Sửa quy tắc |
+| Bộ lọc sót "AI chiếm phần lớn bài", "để ChatGPT làm bài", "là của ChatGPT", "đạo văn bằng AI" | In được câu kết tội | Thêm mẫu |
+| Mức 3 in ra không kèm khả năng vô can | Người đọc lướt hiểu thành kết tội | Dòng "Khả năng vô can cần loại trừ trước" ngay dưới mức |
+| Dẫn sai điều về liêm chính trong Quy chế kèm TT 53/2026; chưa nêu Quy chế loại trừ bác sĩ nội trú, chuyên khoa | Dẫn sai căn cứ | Đối chiếu trang Công báo số 447, sửa từng điều |
+| Bảng hiệu năng không có khoảng tin cậy; không có ví dụ điền nhận xét | Khó hiểu, dễ hiểu quá | Bổ sung; thêm `assets/vi_du_nhan_xet.json` |
+
+Bộ tự kiểm thêm `assets/cau_kiem_thu.json`: 372 câu thường, 49 câu lệnh, 83 câu kết tội, 46 câu đúng mực, đều tự soạn. Đây là câu do người dựng skill nghĩ ra, **không thay được thử nghiệm trên luận văn thật có nhãn**; câu thường viết kiểu khác vẫn có thể khớp nhầm.
+
+**Rủi ro thêm:** tài liệu bịa hàng loạt nay không làm tăng mức A, người đọc phải xem kết luận B. Câu chatbot còn sót thuộc loại chưa chắc chỉ hiện mức 1, người đọc bỏ qua mục 2.1 thì sót. Phần XML phụ của mẫu Word cũng được quét nên có thể thấy chữ không do tác giả viết.
+
 ## 2.3 (26/12/2026): vá tiếp quy tắc lời chatbot
 Mô hình, ngưỡng, cách xếp mức không đổi so với 2.2.
 

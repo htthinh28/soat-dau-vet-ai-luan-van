@@ -11,7 +11,7 @@ def phan_tram(d):
         # chỉ nhận dạng liền nhau: "173/295 người bệnh (58,6%)", "173/295 người bệnh, chiếm 58,6%"
         for m in re.finditer(r'(?<![\d.,/])(\d{1,5})\s*/\s*(\d{1,5})(?![\d/])(?:(?! và | so với | gần | trên | dưới | còn )[^\d%.,;:()]){0,40}(?:\(\s*(?:chiếm |tỷ lệ |tỉ lệ )*|,?\s*(?:chiếm|đạt)(?: tỷ lệ| tỉ lệ)?\s+)(\d{1,3}(?:[.,]\d{1,2})?)\s*%', x['t']):
             n, N, p = int(m[1]), int(m[2]), so(m[3])
-            if n > N or N < 10 or (n <= 12 and 1990 <= N <= 2040) or (n == 20 and N % 10 == 0 and n < N): continue  # bỏ phân số nhỏ, tháng/năm, thị lực 20/x
+            if n > N or N < 10 or (n <= 12 and 1990 <= N <= 2040) or (n == 20 and N % 10 == 0 and re.search('thị lực', x['t'][max(0, m.start() - 80):m.start()], re.I)): continue  # bỏ phân số nhỏ, tháng/năm, thị lực 20/x
             kiem += 1; dec = len(re.split('[.,]', m[3])[1]) if re.search('[.,]', m[3]) else 0
             if not _hop(n, N, p, dec): o.append(dict(vi_tri=f"đoạn {x['i']} ({x['chuong']})", trich=m[0], dung=round(n / N * 100, max(dec, 1))))
     return dict(da_kiem=kiem, sai=o)

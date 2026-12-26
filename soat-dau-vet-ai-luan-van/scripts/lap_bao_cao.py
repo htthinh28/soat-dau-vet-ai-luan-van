@@ -61,7 +61,8 @@ class BaoCao:
             if loai: e.set(qn('w:fldCharType'), loai)
             else: e.text = chu
             r._r.append(e)
-        chan = f"Mã hồ sơ: {rut(self.x['hanh_chinh']['ma_ho_so'], 30)} | Tệp: {rut(self.k['tep'], 45)} | SHA-256: {self.k['sha256'][:12]} | Phiên bản công cụ v{self.k['phien_ban']} | {'CHÍNH THỨC' if self.ct else 'BẢN SƠ BỘ'}"
+        self.ten = 'đã ẩn tên tệp' if self.x['du_lieu']['an_danh_hoan_toan'] else self.k['tep']
+        chan = f"Mã hồ sơ: {rut(self.x['hanh_chinh']['ma_ho_so'], 30)} | Tệp: {rut(self.ten, 45)} | SHA-256: {self.k['sha256'][:12]} | Phiên bản công cụ v{self.k['phien_ban']} | {'CHÍNH THỨC' if self.ct else 'BẢN SƠ BỘ'}"
         for f in (s.footer, s.first_page_footer): f.paragraphs[0].alignment = CAN.CENTER; f.paragraphs[0].style = g.styles['Footer']; f.paragraphs[0].add_run(sach(chan))
     def doan(self, t, dam=False, nghieng=False, giua=False, co=None, st=None, khung=False):
         q = self.g.add_paragraph(style=st); r = q.add_run(sach(t)); r.bold = dam; r.italic = nghieng
@@ -110,13 +111,13 @@ class BaoCao:
         self.doan(hc['co_quan'].upper() if not hc['co_quan'].startswith('[') else hc['co_quan'], True, giua=True, khung=True)
         q = self.doan(TIEU_DE, True, giua=True, co=14); q.runs[0].font.color.rgb = RGBColor.from_string(NAVY); q.paragraph_format.space_before = Pt(8)
         self.doan('BÁO CÁO CHÍNH THỨC' if self.ct else f'BẢN SƠ BỘ, chưa dùng làm hồ sơ chính thức. Còn thiếu {len(self.thieu)} điều kiện (mục 10.1).', True, giua=True)
-        self.bang(['Thông tin', 'Nội dung'], [['Mã hồ sơ', hc['ma_ho_so']], ['Tên đề tài / Tệp', (hc['de_tai'] + ' / ' if hc['de_tai'] != 'Chưa cung cấp' else '') + k['tep']], ['Học viên / Tác giả', hc['tac_gia']], ['Cơ sở đào tạo và quy định áp dụng', f"{hc['co_so_dao_tao']}; {hc['quy_dinh_ap_dung']}"], ['Bậc đào tạo, ngành', f"{hc['bac_dao_tao']}; ngành: {hc['nganh']}"], ['Căn cứ pháp lý', cau_pl],
+        self.bang(['Thông tin', 'Nội dung'], [['Mã hồ sơ', hc['ma_ho_so']], ['Tên đề tài / Tệp', (hc['de_tai'] + ' / ' if hc['de_tai'] != 'Chưa cung cấp' else '') + self.ten], ['Học viên / Tác giả', hc['tac_gia']], ['Cơ sở đào tạo và quy định áp dụng', f"{hc['co_so_dao_tao']}; {hc['quy_dinh_ap_dung']}"], ['Bậc đào tạo, ngành', f"{hc['bac_dao_tao']}; ngành: {hc['nganh']}"], ['Căn cứ pháp lý', cau_pl],
             ['Mã băm SHA-256', k['sha256']], ['Ngày lập', hc['ngay_lap'] or datetime.date.today().strftime('%d/%m/%Y')], ['Phạm vi đo', f"{k['ho_so']['tieng']} tiếng văn xuôi, {may['so_doan']} đoạn đo; không tính mục lục, danh mục, tài liệu tham khảo, phụ lục, bảng"],
             ['Chế độ xử lý bảo mật', 'Script chạy cục bộ' + ('; gửi từng dòng tài liệu tham khảo tới Crossref, PubMed' if k.get('tra_mang') else '') + '. AI đám mây đọc nội dung: ' + dl['ai_dam_may'].lower() + ('; đã ẩn danh hoàn toàn' if an else '; chưa ẩn danh hoàn toàn') + ('; văn bản cho phép: ' + (dl['van_ban_cho_phep'] or 'KHÔNG CÓ, trái chính sách dữ liệu') if dl['ai_dam_may'] == 'Có' else '')]], [5, 11])
         # 1
         self.h1(1); so_bo = th['ten']; self.h2('1.1. Kết luận A: dấu vết công cụ AI (mức 0 đến 3)'); mk = KS.muc_khong_tltk(k)
         self.bang(['Kết luận', 'Nội dung'], [['Mức sơ bộ (công cụ)', so_bo], ['Mức cuối cùng', ('Chưa đủ dữ liệu để xếp mức' if thieu and x['muc_cuoi'] is None else f'Mức {self.mc}: {TEN_MUC[self.mc]}') + (' (giữ mức sơ bộ, người đọc chưa ghi mức cuối)' if x['muc_cuoi'] is None else '')],
-            ['Lý do điều chỉnh', 'Không điều chỉnh' if x['muc_cuoi'] is None or (x['muc_cuoi'] == th['muc'] and not thieu) else x['ly_do_muc']], ['Mức nếu không tính nhóm tài liệu tham khảo', 'Chưa đủ dữ liệu để xếp mức' if thieu and mk == 0 else f'Mức {mk}' + ('' if mk == th['muc'] else ' (tài liệu không xác minh được là vấn đề liêm chính ở 1.2; tự nó không chứng minh dùng AI)')], ['Nhận định của người đọc', x['ket_luan']]], [4.5, 11.5])
+            ['Lý do điều chỉnh', 'Không điều chỉnh' if x['muc_cuoi'] is None or (x['muc_cuoi'] == th['muc'] and not thieu) else x['ly_do_muc']], ['Mức nếu không tính nhóm tài liệu tham khảo', 'Chưa đủ dữ liệu để xếp mức' if thieu and mk == 0 else f'Mức {mk} (từ bản 3.0 nhóm này không còn tính vào mức AI; xem kết luận B ở 1.2)'], ['Khả năng vô can cần loại trừ trước', KS.vo_can(k)], ['Nhận định của người đọc', x['ket_luan']]], [4.5, 11.5])
         self.bang(['Nhóm kiểm định', 'Trạng thái', 'Ghi chú'], [[f'{i}. {z["ten"]}', z['trang_thai'], z['ghi_chu']] for i, z in enumerate(th['sau_nhom'], 1)], [5.5, 3, 7.5])
         self.doan('"Đạt" nghĩa là không vượt ngưỡng đo, không phải xác nhận không dùng AI. "Vi phạm kỹ thuật" chỉ việc thao túng tệp, không phải kết luận vi phạm liêm chính.', nghieng=True, co=10.5)
         self.h2('1.2. Kết luận B: dấu hiệu vi phạm liêm chính học thuật (độc lập với AI)')
@@ -196,11 +197,11 @@ class BaoCao:
         return self.g
 
     def ma_tran(self):
-        k = self.k; n = k['tong_hop']['nhom']; kt = k['ky_thuat']; hinh = any(z['loai'] == 'AI' for z in kt.get('anh_metadata', [])); xau = 'Tài liệu tham khảo không xác minh được' in n; vp = 'Văn phong (điểm máy + danh mục)' in n; tc = k['may']['trau_chuot']
+        k = self.k; n = k['tong_hop']['nhom']; kt = k['ky_thuat']; hinh = any(z['loai'] == 'AI' for z in kt.get('anh_metadata', [])); xau = k['tong_hop']['tltk_nghi']; vp = 'Văn phong (điểm máy + danh mục)' in n; tc = k['may']['trau_chuot']
         ng = [z for z in k['truc_tiep'] if z['loai'] == 'trích dẫn AI làm nguồn']; tim = [z for z in k['truc_tiep'] if z['loai'] == 'liên kết công cụ tìm tài liệu có AI' or 'utm_source' in z['trich']]
         lt = sum(z['kq'].startswith(('Không tìm', 'DOI', 'PMID')) for z in k.get('tltk', []))
         hoi = 'Công cụ không đo được; hỏi tác giả'; D, V, X = 'ĐỎ: không được dùng', 'VÀNG: phải được phép và khai báo', 'XANH: thường chấp nhận'
-        return [(D, 'Tạo hoặc sửa số liệu, hình ảnh kết quả nghiên cứu', 'Có hình mang metadata AI, cần làm rõ' if hinh else hoi), (D, 'Tạo tài liệu tham khảo không có thật', n['Tài liệu tham khảo không xác minh được'] + ', cần tra tay' if xau else f'{lt} tài liệu chưa tìm thấy, cần tra tay' if lt else KHONG if k.get('tra_mang') else 'Chưa thực hiện — chưa tra trên mạng'),
+        return [(D, 'Tạo hoặc sửa số liệu, hình ảnh kết quả nghiên cứu', 'Có hình mang metadata AI, cần làm rõ' if hinh else hoi), (D, 'Tạo tài liệu tham khảo không có thật', xau + ', cần tra tay' if xau else f'{lt} tài liệu chưa tìm thấy, cần tra tay' if lt else KHONG if k.get('tra_mang') else 'Chưa thực hiện — chưa tra trên mạng'),
                 (D, 'Viết thay phần nội dung rồi nộp như của mình', 'Có đoạn vượt ngưỡng, cần làm rõ' if vp else KHONG + ' (độ nhạy thấp với mô hình mới)'), (D, 'Dùng nội dung AI làm nguồn sơ cấp, ghi AI là tác giả', f'{len(ng)} chỗ, cần sửa' if ng else KHONG), (D, 'Giấu chữ, chèn câu lệnh để qua mặt việc kiểm tra', n.get('Thao túng kỹ thuật cố ý (nhóm A+)', KHONG)),
                 (V, 'Viết lại, trau chuốt, dịch đoạn văn', f'{tc} đoạn nghi được trau chuốt' if tc else KHONG + ' (kênh đo còn thử nghiệm)'), (V, 'Viết mã phân tích thống kê, tóm tắt tài liệu', hoi), (V, 'Tạo hình minh họa, sơ đồ', 'Có hình mang metadata AI, cần làm rõ' if hinh else KHONG if kt.get('so_anh') is not None else KAD),
                 (X, 'Sửa chính tả, ngữ pháp', hoi), (X, 'Tìm tài liệu, gợi ý từ khóa', f'{len(tim)} liên kết từ công cụ tìm kiếm AI' if tim else KHONG)]

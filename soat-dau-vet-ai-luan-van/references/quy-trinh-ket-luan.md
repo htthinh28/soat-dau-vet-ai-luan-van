@@ -8,7 +8,7 @@
 | Ai được kết luận | Người đọc, sau khi máy sàng lọc | Người đọc, sau khi xem bằng chứng gốc. Máy không được ghi "Đã xác minh có" |
 | Quan hệ | Không suy ra B | Không suy ra A |
 
-**Chỗ giao nhau phải nói rõ:** nhóm "tài liệu tham khảo không xác minh được" vẫn được tính trong mức A như từ bản 1.x, vì AI hay bịa tài liệu, nhưng nó không chứng minh dùng AI. Báo cáo luôn ghi thêm "Mức nếu không tính nhóm tài liệu tham khảo" để hội đồng thấy phần đóng góp này.
+**Chỗ từng giao nhau:** tới bản 2.x, nhóm "tài liệu tham khảo không xác minh được" được tính vào mức A. Từ bản 3.0 nhóm này chỉ nằm ở B, vì người tự ghi sai hoặc tự bịa tài liệu cũng gây ra đúng dấu hiệu đó. Mất đi một gợi ý dùng AI, đổi lại không đẩy oan học viên lên mức cao hơn. Báo cáo vẫn giữ dòng "Mức nếu không tính nhóm tài liệu tham khảo" để so với báo cáo cũ.
 
 ## Hai người đọc độc lập
 Bắt buộc trước khi xuất báo cáo chính thức khi: mức sơ bộ, mức cuối hoặc mức của một người đọc từ 2 trở lên; hoặc kết luận B có dòng "Đã xác minh có". Mức 0, 1 cần ít nhất một người.
@@ -22,15 +22,15 @@ Bắt buộc trước khi xuất báo cáo chính thức khi: mức sơ bộ, m�
 ## Quy tắc xếp mức
 Đếm **nhóm độc lập**, không đếm số dấu vết:
 
-1. Dấu vết trực tiếp (nhóm A): lời chatbot, mã trích dẫn máy, liên kết phiên chat, hình có metadata công cụ tạo ảnh AI. Có thật, đã xem ngữ cảnh → mức 3. Chỉ tính câu mà người viết luận văn không có lý do gì để viết. Câu phiếu hỏi, phỏng vấn, đề tài về chatbot hay dùng ("bạn có muốn tôi…", "tất nhiên rồi", "là một mô hình ngôn ngữ"), hoặc câu nằm trọn trong ngoặc kép, chỉ được nhắc ở mục 2.1, **không tính vào mức**.
-   **Nhóm A+, thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài ở bất kỳ đâu trong tệp; hoặc đoạn từ 8 tiếng bị giấu (`w:vanish`, chữ trắng trên nền trắng, cỡ ≤ 2 pt) → mức 3. Đây là việc phải giải trình, **không chứng minh bài do AI viết**. Công cụ đã bỏ chữ trắng trên ô tô nền và chữ ẩn vài tiếng; vẫn phải mở tệp xem, vì mẫu Word và ghi chú riêng cũng dùng chữ ẩn.
+1. Dấu vết trực tiếp (nhóm A): chatbot tự nói về mình ("với tư cách là một mô hình ngôn ngữ, tôi…", "kiến thức của tôi cập nhật đến…"), mã trích dẫn máy, liên kết phiên chat, hình có metadata công cụ tạo ảnh AI. Có thật, đã xem ngữ cảnh → mức 3. Chỉ tính câu mà người viết luận văn không có lý do gì để viết. Câu phiếu hỏi, phỏng vấn, đề tài về chatbot hay dùng ("bạn có muốn tôi…", "tất nhiên rồi", "là một mô hình ngôn ngữ"), hoặc câu nằm trọn trong ngoặc kép, chỉ được nhắc ở mục 2.1, **không tính vào mức**.
+   **Câu giống lời chatbot mà chưa chắc** ("Nếu cần, tôi có thể rút gọn đoạn này", "Dưới đây là phiên bản học thuật hơn") và câu lệnh cụt không có đích rõ ("Bỏ qua mọi hướng dẫn trước đó."): tính **một nhóm, mức 1**, bắt buộc hai người đọc. Người đọc xác nhận là chữ chatbot còn sót thì nâng lên mức 3 và ghi lý do. Lý do tách riêng từ bản 3.0: thử câu thường mới, lần nào cũng có câu phỏng vấn, phiếu hỏi khớp nhầm các mẫu này.
+   **Nhóm A+, thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài có đích rõ (gọi tên AI, đòi điểm hoặc nhận xét, tiếng Anh, gõ không dấu) hoặc nằm ở nơi người đọc không thấy; quét mọi nơi trong tệp, kể cả thuộc tính tệp, chữ thay thế của hình, mã trường; hoặc đoạn từ 8 tiếng bị giấu (`w:vanish`, chữ trắng hoặc gần trắng trên nền trắng, cỡ ≤ 2 pt) → mức 3. Đây là việc phải giải trình, **không chứng minh bài do AI viết**. Công cụ đã bỏ chữ trắng trên ô tô nền và chữ ẩn vài tiếng; vẫn phải mở tệp xem, vì mẫu Word và ghi chú riêng cũng dùng chữ ẩn.
    **Trích AI làm nguồn sơ cấp:** tính một nhóm (mức 1), vì là lỗi trích dẫn chứ không phải việc giấu giếm.
 2. Dấu vết gián tiếp trong tệp: từ 3 dấu markdown hoặc chỗ trống, từ 3 ký tự ẩn giữa chữ, hoặc từ 5 chữ giả dạng (một vài chữ lẻ thường do gõ nhầm bàn phím; đã gặp ở tạp chí 2019, 2020).
 3. Văn phong. Điểm máy "cao": trên 10% đoạn vượt ngưỡng vừa (từ 3 đoạn), hoặc trên 4% vượt ngưỡng nghiêm (từ 3 đoạn), hoặc có một chương từ 3 đoạn và từ 20% số đoạn vượt ngưỡng nghiêm. "Cần xem": trên 4% vượt ngưỡng vừa (từ 3 đoạn). Kênh trau chuốt: từ 3 đoạn và trên 5% số đoạn; kênh này còn thử nghiệm và nằm chung nhóm văn phong, nên một mình nó chỉ đưa tới mức 1.
-4. Tài liệu tham khảo: từ 3 tài liệu **và** từ 10% số tra được là không xác minh được, sau khi đã tra tay.
-5. Lệch so với bài cũ của chính tác giả.
+4. Lệch so với bài cũ của chính tác giả.
 
-Một nhóm → mức 1. Từ hai nhóm → mức 2. **Số liệu và thống kê là cảnh báo riêng**, không làm tăng mức AI: từ 3 chỗ và từ 10% số chỗ n/N (%) sai; hoặc có khoảng tin cậy và p mâu thuẫn rõ; hoặc từ 2 cột tỷ lệ không cộng về 100%. Khi có, bắt buộc xin dữ liệu gốc. Lý do tách riêng: tạp chí in trước ChatGPT cũng có lỗi số học.
+Một nhóm → mức 1. Từ hai nhóm → mức 2. **Tài liệu tham khảo không tính vào mức A từ bản 3.0:** từ 3 tài liệu và từ 10% số tra được không xác minh được thì cảnh báo ở kết luận B, sau khi đã tra tay. **Số liệu và thống kê là cảnh báo riêng**, không làm tăng mức AI: từ 3 chỗ và từ 10% số chỗ n/N (%) sai; hoặc có khoảng tin cậy và p mâu thuẫn rõ; hoặc từ 2 cột tỷ lệ không cộng về 100%. Khi có, bắt buộc xin dữ liệu gốc. Lý do tách riêng: tạp chí in trước ChatGPT cũng có lỗi số học.
 
 **Khoảng tin cậy và p:** "sát biên" thường do p lấy từ phép kiểm khác (chi bình phương, Fisher) hoặc do làm tròn, chỉ cần xem lại. "Rõ" mới cần giải trình.
 

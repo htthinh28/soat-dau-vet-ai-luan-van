@@ -13,7 +13,7 @@ Trước khi dẫn, một người có trách nhiệm phải:
 | Văn bản | Bản Công báo | Tình trạng đối chiếu của skill |
 |---|---|---|
 | Thông tư 49/2026/TT-BGDĐT | Số 421, ngày 20/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-49-2026-tt-bgddt-470007/66964.htm | Trợ lý AI đã xem trực tiếp trang Công báo ngày 26/12/2026: Điều 10, khoản 3 Điều 18, Điều 22 khớp phần ghi dưới đây. **Chưa có người đối chiếu** |
-| Thông tư 53/2026/TT-BGDĐT | Số 447, ngày 28/07/2026 | Đọc qua công cụ tóm tắt |
+| Thông tư 53/2026/TT-BGDĐT | Số 447, ngày 28/07/2026: https://congbao.chinhphu.vn/van-ban/thong-tu-so-53-2026-tt-bgddt-470098/67203.htm | Trợ lý AI đã xem trực tiếp trang Công báo ngày 26/12/2026: Điều 1, khoản 7 Điều 10, khoản 4 Điều 21, Điều 23, Điều 26, Điều 34. **Chưa có người đối chiếu** |
 | Thông tư 95/2026/TT-BGDĐT | Chưa tra số Công báo; bản có dấu trên cổng Chính phủ: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/95-bgddt.signed.pdf | Trợ lý AI đã xem trực tiếp Điều 17 đến 25 ngày 26/12/2026. **Chưa có người đối chiếu** |
 
 ## Thông tư 49/2026/TT-BGDĐT
@@ -39,11 +39,20 @@ Ban hành 30/06/2026, hiệu lực từ 15/08/2026 (khoản 1 Điều 22). Tóm 
 | Khóa có thông báo tuyển sinh **trước 01/01/2027** | Tiếp tục theo TT 23/2021 (thạc sĩ), TT 18/2021 (tiến sĩ) cho tới khi hoàn thành khóa học: khoản 1 Điều 34 Quy chế kèm TT 53/2026, sửa bởi khoản 1 Điều 19 TT 95/2026 |
 | Khóa có thông báo tuyển sinh từ 01/01/2027 | Quy chế kèm TT 53/2026, đã sửa bởi TT 95/2026 |
 | Đã trúng tuyển, nhập học trước 01/01/2027 | Cơ sở đào tạo có thể quyết định áp dụng một số khoản của quy chế mới nếu có lợi cho người học: khoản 6 Điều 34 (bổ sung). Hỏi phòng Sau đại học |
-| Chuyên khoa I, chuyên khoa II, bác sĩ nội trú | Không thuộc các thông tư trên; hỏi phòng Sau đại học |
+| Chuyên khoa I, chuyên khoa II, bác sĩ nội trú | Quy chế kèm TT 53/2026 **không áp dụng** với chương trình đào tạo chuyên sâu cấp văn bằng bác sĩ nội trú, bác sĩ chuyên khoa (khoản 3 Điều 1). Hỏi phòng Sau đại học quy định đang dùng |
 
-Quy chế kèm TT 53/2026 yêu cầu luận văn, luận án tuân thủ liêm chính học thuật và kiểm soát trùng lặp **theo quy định của cơ sở đào tạo** (Điều 13, 21, 23), xử lý khi có đạo văn, vi phạm liêm chính (Điều 26). Văn bản không đặt ngưỡng phần trăm trùng lặp hay phần trăm AI.
+Về liêm chính, Quy chế kèm TT 53/2026 quy định: cơ sở đào tạo quy định trường hợp buộc thôi học khi vi phạm liêm chính học thuật (khoản 7 Điều 10); nghiên cứu sinh cam kết liêm chính về công bố và kết quả dùng trong luận án (điểm d khoản 4 Điều 21); luận án chỉ được bảo vệ khi không vi phạm liêm chính và đáp ứng kiểm soát trùng lặp **theo quy định của cơ sở** (điểm a khoản 1 Điều 23); xử lý khi phát hiện đạo văn, vi phạm liêm chính (điểm c khoản 2 Điều 26). Phần đã xem không đặt ngưỡng phần trăm trùng lặp hay phần trăm AI.
 
-**Mức xác minh:** đọc bản đăng Công báo qua công cụ tóm tắt, ngày 26/12/2026; điểm, khoản cụ thể phải mở lại bản chính trước khi dẫn vào biên bản. Thông tư 95/2026: đã xem Điều 17 đến 25 trên bản có dấu; các điều sửa quy chế sau đại học còn lại (13 đến 16) đọc qua công cụ tóm tắt, không thấy nội dung về liêm chính hay đạo văn.
+Với khóa còn theo quy chế cũ:
+
+| Văn bản | Điều về liêm chính |
+|---|---|
+| TT 23/2021 (thạc sĩ), Công báo số 809 + 810 | Luận văn tuân thủ quy định của cơ sở về liêm chính học thuật (điểm c khoản 2 Điều 8). Buộc thôi học, thu hồi bằng trong ba trường hợp: gian lận; dùng kết quả của người khác hoặc sao chép, trích dẫn sai mà bỏ phần đó đi thì luận văn không đạt; nhờ, thuê làm hộ (khoản 3 Điều 16). Cơ sở quy định chi tiết việc xử lý (khoản 4 Điều 16), giám sát chống sao chép (điểm c khoản 1 Điều 17) |
+| TT 18/2021 (tiến sĩ), Công báo số 669 + 670 | Nghiên cứu sinh tuân thủ quy định của cơ sở về liêm chính, ghi nhận và trích dẫn đầy đủ (khoản 4 Điều 12). Thu hồi bằng khi sao chép, trích dẫn sai mà bỏ phần đó đi thì luận án không đạt (điểm b khoản 5 Điều 21). Cơ sở giám sát chống sao chép, đặt chế tài (điểm d khoản 1 Điều 22) |
+
+Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên không nhắc tới AI. Muốn coi việc dùng AI là vi phạm thì phải dựa vào quy định của cơ sở đào tạo.
+
+**Mức xác minh (26/12/2026):** các điều nêu trên đã xem trực tiếp trên bản Công báo (TT 53/2026) và bản có dấu (TT 95/2026, Điều 17 đến 25). Các điều của TT 23/2021, TT 18/2021 trong bảng trên cũng đã xem trên trang Công báo điện tử; phần còn lại của hai văn bản này chưa đọc hết. Các điều khác đọc qua công cụ tóm tắt. Mọi trích dẫn vào biên bản phải do người mở lại bản chính.
 
 ## Chuẩn quốc tế
 - **ICMJE, cập nhật 01/2026, mục V.A:** AI không được là tác giả; con người chịu trách nhiệm về toàn bộ nội dung; phải khai có dùng AI hay không và dùng ra sao; không dùng nội dung do AI tạo làm nguồn sơ cấp. Mục V cũng lưu ý đưa bản thảo của người khác lên hệ thống AI có thể vi phạm bảo mật. https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html

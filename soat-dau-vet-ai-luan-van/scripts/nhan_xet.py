@@ -3,6 +3,8 @@
   python3 nhan_xet.py nhan_xet.json            kiểm, in lỗi và cảnh báo
   python3 nhan_xet.py --mau nhan_xet.json      tạo tệp trống đủ trường để điền"""
 import pathlib, json, os, sys, copy
+for _s in (sys.stdout, sys.stderr):  # cửa sổ lệnh Windows mặc định không in được tiếng Việt
+    if hasattr(_s, 'reconfigure'): _s.reconfigure(encoding='utf-8', errors='replace')
 SCHEMA = json.loads(pathlib.Path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'nhan_xet.schema.json')).read_text(encoding='utf-8'))
 _LOAI = {'object': dict, 'array': list, 'string': str, 'integer': int, 'boolean': bool, 'null': type(None)}
 
@@ -48,6 +50,7 @@ def nap(tep=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if not a or a[0] in ('-h', '--help'): print(__doc__); sys.exit(0 if a else 2)
     if len(a) == 2 and a[0] == '--mau':
         if os.path.exists(a[1]): raise SystemExit(f'{a[1]} đã có, không ghi đè.')
         r = nap()[0]; r.pop('phat_hien'); pathlib.Path(a[1]).write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding='utf-8'); print('Đã tạo', a[1], '(chưa có phat_hien: thêm vào sau khi đã đọc bằng mắt)')

@@ -11,15 +11,15 @@ SHA-256 của `assets/mo_hinh.json.gz`: `c74facfb15ecb8f0a18e939e666b5a7f9b8226c
 - Đặt ngưỡng: điểm chéo 5 phần theo từng luận văn (luận văn nào được chấm thì không có trong phần học), 9 số tạp chí khác, và phần kiểm định của FAIDSet.
 - Thử độc lập: 7 số tạp chí khác và 16 luận văn niêm phong.
 
-**Kết quả thử trên dữ liệu không dùng để huấn luyện** (đoạn khoảng 200 tiếng)
+**Kết quả thử trên dữ liệu không dùng để huấn luyện** (đoạn khoảng 200 tiếng). Trong ngoặc là khoảng tin cậy 95% (Clopper-Pearson), tính như các đoạn độc lập nên thật ra rộng hơn.
 
 | Ngưỡng | Báo oan, y văn (2.860 đoạn) | Báo oan, luận văn HUST (508) | Bắt được đoạn AI viết trọn (1.233) | Bắt được đoạn người viết, AI sửa (1.933) |
 |---|---|---|---|---|
-| Rộng (-0,39) | 0,49% | 6,50% | 99,11% | 19,50% |
-| Vừa (0,39) | 0,10% | 2,95% | 96,51% | 9,93% |
-| Nghiêm (0,97) | 0,00% | 1,57% | 95,13% | 5,48% |
-| Kênh trau chuốt (2,31) | 0,00% | 2,36% | 37,47% | 51,63% |
-| Vừa hoặc trau chuốt | 0,10% | 4,13% | 96,92% | 54,27% |
+| Rộng (-0,39) | 0,49% (0,3-0,8) | 6,50% (4,5-9,0) | 99,11% (98,4-99,6) | 19,50% (17,8-21,3) |
+| Vừa (0,39) | 0,10% (0,0-0,3) | 2,95% (1,7-4,8) | 96,51% (95,3-97,5) | 9,93% (8,6-11,4) |
+| Nghiêm (0,97) | 0,00% (0,0-0,1) | 1,57% (0,7-3,1) | 95,13% (93,8-96,3) | 5,48% (4,5-6,6) |
+| Kênh trau chuốt (2,31) | 0,00% (0,0-0,1) | 2,36% (1,2-4,1) | 37,47% (34,8-40,2) | 51,63% (49,4-53,9) |
+| Vừa hoặc trau chuốt | 0,10% (0,0-0,3) | 4,13% (2,6-6,2) | 96,92% (95,8-97,8) | 54,27% (52,0-56,5) |
 
 Bài ngoài ngành y: báo oan ở nhóm HUST cao hơn bản 1.1 (ngưỡng vừa từ 1,6% lên 2,95%) vì ngưỡng đã chỉnh theo luận văn y khoa. Dùng cho ngành khác thì hiệu chuẩn lại.
 

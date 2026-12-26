@@ -1,5 +1,5 @@
 """Đọc luận văn (.docx/.pdf/.txt/.md) thành các đoạn có gắn chương; lấy dấu vết kỹ thuật của tệp .docx."""
-import pathlib, re, unicodedata, zipfile, zlib, collections, subprocess, shutil, os
+import pathlib, re, struct, unicodedata, zipfile, zlib, collections, subprocess, shutil, os
 import xml.etree.ElementTree as ET
 
 tok = lambda t: re.findall(r"[^\W\d_]+", t.lower())
@@ -94,16 +94,25 @@ def _xml(z, ten):
     if b'<!DOCTYPE' in b[:4000] or b'<!ENTITY' in b[:4000]: raise SystemExit('Tệp .docx có khai báo DTD bất thường, không mở vì lý do an toàn. Xin lại tệp gốc từ tác giả.')
     return ET.fromstring(b)
 
+def _gan_trang(v): return bool(re.fullmatch('[0-9A-Fa-f]{6}', v or '')) and min(int(v[i:i + 2], 16) for i in (0, 2, 4)) >= 0xF0
+
+def _trung_mau(a, b):
+    """Hai mã màu lệch không quá 16 ở mỗi kênh: mắt thường không tách được chữ khỏi nền."""
+    return all(re.fullmatch('[0-9A-Fa-f]{6}', z or '') for z in (a, b)) and all(abs(int(a[i:i + 2], 16) - int(b[i:i + 2], 16)) <= 16 for i in (0, 2, 4))
+
 def _an(rp):
     """Kiểu giấu chữ khai trong w:rPr, '' nếu không giấu. w:webHidden (số trang mục lục) không tính."""
     bat = lambda e: e is not None and (e.get(W + 'val') or '1').lower() not in ('0', 'false', 'off')
     if bat(rp.find(W + 'vanish')): return 'chữ ẩn (w:vanish)'
+    w = rp.find(W + 'w')
+    if w is not None and (w.get(W + 'val') or '').rstrip('%').isdigit() and int(w.get(W + 'val').rstrip('%')) <= 10: return 'chữ ép bề ngang ≤ 10%'
     s = rp.find(W + 'sz'); v = s.get(W + 'val') if s is not None else ''
     if v and v.isdigit() and int(v) <= 4: return 'cỡ chữ ≤ 2 pt'
     c = rp.find(W + 'color')
-    if c is not None and ((c.get(W + 'val') or '').upper() == 'FFFFFF' or c.get(W + 'themeColor') in ('background1', 'bg1')) and not c.get(W + 'themeShade'): return 'chữ màu trắng'
+    if c is not None and (_gan_trang(c.get(W + 'val')) or c.get(W + 'themeColor') in ('background1', 'bg1')) and not c.get(W + 'themeShade'): return 'chữ màu trắng'
     return ''
 
+HONG = 'Tệp .docx hỏng một phần, không đọc hết được. Mở bằng Word, chọn sửa tệp, lưu lại thành .docx rồi chạy lại.'
 def _docx(p):
     try: z = zipfile.ZipFile(p)
     except zipfile.BadZipFile: raise SystemExit('Không mở được tệp .docx: tệp hỏng, có mật khẩu, hoặc là .doc đổi đuôi. Mở bằng Word rồi lưu lại thành .docx.')
@@ -111,11 +120,17 @@ def _docx(p):
     if sum(i.file_size for i in z.infolist() if i.filename.endswith(('.xml', '.rels'))) > 250_000_000: raise SystemExit('Phần chữ của tệp .docx giải nén quá lớn (trên 250 MB), không mở vì lý do an toàn.')
     doan = []; bang = []
     root = _xml(z, 'word/document.xml'); body = root.find(W + 'body')
-    ten_kieu = {}; an_kieu = {}
+    if body is None: raise SystemExit(HONG)
+    ten_kieu = {}; an_kieu = {}; cha = {}; tat = {}
     if 'word/styles.xml' in z.namelist():
         for s in _xml(z, 'word/styles.xml').iter(W + 'style'):
             n = s.find(W + 'name'); ten_kieu[s.get(W + 'styleId')] = n.get(W + 'val') if n is not None else ''
             rp = s.find(W + 'rPr'); an_kieu[s.get(W + 'styleId')] = _an(rp) if rp is not None else ''
+            g = s.find(W + 'basedOn'); cha[s.get(W + 'styleId')] = g.get(W + 'val') if g is not None else ''; tat[s.get(W + 'styleId')] = rp is not None and rp.find(W + 'vanish') is not None and not an_kieu[s.get(W + 'styleId')]
+        for x in list(an_kieu):  # kiểu con thừa hưởng cách giấu chữ của kiểu cha, trừ khi tự tắt
+            y = x; n = 0
+            while y and not an_kieu.get(y) and not tat.get(y) and n < 12: y = cha.get(y); n += 1
+            if y and an_kieu.get(y): an_kieu[x] = an_kieu[y]
     def chu(e):
         o = []
         def di_chu(x):
@@ -140,11 +155,11 @@ def _docx(p):
     # chữ ẩn: w:vanish, chữ trắng trên nền trắng, cỡ chữ ≤ 2 pt. Bỏ chữ trắng nằm trên ô, đoạn, khung có tô nền (kiểu đầu bảng thường gặp).
     an = []
     def quet_an(goc, noi):
-        def di2(e, nen, khung, ps):
+        def di2(e, nen, khung, ps, to=''):
             if e.tag.endswith('}Fallback'): return
             if e.tag == W + 'tc' or e.tag == W + 'p':
                 for sh in e.findall(f'{W}tcPr/{W}shd') + e.findall(f'{W}pPr/{W}shd'):
-                    if (sh.get(W + 'fill') or 'auto').upper() not in ('AUTO', 'FFFFFF') or sh.get(W + 'themeFill'): nen = True
+                    if (sh.get(W + 'fill') or 'auto').upper() not in ('AUTO', 'FFFFFF') or sh.get(W + 'themeFill'): nen = True; to = sh.get(W + 'fill') or ''
             if e.tag == W + 'txbxContent': khung = True
             if e.tag == W + 'tbl' and e.find(f'{W}tblPr/{W}tblStyle') is not None: khung = True  # kiểu bảng có thể tô nền
             if e.tag == W + 'p': ps = e.find(f'{W}pPr/{W}pStyle'); ps = an_kieu.get(ps.get(W + 'val'), '') if ps is not None else ''; dem_doan[0] += 1
@@ -154,6 +169,9 @@ def _docx(p):
                     rs = rp.find(W + 'rStyle')
                     if not ly and rs is not None: ly = an_kieu.get(rs.get(W + 'val'), '')
                     sh = rp.find(W + 'shd'); nen = nen or rp.find(W + 'highlight') is not None or (sh is not None and (sh.get(W + 'fill') or 'auto').upper() not in ('AUTO', 'FFFFFF'))
+                    if sh is not None and (sh.get(W + 'fill') or 'auto').lower() != 'auto': to = sh.get(W + 'fill')
+                    mc = rp.find(W + 'color')
+                    if not ly and to and mc is not None and _trung_mau(mc.get(W + 'val'), to): ly = 'chữ trùng màu nền'
                 ly = ly or ps
                 if ly == 'chữ màu trắng' and (nen or khung): ly = ''
                 t = ''.join(x.text or '' for x in e.iter(W + 't'))
@@ -161,7 +179,7 @@ def _docx(p):
                     if an and an[-1]['_d'] == dem_doan[0] and an[-1]['noi'] == noi and an[-1]['kieu'] == ly: an[-1]['t'] += t
                     else: an.append(dict(noi=noi, kieu=ly, t=t, _d=dem_doan[0]))
                 return
-            for c in e: di2(c, nen, khung, ps)
+            for c in e: di2(c, nen, khung, ps, to)
         dem_doan = [0]; di2(goc, False, False, '')
     quet_an(body, 'thân bài')
     def lay(ten, the):
@@ -183,6 +201,15 @@ def _docx(p):
             r = _xml(z, ten); t = chu(r); quet_an(r, g[1])
             nhan = {'f': 'chân trang', 'h': 'đầu trang', 'e': 'chú thích cuối', 'c': 'bình luận'}[g[1][0]] if g[1] != 'footnotes' else 'chú thích chân trang'
             if t.strip(): kt['phu'][f'{nhan} ({g[1]}.xml)'] = t[:200000]  # mỗi tệp một khóa, không ghi đè nhau
+    # nơi người đọc không thấy: thuộc tính tệp, chữ thay thế của hình, mã trường, phần XML phụ
+    phu = [y.get(z) for y in root.iter() for z in ('descr', 'title', 'alt') if y.get(z)]
+    if phu: kt['phu']['chữ thay thế của hình (alt)'] = '\n'.join(phu)[:200000]
+    ma = ' '.join(y.text or '' for y in root.iter(W + 'instrText')) + ' ' + ' '.join(y.get(W + 'instr') or '' for y in root.iter(W + 'fldSimple'))
+    if ma.strip(): kt['phu']['mã trường trong thân bài'] = ma[:200000]
+    for ten in z.namelist():
+        if not ten.endswith('.xml') or re.match(r'word/(?:document|styles|settings|webSettings|fontTable|numbering|footnotes|endnotes|comments|header\d*|footer\d*)\.xml', ten) or ten.startswith('['): continue
+        g = _xml(z, ten); t = '\n'.join([y.text for y in g.iter() if y.text and y.text.strip() and y.tag.split('}')[-1] not in ('creator', 'lastModifiedBy', 'created', 'modified')] + [v for y in g.iter() for v in y.attrib.values() if ' ' in v.strip()])
+        if t.strip(): kt['phu'][{'docProps/core.xml': 'thuộc tính tệp (tiêu đề, từ khóa, ghi chú)', 'docProps/app.xml': 'thuộc tính tệp (ứng dụng)', 'docProps/custom.xml': 'thuộc tính tự đặt của tệp'}.get(ten, f'phần phụ {ten}')] = t[:200000]
     kt['chu_an'] = [dict(noi=x['noi'], kieu=x['kieu'], tieng=len(tok(x['t'])), trich=x['t'].strip()[:2000]) for x in an]
     kt['anh_metadata'], kt['so_anh'] = soat_anh(z)
     kt['doi_track'] = len(list(root.iter(W + 'ins'))) + len(list(root.iter(W + 'del')))
@@ -203,6 +230,9 @@ def _pdf(p):
         import pypdf
         m = pypdf.PdfReader(p).metadata or {}
         kt = {k.strip('/'): str(v) for k, v in m.items()}
+        ph = '\n'.join(str(v) for k, v in m.items() if k not in ('/Author', '/CreationDate', '/ModDate', '/Producer'))
+        if ph.strip(): kt['phu'] = {'thuộc tính tệp PDF': ph[:200000]}
+        kt['lien_ket'] = [str(a['/A']['/URI']) for x in pypdf.PdfReader(p).pages for a in (z.get_object() for z in x.get('/Annots') or []) if '/A' in a and '/URI' in a['/A']][:5000]
     except Exception: pass
     tl = False; trang = t.split('\f'); so = collections.Counter(l.strip() for x in trang for l in x.split('\n') if l.strip())
     doan = []; buf = ''
@@ -231,7 +261,9 @@ def doc(p):
     """-> dict(doan=[{i,t,chuong,...}], bang, ky_thuat, tltk=[...])"""
     if not os.path.isfile(p): raise SystemExit(f'Không thấy tệp: {p}')
     d = os.path.splitext(p)[1].lower()
-    if d == '.docx': doan, bang, kt = _docx(p)
+    if d == '.docx':
+        try: doan, bang, kt = _docx(p)
+        except (zipfile.BadZipFile, ET.ParseError, zlib.error, NotImplementedError, EOFError, KeyError, OSError, ValueError, RuntimeError, OverflowError, struct.error, LookupError): raise SystemExit(HONG)
     elif d == '.pdf': doan, bang, kt = _pdf(p)
     elif d in ('.txt', '.md', '.markdown'):
         raw = pathlib.Path(p).read_text(encoding='utf-8', errors='replace'); bang = []; kt = {}
