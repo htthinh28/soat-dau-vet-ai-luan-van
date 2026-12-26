@@ -86,7 +86,7 @@ THANG ĐIỂM (tổng 100; đạt khi TỪ 95, không mục nào bị liệt, kh
 | F3 | 3 | Các tệp không mâu thuẫn nhau; tiếng Việt rõ, đúng | Liệt kê cặp câu trái nhau, kèm tệp và dòng |
 
 NĂM CÂU HỎI PHẢI TRẢ LỜI, có lập luận, không tính điểm
-1. Nhóm "tài liệu tham khảo không xác minh được" vẫn được tính vào mức A. Nên giữ hay bỏ? Hệ quả của mỗi cách?
+1. Từ bản 3.0, nhóm "tài liệu tham khảo không xác minh được" chỉ nằm ở kết luận B, không tính vào mức A. Nên giữ cách này hay đưa trở lại mức A? Hệ quả của mỗi cách?
 2. Ngưỡng 8 tiếng để coi chữ ẩn là cố ý giấu có hợp lý không? Đề xuất ngưỡng nào, dựa vào đâu?
 3. Có cách nào để một luận văn viết trọn bằng AI đời mới nhận mức 0 mà báo cáo vẫn khiến người đọc yên tâm sai không?
 4. Có cách nào để một học viên trung thực bị xếp mức 2 hoặc 3 không? Dựng ca cụ thể.
