@@ -1,6 +1,6 @@
 # Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
 
-Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện tại: **3.0**.
+Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **3.1**.
 
 > Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
 
@@ -13,8 +13,18 @@ Skill cho Claude và các trợ lý AI đọc được SKILL.md. Bản hiện t�
 | `tham-dinh/` | Prompt thẩm định và prompt sửa lỗi, thang điểm 24 mục, script vòng lặp |
 
 ## Hai cửa trước khi dùng
-1. **Vòng lặp AI thẩm định:** ba vòng độc lập liên tiếp, ba hãng khác nhau, không tính Anthropic; vòng nào cũng từ 95/100, không mục liệt. Rớt thì sửa và làm lại từ vòng 1. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
+1. **Vòng lặp AI thẩm định:** ba vòng độc lập liên tiếp, ba hãng khác nhau, AI hãng nào cũng được trừ hãng đã dựng bản đang chấm (bản này: Anthropic); vòng nào cũng từ 95/100, không mục liệt. Rớt thì sửa và làm lại từ vòng 1. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
 2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. Qua thì mới dùng cho hội đồng.
+
+## Cách nạp vào từng loại AI
+| Loại | Cách làm |
+|---|---|
+| Có chỗ cài skill | Cài tệp `.skill` trong `goi/` (là tệp ZIP; nơi nào đòi `.zip` thì đổi đuôi) |
+| Trợ lý lập trình trên máy | Tải kho về, mở thư mục; tệp `AGENTS.md` chỉ sang `SKILL.md` |
+| Cửa sổ chat | Đính kèm tệp `.skill`, viết: "Giải nén, đọc SKILL.md rồi làm theo". Luận văn tải lên là đã rời máy, xem nguyên tắc 5 trong SKILL.md |
+| AI không chạy được mã | Người dùng tự chạy script trên máy; AI chỉ giúp đọc phần kết quả được phép gửi |
+
+Chưa thử cài thật trên từng nền tảng.
 
 ## Tự kiểm
 ```bash

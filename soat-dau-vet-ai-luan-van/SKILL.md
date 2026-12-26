@@ -1,6 +1,6 @@
 ---
 name: soat-dau-vet-ai-luan-van
-description: "Soát chuyên sâu dấu vết AI và liêm chính học thuật trong luận văn, luận án, khóa luận, đề tài, bài báo tiếng Việt (.docx, .pdf, .txt, .md): rác chatbot, chữ ẩn và câu lệnh cài trong tệp, metadata ảnh; tài liệu tham khảo bịa, sai DOI, đã bị rút (Crossref, PubMed); n/N (%), khoảng tin cậy và p không khớp; văn phong đo trên máy, hiệu chuẩn với luận văn y khoa Việt Nam; đối chiếu bài cũ và báo cáo Turnitin/DoIT. Xuất báo cáo Word theo MỘT mẫu cố định 10 mục, mức 0-3, câu hỏi vấn đáp. HÃY DÙNG khi người dùng hỏi luận văn/đề tài này có dùng AI không, kiểm tra AI, dò AI, ChatGPT viết hay sửa hộ, trau chuốt bằng AI, đạo văn AI, liêm chính học thuật, tài liệu tham khảo giả, tự soát trước khi nộp, lập phiếu khai báo AI, hoặc chỉ đưa tệp luận văn và hỏi 'có mùi AI không'. Không dùng để viết lại cho qua máy dò, tự kiểm trùng lặp thay Turnitin/DoIT, hay soát giọng email, công văn (dùng vn-humanize)."
+description: "Soát chuyên sâu dấu vết AI và liêm chính học thuật trong luận văn, luận án, khóa luận, đề tài, bài báo tiếng Việt (.docx, .pdf, .txt, .md): rác chatbot, chữ ẩn và câu lệnh cài trong tệp, metadata ảnh; tài liệu tham khảo bịa, sai DOI, đã bị rút (Crossref, PubMed); n/N (%), khoảng tin cậy và p không khớp; văn phong đo trên máy, hiệu chuẩn với luận văn y khoa Việt Nam; đối chiếu bài cũ và báo cáo Turnitin/DoIT. Xuất báo cáo Word theo MỘT mẫu cố định 10 mục, mức 0-3, câu hỏi vấn đáp. HÃY DÙNG khi người dùng hỏi luận văn/đề tài này có dùng AI không, kiểm tra AI, dò AI, AI bất kỳ (ChatGPT, Gemini, Claude, DeepSeek, Grok, Copilot, Qwen…) viết hay sửa hộ, trau chuốt bằng AI, đạo văn AI, liêm chính học thuật, tài liệu tham khảo giả, tự soát trước khi nộp, lập phiếu khai báo AI, hoặc chỉ đưa tệp luận văn và hỏi 'có mùi AI không'. Không dùng để viết lại cho qua máy dò, tự kiểm trùng lặp thay Turnitin/DoIT, hay soát giọng email, công văn (dùng vn-humanize)."
 ---
 
 # Soát dấu vết AI trong luận văn tiếng Việt
@@ -33,6 +33,14 @@ Một kết luận sai ở đây có thể làm một người mất bằng. Vì
 10. **Không dẫn điều khoản khi chưa đối chiếu.** Báo cáo chính thức chỉ dẫn điều, khoản khi ghi được "đã đối chiếu bản Công báo ngày … và quy định nội bộ của cơ sở ngày …" và tên người đối chiếu. Chưa có thì ghi "Chưa đủ điều kiện dẫn điều khoản". Việc đối chiếu do người làm; trợ lý AI đọc qua công cụ tóm tắt không tính.
 11. **Ngoài y khoa: không khuyến nghị dùng** phần văn phong khi chưa hiệu chuẩn lại trên luận văn ngành đó.
 
+## Dùng với trợ lý AI nào cũng được
+Skill không phụ thuộc hãng: chỉ gồm hướng dẫn `.md` và script Python. Các nguyên tắc trên áp dụng như nhau cho mọi trợ lý AI.
+- **Chạy được mã trên máy người dùng:** làm đủ quy trình dưới đây.
+- **Chạy mã trên đám mây (cửa sổ chat):** tải tệp lên là dữ liệu đã rời máy. Luận văn y khoa phải đủ hai điều kiện ở nguyên tắc 5.
+- **Không chạy được mã:** nói thẳng là chưa chạy công cụ, hướng dẫn người dùng tự chạy `scripts/phan_tich.py`. Không tự ước lượng điểm máy, mức hay phần trăm.
+
+Phần dò cũng nhắm mọi AI. Tên AI dùng chung nằm ở `scripts/ten_ai.py`; có AI mới thì thêm vào đó. Riêng **điểm văn phong** chỉ học từ GPT, Gemini, DeepSeek, Llama, nên với AI khác càng không được đọc "không có cờ" thành "không dùng AI".
+
 ## Quy trình
 
 ### 1. Nhận việc
@@ -56,7 +64,7 @@ Tùy chọn thêm:
 
 Cần Python 3.9+; `.pdf` cần `pdftotext` hoặc `pypdf`; báo cáo Word cần `python-docx`. Không có mạng thì bỏ `--tra-mang` và ghi rõ là chưa tra tài liệu tham khảo.
 
-Lần đầu dùng trên máy mới: `python3 scripts/tu_kiem.py` phải ra 78/78 ĐẠT.
+Lần đầu dùng trên máy mới: `python3 scripts/tu_kiem.py` phải ra 85/85 ĐẠT.
 
 Đọc `ket_qua.json`. Xem bảng **theo chương** trước con số toàn bài: một chương AI nằm giữa các chương người viết sẽ hiện ra ở đó. Có dòng CẢNH BÁO (PDF scan, phông TCVN3/VNI, lớp chữ bị mất ký tự) thì chuyển mã hoặc OCR rồi chạy lại, không dùng kết quả văn phong lần đó.
 

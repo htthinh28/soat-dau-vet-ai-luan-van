@@ -47,7 +47,8 @@ def phap_ly(x):
     if a and b and nguoi: return True, f'đã đối chiếu bản Công báo ngày {a:%d/%m/%Y} và quy định nội bộ của cơ sở ngày {b:%d/%m/%Y}'
     return False, 'Chưa đủ điều kiện dẫn điều khoản'
 
-_AI = r'(?:\bAI\b|ChatGPT|\bGPT\b|Gemini|Claude|Copilot|DeepSeek|Grok|chatbot|trí tuệ nhân tạo|mô hình ngôn ngữ|\bdo máy\b)'; _PT = r'(?:\d+(?:[.,]\d+)?\s*(?:%|phần trăm)|\b(?:mười|mươi|chục|trăm|hai|ba|bốn|năm|sáu|bảy|tám|chín)\s+phần trăm|\b(?:quá |hơn |gần |một )?nửa\b)'
+from ten_ai import TEN
+_AI = r'(?:\bAI\b|' + TEN + r'|\bGPT\b|\bLLM\b|chatbot|trí tuệ nhân tạo|mô hình ngôn ngữ|\bdo máy\b)'; _PT = r'(?:\d+(?:[.,]\d+)?\s*(?:%|phần trăm)|\b(?:mười|mươi|chục|trăm|hai|ba|bốn|năm|sáu|bảy|tám|chín)\s+phần trăm|\b(?:quá |hơn |gần |một )?nửa\b)'
 _CAM = re.compile('|'.join([_PT + r'[^.;\n]{0,40}(?<!nghiên cứu dùng )(?<!nghiên cứu về )' + _AI, r'(?:(?:tỷ|tỉ) lệ|mức độ|xác suất|khả năng|phần trăm)[^.;\n]{0,30}' + _AI + r'[^.;\n]{0,25}' + _PT,
     _AI + r'[^.;\n]{0,15}\b(?:viết|soạn|sinh ra|tạo ra|tạo nên|làm hộ|làm thay)\b(?! (?:mã|lệnh|code)\b)', r'\b(?:viết|soạn|sinh ra|tạo ra|tạo nên|làm)\b[^.,;\n]{0,15}\b(?:bởi|bằng|từ|nhờ)\s+' + _AI,
     r'\b(?:là|đúng là) (?:một )?(?:văn|văn bản|bài|bài viết|sản phẩm|chữ|nội dung)(?: của| từ)? ' + _AI, r'\b(?:văn|chữ|bài|sản phẩm|nội dung)(?: viết)? (?:của|từ) máy\b|\bmáy (?:đã |tự |móc )?(?:viết|soạn) |không (?:phải )?(?:là )?tự (?:mình )?(?:viết|soạn|làm (?:bài|luận))', _AI + r'\s+(?:mới )?(?:là|chính là) (?:đồng )?tác giả', r'gian (?:lận|dối|trá)|dối trá|man trá|lừa dối|chắc chắn', _AI + r'[^.;\n]{0,12}\b(?:chiếm|đứng sau)\b', r'\b(?:do|để|nhờ|được)\s+' + _AI + r'[^.;\n]{0,12}\b(?:thực hiện|làm|tạo)\b(?! (?:hình|ảnh|sinh|mã|lệnh))', r'\b(?:là|thuộc) của\s+' + _AI, r'đạo văn[^.;\n]{0,15}' + _AI, r'\b(?:phần lớn|hầu hết|đa số|toàn bộ|hoàn toàn)\b[^.;,\n]{0,30}\b(?:được|do|là|của|bởi)\s+' + _AI]), re.I)
@@ -89,7 +90,7 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky):
     if mc is None: o.append('chưa ghi mức cuối cùng (muc_cuoi)')
     cao = max([may, mc or 0] + [z['muc'] for z in nd]); xm = any(z['trang_thai'] == 'Đã xác minh có' for z in x['liem_chinh']); cau = any(z.startswith('Câu giống lời chatbot') for z in k['tong_hop']['nhom']); can = 2 if cao >= 2 or xm or cau else 1; tot = {}
     for i, z in enumerate(nd, 1):
-        l = [t for t, d in (('thiếu họ tên', not z['ten'].strip()), ('phải là người, không phải công cụ AI', re.search(r'\b(?:AI|Claude|ChatGPT|GPT|Gemini|Copilot|chatbot)\b', z['ten'], re.I)), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not ngay(z['ngay'])), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap'])) if d]
+        l = [t for t, d in (('thiếu họ tên', not z['ten'].strip()), ('phải là người, không phải công cụ AI', re.search(r'\b(?:AI|GPT|chatbot|' + TEN + r')\b', z['ten'], re.I)), ('ngày đọc sai hoặc ở tương lai (dd/mm/yyyy)', not ngay(z['ngay'])), ('thiếu lý do giữ, nâng hoặc hạ mức', len(z['ly_do'].strip()) < 10), ('chưa cam kết đọc độc lập', not z['doc_lap'])) if d]
         if l: o.append(f'người đọc {i}: ' + '; '.join(l))
         else: tot[' '.join(z['ten'].lower().split())] = z['muc']
     if len(tot) < can: o.append(f'cần ít nhất {can} người đọc độc lập hợp lệ, mới có {len(tot)}' + (' (có mức từ 2 trở lên)' if cao >= 2 else ' (có vi phạm liêm chính đã xác minh)' if xm else ' (có câu giống lời chatbot hoặc câu lệnh nhắm vào AI)' if cau else ''))

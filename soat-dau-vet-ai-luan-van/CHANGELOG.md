@@ -1,5 +1,19 @@
 # Nhật ký thay đổi
 
+## 3.1 (26/12/2026): áp dụng cho mọi AI, không riêng ChatGPT
+Mô hình, ngưỡng, cách xếp mức không đổi so với 3.0.
+
+| Ở 3.0 | Đã sửa |
+|---|---|
+| Quy tắc gọi tên AI chủ yếu gồm ChatGPT, Gemini, Claude; mỗi quy tắc một danh sách riêng | Một danh sách chung `scripts/ten_ai.py` (thêm Meta AI, Llama, Mistral, Qwen, Kimi, Doubao, ERNIE Bot, ChatGLM, Manus, QuillBot, Zalo AI, PhoGPT…), dùng cho câu lệnh, trích AI làm nguồn, bộ lọc câu kết tội, kiểm tên người đọc |
+| Liên kết phiên trò chuyện thiếu nhiều trang | Thêm Qwen, Kimi, Doubao, Mistral, Meta AI, Poe, Z.ai, Manus…; phải có mã phiên, trang chủ không tính |
+| Chatbot tự xưng tên ("Tôi là Qwen, một mô hình…") không được nhận ra | Bắt với mọi tên trong danh sách |
+| "ChatGPT. Phản hồi cho câu hỏi…" trong danh mục bị sót vì viết hoa chữ P | Không phân biệt hoa thường |
+| Metadata ảnh thiếu Grok, Flux, Ideogram, Leonardo.Ai, Recraft, Microsoft Designer, nhãn AIGC | Đã thêm |
+| Chưa nói rõ trợ lý AI khác dùng skill ra sao | Thêm mục trong SKILL.md và `AGENTS.md` ở gốc kho |
+
+**Chưa giải quyết:** điểm văn phong vẫn chỉ học từ GPT, Gemini, DeepSeek, Llama. Muốn mở rộng thật phải có văn mẫu tiếng Việt của các AI khác để đo và học lại.
+
 ## 3.0 (26/12/2026): đổi cách xếp mức A và vá lỗi an toàn
 **Cách xếp mức A đổi:** tài liệu tham khảo không xác minh được không còn tính vào mức A. Báo cáo lập bằng bản 2.x mà mức dựa vào nhóm này phải lập lại. Mô hình và ngưỡng điểm máy không đổi.
 

@@ -32,7 +32,7 @@ def diem_tc(t):
     nm = math.sqrt(sum(x * x for x in v.values())) or 1
     return sum(x / nm * _M['coef_tc'][_I[g]] for g, x in v.items()) + _M['b_tc']
 NGUONG_TC = _M['nguong_tc']
-GIOI_HAN = ('Điểm máy học từ văn của GPT-4/4o, Gemini 2.x, DeepSeek V3/R1, Llama 3.x. Với mô hình đời mới độ nhạy thấp: chỉ bắt 1/8 đoạn viết trọn và 0/6 đoạn trau chuốt trong phép thử ngày 26/12/2026. '
+GIOI_HAN = ('Điểm máy học từ văn của GPT-4/4o, Gemini 2.x, DeepSeek V3/R1, Llama 3.x; chưa đo riêng với các AI khác (Claude, Grok, Qwen, Kimi, Mistral…). Với mô hình đời mới độ nhạy thấp: chỉ bắt 1/8 đoạn viết trọn và 0/6 đoạn trau chuốt trong phép thử ngày 26/12/2026. '
             'Không có cờ không có nghĩa là không dùng AI.')
 
 def muc(d): return 'nghiêm' if d > NGUONG['nghiem'] else 'vừa' if d > NGUONG['vua'] else 'rộng' if d > NGUONG['rong'] else ''

@@ -48,7 +48,8 @@ def nhan_chuong(d, kieu=''):
 
 MAY_ANH = [  # (tên, mẫu tìm trong phần metadata, không tìm trong điểm ảnh)
     ('ChatGPT / OpenAI', r'chatgpt|dall[\W_]?e\b|openai|gpt-image'), ('Midjourney', r'midjourney'), ('Google AI', r'made with google ai|google (?:gemini|imagen)|synthid'),
-    ('Stable Diffusion', r'stable ?diffusion|comfyui|automatic1111|\bsteps: \d+, sampler'), ('Adobe Firefly', r'firefly'), ('nhãn nguồn số "do AI tạo" (IPTC)', r'trainedAlgorithmicMedia'),
+    ('Stable Diffusion', r'stable ?diffusion|comfyui|automatic1111|\bsteps: \d+, sampler'), ('Adobe Firefly', r'firefly'), ('Microsoft Designer / Bing', r'bing image creator|microsoft designer'), ('Grok', r'\bgrok\b|\bx\.ai\b'), ('Flux', r'black forest labs|\bflux[.-]1'), ('Ideogram', r'ideogram'), ('Leonardo.Ai', r'leonardo\.ai'), ('Recraft', r'recraft'),
+    ('nhãn AIGC (chuẩn GB 45438-2025, công cụ của Trung Quốc)', r'aigc[\s\S]{0,60}?label(?:\W|quot|x22)+1\b'), ('nhãn nguồn số "do AI tạo" (IPTC)', r'trainedAlgorithmicMedia'),
 ]
 def metadata_anh(b):
     """Lấy phần metadata của PNG, JPEG, WebP (không đọc điểm ảnh). Trả chuỗi latin-1."""

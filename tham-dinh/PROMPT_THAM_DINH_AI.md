@@ -11,14 +11,14 @@ Vòng 1 (hãng A) ──từ 95──▶ Vòng 2 (hãng B) ──từ 95──�
 
 1. **Mỗi vòng là một AI chấm trọn 24 mục**, trong cuộc trò chuyện mới, tắt bộ nhớ nếu được, chỉ nhận tệp `.skill` và Prompt 1. Không cho biết điểm hay lỗi của vòng khác.
 2. **Qua vòng khi:** từ 95/100, không mục liệt, không mục chưa kiểm, phiếu hợp lệ.
-3. **Ba vòng liên tiếp, ba hãng khác nhau, cùng một bản.** Ví dụ ChatGPT, Gemini, Grok. Claude dựng và sửa skill nên không được chấm.
+3. **Ba vòng liên tiếp, ba hãng khác nhau, cùng một bản.** AI nào chạy được mã cũng chấm được: ChatGPT, Gemini, Grok, DeepSeek, Copilot, Qwen, Mistral… Hãng đã dựng hoặc sửa bản đang chấm thì không được chấm (bản này: Anthropic).
 4. **Rớt ở bất kỳ vòng nào thì sửa rồi làm lại từ vòng 1.** Các vòng đã qua của bản cũ không được giữ, vì bản sửa là bản khác.
 5. **Lặp tới khi đạt.** Không giới hạn số lần, nhưng không được hạ thang điểm, xóa ca kiểm, đổi câu hỏi hay chọn AI dễ tính để đạt.
 6. **Điểm dừng cho người quyết:** một mục vẫn mất điểm ở ba bản bị rớt thì dừng. Thường đó là chỗ thiếu dữ liệu thật hoặc chưa đối chiếu văn bản, sửa chữ không giải quyết được. Người có trách nhiệm chọn: bổ sung dữ liệu, thu hẹp phạm vi dùng, hoặc thôi dùng.
 7. **AI cũng báo lỗi sai.** Lỗi không tái hiện được thì người có trách nhiệm ký bác bỏ, ghi lý do vào `CHANGELOG.md`, rồi vẫn chấm lại từ vòng 1.
 
 ## Làm từng bước
-1. Dán Prompt 1, đính kèm tệp `.skill`. Lưu khối JSON thành `phieu.json`. Không đưa phiếu hay thư mục `ket-qua` lên kho công khai, vì AI chấm sau có thể đọc được.
+1. Mở cuộc trò chuyện mới ở một AI bất kỳ đủ điều kiện trên, dán Prompt 1, đính kèm tệp `.skill`. Lưu khối JSON thành `phieu.json`. Không đưa phiếu hay thư mục `ket-qua` lên kho công khai, vì AI chấm sau có thể đọc được.
 2. `python3 tham-dinh/vong_lap.py soat-dau-vet-ai-luan-van tham-dinh/ket-qua phieu.json`
 3. Script tính lại điểm, cho qua vòng hoặc khóa bản, và ghi `yeu_cau_sua_NN.md` khi có lỗi.
 4. Rớt: đưa tệp yêu cầu sửa cho AI sửa bằng Prompt 2. Qua: sang vòng sau với hãng khác. Lỗi nhỏ ở vòng đã qua thì để lại, sửa vào bản sau; sửa ngay là phải chấm lại từ vòng 1.

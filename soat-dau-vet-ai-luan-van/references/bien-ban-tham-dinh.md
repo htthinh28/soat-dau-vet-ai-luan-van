@@ -5,7 +5,7 @@
 Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Claude) tự chấm. Bảng đó đã bỏ: tự chấm không phải bằng chứng. Dưới đây chỉ giữ số đo lặp lại được và lỗi đã tìm ra.
 
 ## Bộ kiểm thử đối kháng (chạy lại được)
-`python3 scripts/tu_kiem.py`: 78 ca, ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan:
+`python3 scripts/tu_kiem.py`: 85 ca, ngoại tuyến. Mỗi luật có cả ca phải bắt và ca dễ báo oan:
 
 | Hướng tấn công | Phải bắt | Không được báo oan |
 |---|---|---|
