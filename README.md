@@ -1,6 +1,6 @@
 # Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
 
-Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **3.2**.
+Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **4.0**.
 
 > Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
 
@@ -28,8 +28,9 @@ Chưa thử cài thật trên từng nền tảng.
 
 ## Tự kiểm
 ```bash
-pip install python-docx pypdf
-python3 soat-dau-vet-ai-luan-van/scripts/tu_kiem.py
+pip install python-docx pypdf pymupdf
+python3 soat-dau-vet-ai-luan-van/scripts/tu_kiem.py             # ca nội bộ, phải đạt hết
+python3 soat-dau-vet-ai-luan-van/scripts/tu_kiem_doi_khang.py   # ca đối kháng, còn 2 ca rớt đã công bố
 ```
 
 **Không đưa luận văn, `ket_qua.json` hay báo cáo soát lên kho này.** `.gitignore` đã chặn các tệp đó.

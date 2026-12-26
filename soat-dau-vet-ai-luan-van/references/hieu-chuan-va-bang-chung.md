@@ -37,7 +37,7 @@ Với 0 trên 16, khoảng tin cậy 95% của tỷ lệ báo oan theo quyển l
 
 Thay một phần luận văn niêm phong bằng đoạn AI của FAIDSet: thay trọn chương Bàn luận bắt 15/15, trọn Tổng quan 16/16, nửa Bàn luận 15/15, khoảng 20% Bàn luận 12/15. Đoạn AI cùng nguồn với dữ liệu học nên các số này lạc quan.
 
-**Báo oan theo từng ngưỡng trên luận văn y khoa thật** (đo lại 26/12/2026 bằng script bản 3.2; k/n, khoảng tin cậy 95% Clopper-Pearson; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn):
+**Báo oan theo từng ngưỡng trên luận văn y khoa thật** (đo lại 26/12/2026 bằng script bản 4.0, trùng với bản 3.2; k/n, khoảng tin cậy 95% Clopper-Pearson; các đoạn cùng quyển không độc lập nên khoảng thật rộng hơn):
 
 | Ngưỡng | 16 quyển thử, 1.977 đoạn | Quyển cao nhất | 22 quyển để chỉnh, 2.822 đoạn | Quyển cao nhất |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ Cột 22 quyển là số trong mẫu: các quyển này đã dùng để dựng
 - Bước lọc 6.593 cụm từ dùng cả năm nguồn người viết trước khi chia 5 phần, nên điểm chéo trên quyển để chỉnh hơi lạc quan. Quyển thử không bị ảnh hưởng.
 - Luận văn và tạp chí người viết đều trước 12/2022, văn AI sinh sau đó. Khác biệt theo thời gian (chính tả, thuật ngữ) lẫn vào điểm máy và chưa tách ra được.
 
-**Cách đặt dấu "hoá" hay "hóa".** Mô hình cho hai cách viết trọng số khác nhau, nên cùng một đoạn đổi cách gõ thì điểm đổi. Đo khi đổi toàn bộ sang kiểu "hoá": văn AI viết trọn vượt ngưỡng vừa từ 96,5% xuống 96,3%, văn AI sửa từ 9,9% xuống 9,2%, kênh trau chuốt trên văn AI sửa từ 51,6% xuống 48,6%, luận văn người viết ngưỡng rộng từ 0,81% xuống 0,71%. Đổi toàn bộ sang kiểu "hóa": gần như không đổi. Ảnh hưởng nhỏ ở mức cả bộ dữ liệu nhưng có thể đủ lật một đoạn sát ngưỡng. Bản 3.2 giữ nguyên mô hình, chưa chuẩn hóa; sẽ làm khi học lại.
+**Cách đặt dấu "hoá" hay "hóa".** Mô hình cho hai cách viết trọng số khác nhau, nên cùng một đoạn đổi cách gõ thì điểm đổi. Đo khi đổi toàn bộ sang kiểu "hoá": văn AI viết trọn vượt ngưỡng vừa từ 96,5% xuống 96,3%, văn AI sửa từ 9,9% xuống 9,2%, kênh trau chuốt trên văn AI sửa từ 51,6% xuống 48,6%, luận văn người viết ngưỡng rộng từ 0,81% xuống 0,71%. Đổi toàn bộ sang kiểu "hóa": gần như không đổi. Ảnh hưởng nhỏ ở mức cả bộ dữ liệu nhưng có thể đủ lật một đoạn sát ngưỡng. Từ bản 4.0, chữ được chuẩn hóa trước khi chấm: NFKC, bỏ ký tự độ rộng 0, đưa "hoá, khoẻ, thuý" về "hóa, khỏe, thúy". Mô hình không học lại. Đo lại sau khi chuẩn hóa: 38 luận văn y khoa không đổi số đoạn vượt ngưỡng nào; HUST ngưỡng rộng từ 6,50% lên 6,69%; y văn ở kênh trau chuốt từ 0 lên 0,03%; văn AI viết trọn không đổi. Báo cáo lập bằng bản cũ cho bài gõ kiểu "hoá" có thể lệch một, hai đoạn sát ngưỡng.
 
 **Từ vựng y tế công cộng.** Một đoạn dồn nhiều từ như "nâng cao", "cộng đồng", "giảm thiểu" vẫn có thể vượt ngưỡng vừa. Luận văn thật đủ quyển thì chưa quyển nào bị (0 trên 38), nhưng bài ngắn gồm toàn đoạn như vậy có thể bị xếp mức 1 oan. Phải học lại mô hình mới sửa được.
 
@@ -89,7 +89,37 @@ Ba dòng sau đo ở bản 1.1, chưa đo lại:
 
 Các con số 95 đến 97% và 52% ở bảng trên **không** áp dụng được cho mô hình mới hay văn đã sửa tay.
 
-**Tập niêm phong không còn mới:** 16 quyển này đã được chạy lại ở mọi bản sau 1.2 để kiểm quy tắc, nên chỉ còn giá trị phát hiện hỏng hóc, không còn là phép thử độc lập.
+**Tập niêm phong đã mất tính độc lập (nhiễm tập thử).** 16 quyển này được chạy lại ở mọi bản sau 1.2, và ở bản 4.0 còn được dùng để chỉnh quy tắc mới (cỡ mẫu bảng, trùng lặp, chữ ngoài khổ giấy, năm tương lai). Vì vậy số báo oan của các quy tắc mới trên 38 quyển là **số trong mẫu**, chỉ để phát hiện hỏng hóc. Không được trích như kết quả thử độc lập.
+
+## Quy tắc mới ở bản 4.0: báo oan đo được
+Trên 38 luận văn y khoa trước ChatGPT (PDF), trừ chỗ ghi khác. Mức sơ bộ: 0 ở cả 38 quyển.
+
+| Quy tắc | Kết quả | Vì vậy |
+|---|---|---|
+| Điểm gãy văn phong | 26 trên 38 quyển người viết có ít nhất một điểm | Chỉ mô tả, không tính mức |
+| Nhịp câu cửa sổ trượt | CV trung vị 0,47 đến 0,65; 0,2 đến 9,6% số cửa sổ đều bất thường | Chỉ mô tả |
+| MTLD | Trung vị 56 đến 92 | Chỉ mô tả; chưa có số của văn AI để so |
+| Đủ ba loại dấu hiệu viết lại | 0 trên 38 | Giữ quy tắc đủ ba loại |
+| So trùng cục bộ | 16 quyển, mỗi quyển so với 12 luận văn khác: trùng 0,1 đến 1,4% số tiếng | Dưới 3% và chuỗi dài nhất dưới 30 tiếng thì không nêu thành dấu hiệu. Chuỗi từ 30 tiếng vẫn nêu: có 3 quyển, là định nghĩa và mô tả kỹ thuật dùng chung |
+| Cỡ mẫu bảng lớn hơn cỡ mẫu chung (`--bang-pdf`) | 16 quyển: lúc đầu 24 trên 105 bảng báo oan, do gộp nhiều đợt hoặc đếm lượt; sau khi bỏ qua con số có trong lời văn còn 0 | Số sau là số trong mẫu |
+| Bảng đọc từ PDF (`--bang-pdf`): n/N và dòng Tổng; tổng tỷ lệ | 16 quyển: lệch 12 trên 206 dòng; 11 trên 173 bảng, cột. **Chưa mở từng chỗ** để biết là lỗi thật hay do đọc sai đường kẻ | Tắt mặc định; mở bảng gốc xem trước khi hỏi tác giả |
+| GRIM | Chỉ có 2 chỗ đủ điều kiện kiểm, 0 lệch | **Gần như chưa có bằng chứng thực tế** về độ đúng |
+| p = 0,000 | Có ở 2 quyển | Lỗi trình bày |
+| Tài liệu tham khảo | 37 tài liệu có thật: 0 bị báo không tìm thấy, 8 báo sai chi tiết, trong đó ít nhất 1 báo oan số trang (đã sửa); 7 chỗ kia chưa mở bài gốc kiểm. 20 tài liệu bịa: 20 không tìm thấy | Bộ này đã dùng từ bản 1.1, không còn độc lập |
+
+**Chưa đo được:** mọi quy tắc chỉ có ở `.docx` (nền bảng, khung chữ, SmartArt, biểu đồ, chữ trong suốt, ghép đoạn) mới thử bằng tệp tự dựng. Chưa có cặp bản nháp và bản cuối thật nào.
+
+## Lộ trình dựng tập kiểm định mới
+| Bước | Yêu cầu |
+|---|---|
+| 1. Thu mẫu | Luận văn `.docx` gốc, có văn bản đồng ý, đã ẩn danh. Người viết trước 12/2022: từ 60 quyển. Bảo vệ sau 2023: từ 60 quyển, trong đó ít nhất 30 quyển tác giả xác nhận có dùng AI và nói rõ dùng ở đâu, bằng công cụ gì |
+| 2. Chia theo cơ sở và vùng | Không trường nào có mặt ở cả tập chỉnh và tập thử. Tập thử có đủ Bắc, Trung, Nam; ít nhất một trường ở Đồng bằng sông Cửu Long. Báo số riêng từng vùng |
+| 3. Cặp nháp, cuối | Từ 20 cặp, để đo dấu hiệu viết lại |
+| 4. Khóa | Mã băm gói skill, chỉ số và tiêu chí đạt chốt trước khi mở nhãn; nhãn do người ngoài nhóm dựng skill giữ |
+| 5. Mở một lần | Công bố cả kết quả xấu. Đã mở và sửa theo thì tập đó thành tập chỉnh; phải thu tập thử khác |
+| 6. Ngành khác | Mỗi ngành làm riêng: `scripts/hieu_chuan.py` với từ 20 quyển chỉ đủ mở khóa phần văn phong ở bản sơ bộ, dùng cho hội đồng vẫn cần từ 60 |
+
+Bước này cần trường và tác giả; người dựng skill không tự làm được.
 
 **Chưa làm:** chưa có luận văn y khoa thật mà tác giả xác nhận đã dùng AI để đo tỷ lệ bỏ sót; phần người viết và phần AI trong FAIDSet có độ dài, mật độ số liệu khác nhau; các đoạn cùng một luận văn không độc lập nên sai số thật có thể rộng hơn.
 
@@ -97,7 +127,7 @@ Các con số 95 đến 97% và 52% ở bảng trên **không** áp dụng đư�
 VietAIDetector là bộ dò tiếng Việt mã nguồn mở, cần GPU từ 24 GB. Trên 1.000 đoạn học thuật do người viết, kết quả do chính nhóm tác giả công bố là báo oan 21,9% đến 31,1% ở các ngưỡng mặc định, dù xếp hạng rất tốt (AUROC 0,99). Có thể dùng làm ý kiến thứ hai nếu hiệu chuẩn lại ngưỡng.
 
 ## Hiệu chuẩn lại cho đơn vị
-Nên làm trước khi dùng cho hội đồng: chạy `phan_tich.py` trên luận văn của chính trường, bảo vệ **trước 12/2022**. 20 đến 30 quyển đủ để xem mức nền và phát hiện lệch lớn, **không đủ** để nói tỷ lệ báo oan thấp: 0 trên 30 vẫn có cận trên khoảng 10%. Muốn dùng cho hội đồng thì cần từ 60 quyển (xem kế hoạch ở `bien-ban-tham-dinh.md`). Lấy tỷ lệ đoạn vượt ngưỡng vừa cao nhất làm mốc nền; nếu cao hơn 4% thì nâng các mốc trong `tong_hop()` của `phan_tich.py`. Lặp lại mỗi năm và khi có họ mô hình mới.
+Nên làm trước khi dùng cho hội đồng: chạy `phan_tich.py` trên luận văn của chính trường, bảo vệ **trước 12/2022**. 20 đến 30 quyển đủ để xem mức nền và phát hiện lệch lớn, **không đủ** để nói tỷ lệ báo oan thấp: 0 trên 30 vẫn có cận trên khoảng 10%. Muốn dùng cho hội đồng thì cần từ 60 quyển (xem kế hoạch ở `bien-ban-tham-dinh.md`). Lấy tỷ lệ đoạn vượt ngưỡng vừa cao nhất làm mốc nền; nếu cao thì nâng ngưỡng bằng `python3 scripts/hieu_chuan.py thu_muc/ --nganh "…" -o hieu_chuan.json` rồi chạy `phan_tich.py --hieu-chuan hieu_chuan.json`. Script từ chối khi dưới 20 quyển và không bao giờ hạ ngưỡng. Lặp lại mỗi năm và khi có họ mô hình mới.
 
 ## Nguồn
 1. Kobak D, González-Márquez R, Horvát EÁ, Lause J. Delving into LLM-assisted writing in biomedical publications through excess vocabulary. Sci Adv. 04/07/2025;11(27):eadt3813. PMID 40601754. https://doi.org/10.1126/sciadv.adt3813. Phương pháp từ dư thừa; ước tính ít nhất 13,5% tóm tắt y sinh năm 2024 có qua LLM.

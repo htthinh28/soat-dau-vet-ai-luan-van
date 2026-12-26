@@ -30,6 +30,11 @@ Trước khi viết bất cứ nhận định nào từ mức 1, đi hết bản
 | Khoảng tin cậy và p lệch sát biên | p lấy từ phép kiểm khác, hoặc làm tròn | Hỏi phép kiểm; chỉ mâu thuẫn rõ mới xin giải trình |
 | Bài trích đã bị rút | Bị rút sau khi luận văn viết xong | So ngày rút với ngày nộp |
 | Word, trình duyệt | Khoảng trắng không ngắt, BOM, gạch nối mềm | Không tính là dấu vết |
+| Đoạn trùng với bài cũ hoặc nguồn | Tên trường, câu mô tả thống kê, định nghĩa, hướng dẫn quốc gia ai cũng chép | Mở hai đoạn đặt cạnh nhau; xem có trích nguồn; công cụ đánh dấu "câu khuôn" nhưng không bắt hết |
+| Điểm gãy văn phong | 26 trên 38 luận văn người viết có ít nhất một điểm gãy, thường là chuyển từ lý thuyết sang mô tả | Không dùng làm dấu hiệu; chỉ để biết nên đọc ở đâu |
+| Trung bình không khớp cỡ mẫu (GRIM) | Điểm không phải số nguyên, thiếu số liệu, trung bình của trung bình | Chỉ đúng với thang đo số nguyên; hỏi N thật của phép đo |
+| Cỡ mẫu bảng lớn hơn cỡ mẫu chung | Đếm mắt, lượt khám, gộp hai đợt | Công cụ bỏ qua khi con số có trong lời văn; vẫn hỏi đơn vị đếm |
+| Chữ nằm ngoài khổ giấy trong PDF | Sơ đồ, hình bị cắt | Chỉ ghi "Cần xem", không tính mức |
 | Ký hiệu y khoa | α, β, µ, κ | Công cụ đã bỏ qua khi đứng ngoài từ Latinh |
 | Tên riêng Nga, Hy Lạp | Chữ Kirin, Hy Lạp thật | Xem ngữ cảnh |
 | Dấu sao chú thích, mức p | `**` trong bảng, tên tác giả | Công cụ đã lọc; vẫn mở xem |

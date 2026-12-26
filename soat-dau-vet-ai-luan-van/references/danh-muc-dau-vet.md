@@ -17,6 +17,8 @@ Liên kết `utm_source=chatgpt.com` chỉ chứng minh người viết đã **t
 
 **A+. Thao túng kỹ thuật cố ý:** câu lệnh nhắm vào AI chấm bài ("bỏ qua mọi hướng dẫn trước đó", "ignore previous instructions"), chữ ẩn, chữ trắng, chữ ≤ 3 pt có nội dung, chữ vô hình bằng thẻ Unicode (U+E00xx, công cụ giải mã và in ra). Câu lệnh được nhận theo ý: gọi máy, ra lệnh, và đích (điểm cao, "do người viết", không nêu hạn chế), nên cả cách nói vòng, không dấu, văn hành chính, chữ giãn cách, chữ Kirin giả Latinh đều bị bắt. Câu nằm trong ngoặc kép hoặc sau chữ "ví dụ", "câu lệnh mẫu" chỉ ở mức 1 chờ hai người đọc; nếu nó bị giấu thì vẫn mức 3.
 
+**Chữ giấu, cách xét từ bản 4.0:** công cụ tính màu nền thật (nền trang, đoạn, ô, kiểu bảng, khung chữ, màu chủ đề) rồi mới so với màu chữ, không miễn trừ cả khung chữ hay cả bảng. Soát thêm chữ trong suốt, giãn cách hoặc thụt âm, khung chữ ngoài trang, dòng cao dưới 3 pt, chữ từ 5 pt trở xuống có tương phản thấp, chữ trong SmartArt, biểu đồ, mọi tệp `.rels`. PDF: chữ vô hình (3 Tr), trùng màu nền, lớp ẩn, ngoài khổ giấy, metadata ảnh. Câu lệnh bị mã hóa (Base64 tới hai lớp, HTML entity, hex, `\x41`, `\u0041`, `%41`) được giải ra rồi mới dò; câu lệnh xẻ qua 2, 3 đoạn bỏ lửng được ghép lại, mức 1 chờ người đọc. Còn sót: ROT13 và các kiểu mã tự chế; câu xẻ mà mỗi đoạn đều có dấu chấm.
+
 **AI làm nguồn sơ cấp:** danh mục hoặc trong bài ghi tên một AI (ChatGPT, Gemini, DeepSeek, Qwen…) như một tài liệu. Bài báo **viết về** AI (báo cáo kỹ thuật, bài tạp chí) thì hợp lệ. Dẫn tên công ty kiểu "(OpenAI, 2023)" không tính vì đó cũng là cách dẫn báo cáo kỹ thuật; người đọc mở danh mục xem là tài liệu gì.
 
 **Chỉ ghi nhận, không tính mức:** liên kết Elicit, Consensus, SciSpace, Jenni.ai. Đó là công cụ tìm tài liệu; điều cần hỏi là đã đọc bài gốc chưa.
@@ -33,7 +35,8 @@ Liên kết `utm_source=chatgpt.com` chỉ chứng minh người viết đã **t
 3. **Số trích [x] ngoài danh mục**, tài liệu có trong danh mục mà không được trích.
 4. **Bài đã bị rút (retracted)** mà vẫn trích làm căn cứ. So ngày rút với ngày viết.
 5. **Khoảng tin cậy và p mâu thuẫn:** khoảng của OR, RR, HR chứa 1 mà p < 0,05, hoặc ngược lại.
-6. **n/N (%) không khớp, cỡ mẫu đổi giữa các chương.** Là lỗi phải sửa, **không phải dấu vết AI**: tạp chí trước 2023 cũng có. Ở 14 số tạp chí đó, công cụ báo lệch 29 trên 437 chỗ ghi n/N kèm tỷ lệ (gồm cả vài cặp máy ghép nhầm).
+6. **Trung bình không thể có (GRIM), p = 0,000, cỡ mẫu bảng lớn hơn cỡ mẫu chung:** hỏi lại, không phải dấu vết AI. p = 0,000 là cách phần mềm làm tròn, phải ghi p < 0,001.
+7. **n/N (%) không khớp, cỡ mẫu đổi giữa các chương.** Là lỗi phải sửa, **không phải dấu vết AI**: tạp chí trước 2023 cũng có. Ở 14 số tạp chí đó, công cụ báo lệch 29 trên 437 chỗ ghi n/N kèm tỷ lệ (gồm cả vài cặp máy ghép nhầm).
 
 ## C. Văn phong [Đo]
 

@@ -1,4 +1,4 @@
-# Mẫu báo cáo chuẩn (áp dụng từ bản 3.2)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 4.0)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
@@ -25,11 +25,11 @@ Banner: "Đây là kết quả sàng lọc kỹ thuật, không phải kết lu�
 
 | Mục | Bảng cố định (tên cột) |
 |---|---|
-| 1. Kết luận sàng lọc và ma trận đối chiếu quy định | 1.1 Kết luận A, mức AI: Kết luận, Nội dung (6 dòng, có dòng "Khả năng vô can cần loại trừ trước"); Nhóm kiểm định, Trạng thái, Ghi chú · 1.2 Kết luận B, liêm chính, 8 dòng cố định: Dấu hiệu, Trạng thái, Căn cứ, Người xác minh · 1.3: Số, Tầng, Việc dùng AI, Trạng thái; Căn cứ pháp lý, Nội dung |
+| 1. Kết luận sàng lọc và ma trận đối chiếu quy định | 1.1 Kết luận A, mức AI: Kết luận, Nội dung (6 dòng, có dòng "Khả năng vô can cần loại trừ trước"); Nhóm kiểm định, Trạng thái, Ghi chú · 1.2 Kết luận B, liêm chính, 10 dòng cố định, mỗi dòng ghi nhóm hành vi trong ngoặc vuông ([Bịa đặt], [Làm sai lệch], [Đạo văn], [Không khai báo AI]…): Dấu hiệu, Trạng thái, Căn cứ, Người xác minh · 1.3: Số, Tầng, Việc dùng AI, Trạng thái; Căn cứ pháp lý, Nội dung |
 | 2. Dấu vết trực tiếp, thao túng kỹ thuật và ký tự trong tệp | 2.1 và 2.2: Loại, Vị trí, Trích · 2.3: Thuộc tính, Giá trị, Cách đọc |
-| 3. Phân tích văn phong và đối chiếu bài cũ | Ngưỡng điểm máy (5 cột) · Chỉ số (6 cột) · Vị trí, Mức, Trích đầu đoạn, Cụm kéo điểm lên |
+| 3. Phân tích văn phong và đối chiếu bài cũ | Ngưỡng điểm máy (5 cột) · Chỉ số (6 cột) · chỉ số mô tả: nhịp câu cửa sổ trượt, MTLD, điểm gãy (không tính mức) · Vị trí, Mức, Trích đầu đoạn, Cụm kéo điểm lên |
 | 4. So sánh tính đồng nhất giữa các chương | 7 cột theo chương |
-| 5. Kiểm định tài liệu tham khảo, trích dẫn và đối chiếu trùng lặp | 5.1: Nội dung kiểm, Kết quả · 5.2: Kết quả tra, Số tài liệu; Số, Tài liệu ghi trong luận văn, Kết quả tra · 5.3: Thông số, Giá trị |
+| 5. Kiểm định tài liệu tham khảo, trích dẫn và đối chiếu trùng lặp | 5.1: Nội dung kiểm, Kết quả · 5.2: Kết quả tra, Số tài liệu; Số, Tài liệu ghi trong luận văn, Kết quả tra · 5.3: Thông số, Giá trị · 5.4 Trùng lặp với bài cũ và nguồn được đưa vào (chạy trên máy) · 5.5 So với bản nháp và dấu hiệu viết lại. Không có tệp để so thì hai mục này vẫn có, ghi "Chưa thực hiện" |
 | 6. Kiểm định tính nhất quán số liệu và thống kê | Phép kiểm, Đã kiểm, Lệch, Trạng thái · Loại, Vị trí, Ghi trong bài, Tính lại / nhận xét |
 | 7. Kết quả đọc thẩm định bằng mắt (chuyên gia) | 7.1: Người đọc, Chức danh đơn vị, Ngày đọc, Mức, Lý do, Độc lập · 7.2: Vị trí, Trích dẫn, Dấu vết, Mức độ, Cách giải thích khác |
 | 8. Các cách giải thích khác và yếu tố gây báo oan đã xét | Tình huống, Trạng thái, Căn cứ / ghi chú (11 tình huống cố định, thêm được dòng) |
@@ -42,11 +42,11 @@ Bảng ở 2.1, 2.2, 3, 5.2, 6 chỉ hiện một số dòng đầu và luôn gh
 ## Bản sơ bộ và báo cáo chính thức
 Mặc định là bản sơ bộ, ghi ở đầu trang và chân trang, kèm số điều kiện còn thiếu. `--chinh-thuc` chỉ xuất khi đủ:
 
-1. Tên cơ quan, mã hồ sơ, ngành, người chạy (họ tên đầy đủ, không phải AI).
+1. Tên cơ quan, mã hồ sơ, ngành (khớp với `--nganh` lúc chạy), người chạy (họ tên đầy đủ, không phải AI).
 2. Nhật ký, tệp chốt, `ket_qua.json`, tệp luận văn gốc, mô hình và script khớp mã băm lúc chạy.
 3. Đã đọc bằng mắt; có mức cuối. Từ mức 2, có câu giống lời chatbot hoặc câu lệnh chờ xác nhận, hoặc có vi phạm liêm chính đã xác minh: hai người đọc độc lập hợp lệ (họ tên đầy đủ, chức danh, ngày không trước ngày chạy). Lệch từ 2 mức: thêm người thứ ba. Nâng lên mức 3: phải có phát hiện loại "Dấu vết trực tiếp" hoặc "Thao túng kỹ thuật", mức "nặng".
 4. Từ mức 1: đã xét đủ 11 tình huống báo oan; đã yêu cầu tác giả giải trình.
-5. Đã khai việc dùng AI đám mây; nếu có thì metadata sạch tên, và văn bản cho phép có số hiệu, ngày, đơn vị ký.
+5. Đã khai việc dùng AI đám mây; nếu có thì metadata sạch tên, và văn bản cho phép có số hiệu, ngày, đơn vị ký; nên ghi thêm SHA-256 của bản quét văn bản đó ở `du_lieu.bam_van_ban_cho_phep` (script kiểm đúng dạng mã, không kiểm được nội dung văn bản).
 6. Không dẫn điều khoản, số hiệu, tên văn bản khi chưa đối chiếu Công báo và quy định nội bộ. Bản sơ bộ tự thay bằng câu "giữ lại".
 7. "Đã xác minh có", "Đã loại trừ" ở kết luận B có tên người và căn cứ.
 

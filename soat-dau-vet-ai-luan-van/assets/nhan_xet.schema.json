@@ -374,6 +374,11 @@
      "type": "string",
      "default": "Người chạy, người đọc độc lập, chủ tịch và thư ký hội đồng",
      "description": "Ai được mở ket_qua.json và báo cáo"
+    },
+    "bam_van_ban_cho_phep": {
+     "type": "string",
+     "default": "",
+     "description": "SHA-256 của tệp văn bản cho phép (sha256sum ten_tep), để sau này đối chiếu đúng văn bản đó"
     }
    }
   },
@@ -455,7 +460,9 @@
        5,
        6,
        7,
-       8
+       8,
+       9,
+       10
       ],
       "default": 1,
       "description": "Số dòng trong bảng 1.2"

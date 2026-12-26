@@ -1,5 +1,33 @@
 # Nhật ký thay đổi
 
+## 4.0 (26/12/2026): trùng lặp trên máy, pháp y tệp, khóa ngành, ký chuỗi giám sát
+Mô hình điểm máy và ngưỡng mặc định **không đổi**. Hai chỗ đổi cách chấm: chữ được chuẩn hóa trước khi chấm (ảnh hưởng đo được ghi ở `references/hieu-chuan-va-bang-chung.md`), và ngành ngoài y khoa bị khóa phần văn phong. Kết luận B từ 8 lên 10 dòng, báo cáo thêm mục 5.4, 5.5.
+
+| Tệp | Giới hạn ở 3.2 | Ở 4.0 |
+|---|---|---|
+| `trung_lap_cuc_bo.py` (mới) | Không tự đo trùng lặp, chỉ đọc báo cáo Turnitin/DoIT | So cụm 6 tiếng với bài cũ và nguồn được đưa vào; bắt cả đoạn chép rồi đổi rải rác; so bản nháp với bản cuối; nêu dấu hiệu viết lại khi đủ ba loại |
+| `phap_y.py` (mới) | Miễn trừ cả khung chữ, cả bảng có kiểu; không xem màu nền thật; PDF gần như không soát | Tính màu nền thật và tương phản; giãn cách, thụt âm, ngoài trang, trong suốt; SmartArt, biểu đồ, mọi `.rels`; PDF: 3 Tr, trùng nền, lớp ẩn, ngoài trang, metadata |
+| `dau_vet_truc_tiep.py` | Câu lệnh mã hóa hoặc xẻ đoạn thì lọt | Giải Base64 tới hai lớp, HTML entity, hex, `\x`, `\u`, `%`; ghép 2, 3 đoạn bỏ lửng |
+| `ten_ai.py`, `ten_ai_bo_sung.json` | Thêm AI mới phải sửa mã | Khai trong tệp JSON |
+| `van_phong.py` | "hoá" và "hóa", ký tự ẩn làm đổi điểm; chỉ có nhịp câu toàn chương | Chuẩn hóa NFKC, bỏ ký tự ẩn, thống nhất dấu; nhịp cửa sổ trượt, MTLD, điểm gãy (mô tả, không tính mức) |
+| `phan_tich.py`, `hieu_chuan.py` (mới) | Ngành khác chỉ có lời khuyên | `--nganh khac` khóa cứng phần văn phong; chỉ `--hieu-chuan` từ 20 quyển trở lên mới mở |
+| `tai_lieu_tham_khao.py` | Chỉ Crossref, PubMed; không so tập, số, trang, năm tương lai; đổi từ khóa trong tên bài vẫn khớp | Thêm OpenAlex; so tập, số, trang; năm tương lai; xét thứ tự và từ khóa; nhãn riêng cho tài liệu tiếng Việt |
+| `so_lieu.py` | Không có GRIM; không đọc bảng markdown, PDF | GRIM, p = 0,000, cỡ mẫu từng bảng, bảng markdown, `--bang-pdf` |
+| `giam_sat.py` | Người có quyền ghi thư mục dựng lại được nhật ký mà không lộ | Ký HMAC; phiếu biên nhận cất ngoài thư mục |
+| `kiem_soat.py`, `lap_bao_cao.py`, lược đồ | B không chia nhóm; chưa có mã băm văn bản cho phép | 10 dòng theo bốn nhóm hành vi; trường `bam_van_ban_cho_phep`; trình tự bảo đảm quyền của tác giả |
+| `tu_kiem_doi_khang.py` (mới) | Ca đối kháng nằm chung với ca nội bộ | Tách riêng, có số lần chạy đầu |
+
+**Làm khác yêu cầu, kèm lý do**
+- MinHash: không dùng. Số tệp so ít nên so tập cụm chính xác vừa đủ nhanh và không có sai số ước lượng.
+- Trùng lặp và viết lại không nâng mức A, chỉ vào B.
+- Điểm gãy không dùng làm dấu hiệu: 26 trên 38 luận văn người viết cũng có.
+- Chữ ngoài khổ giấy trong PDF chỉ ghi "Cần xem": luận văn thật có hình bị cắt.
+- "Bốn nhóm hành vi theo COPE/ICMJE/WAME": ba tổ chức này không đặt ra khung đó. Tài liệu ghi đúng nguồn (42 CFR Part 93 cho ba nhóm đầu).
+
+**Bộ đối kháng:** đợt 1 đạt 42/42; đợt 2 lần chạy đầu **13/24**, sau khi sửa 22/24. Con số đáng tin là 13/24.
+
+**Còn lại:** ROT13 và mã tự chế; câu lệnh xẻ đoạn có dấu chấm; chữ trong hình; trùng lặp chỉ thấy với tệp được đưa vào; viết lại kỹ mà không có bản nháp thì gần như không thấy; GRIM mới gặp 2 chỗ kiểm được trên luận văn thật; mọi quy tắc `.docx` chưa thử trên tệp Word thật; HMAC không phải chữ ký số cá nhân; chưa có người đối chiếu Công báo. **Chưa đạt thẩm định độc lập.**
+
 ## 3.2 (26/12/2026): sửa lỗi do người chấm ngoài nêu
 Mô hình, ngưỡng điểm máy và các mốc xếp mức văn phong **không đổi**. Mỗi yêu cầu sửa được chạy lại trên bản 3.1 trước; lỗi có thật thì tìm nguyên nhân chung, thêm ca phải bắt và ca không được bắt nhầm vào `tu_kiem.py`. Báo cáo chính thức lập bằng bản 3.1 trở về trước nên soát lại tên hai người đọc và lời văn.
 

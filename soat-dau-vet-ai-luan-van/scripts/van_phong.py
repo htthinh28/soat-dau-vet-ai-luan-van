@@ -1,12 +1,20 @@
 """Điểm máy + chỉ số văn phong + cụm từ. Thuần Python, chạy hoàn toàn trên máy, không gửi văn bản đi đâu."""
 import re, gzip, json, math, os, collections, statistics as st
 from doc_tai_lieu import tok, cau
+import random, unicodedata
 with gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'mo_hinh.json.gz'), 'rt', encoding='utf-8') as _f: _M = json.load(_f)
 _I = {g: i for i, g in enumerate(_M['vocab'])}
 NGUONG = _M['nguong']
 
+_AN = re.compile('[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\U000e0000-\U000e007f]')
+_CU = {'oá': 'óa', 'oà': 'òa', 'oả': 'ỏa', 'oã': 'õa', 'oạ': 'ọa', 'oé': 'óe', 'oè': 'òe', 'oẻ': 'ỏe', 'oẽ': 'õe', 'oẹ': 'ọe', 'uý': 'úy', 'uỳ': 'ùy', 'uỷ': 'ủy', 'uỹ': 'ũy', 'uỵ': 'ụy'}
+_CU.update({k.upper(): v.upper() for k, v in list(_CU.items())}); _RCU = re.compile(r'(?<![qQ])(' + '|'.join(_CU) + r')(?![^\W\d_])')
+def chuan_hoa(t):
+    """Đưa chữ về một dạng trước khi chấm: NFKC, bỏ ký tự vô hình, một kiểu đặt dấu (hóa, hòa, thủy). Chữ gốc vẫn giữ ở nơi khác để so thói quen gõ giữa các chương."""
+    return _RCU.sub(lambda m: _CU[m[1]], unicodedata.normalize('NFKC', _AN.sub('', unicodedata.normalize('NFC', t))))
+
 def _ng(t):
-    o = []
+    o = []; t = chuan_hoa(t)
     for c in re.split(r"[.,;:!?()\[\]\n\"“”]+", t.lower()):
         w = re.findall(r"[^\W\d_]+", c)
         for n in (1, 2, 3): o += [' '.join(w[i:i + n]) for i in range(len(w) - n + 1)]
@@ -59,6 +67,50 @@ def chi_so(t):
          'so_lieu_1000': round(len(re.findall(r'\d+(?:[.,]\d+)?', t)) / n * 1000, 1)}
     o['cau_truc'] = {k: round(len(re.findall(r, t)) / n * 1000, 2) for k, r, *_ in CAU_TRUC}
     return o
+
+# ---- chỉ số không dựa vào từ điển: chỉ mô tả, KHÔNG tính vào mức, vì chưa có mốc phân biệt được đo trên văn AI tiếng Việt đời mới
+def mtld(t, nguong=.72):
+    """Đa dạng từ vựng MTLD (McCarthy, Jarvis 2010), tính theo tiếng, trung bình xuôi và ngược. Dưới 100 tiếng thì không tính."""
+    w = tok(chuan_hoa(t))
+    if len(w) < 100: return None
+    def mot(v):
+        s = 0.; loai = set(); n = 0
+        for x in v:
+            loai.add(x); n += 1
+            if len(loai) / n <= nguong: s += 1; loai = set(); n = 0
+        if n: s += (1 - len(loai) / n) / (1 - nguong)
+        return len(v) / s if s else float(len(v))
+    return round((mot(w) + mot(w[::-1])) / 2, 1)
+def nhip_cuc_bo(vx, n=10):
+    """CV độ dài câu trên cửa sổ trượt n câu trong từng chương: trung vị, thấp nhất, tỷ lệ cửa sổ có CV < 0,30."""
+    ch = collections.OrderedDict(); o = []
+    for x in vx: ch.setdefault(x['chuong'], []).extend(len(tok(s)) for s in cau(x['t']))
+    for c, v in ch.items(): o += [(c, st.stdev(v[i:i + n]) / st.mean(v[i:i + n])) for i in range(len(v) - n + 1)]
+    if not o: return dict(so_cua_so=0, trung_vi=None, thap_nhat=None, ty_le_deu=None, o_dau=None)
+    m = min(o, key=lambda z: z[1]); return dict(so_cua_so=len(o), trung_vi=round(st.median(z for _, z in o), 2), thap_nhat=round(m[1], 2), ty_le_deu=round(100 * sum(z < .30 for _, z in o) / len(o), 1), o_dau=m[0])
+def diem_gay(ds, lan=400, it=6, p_max=.001, lech_min=1.0):
+    """Chỗ dãy điểm máy đổi mặt bằng: chia đôi tại nơi lệch nhất, kiểm bằng hoán vị, rồi chia tiếp. ds: danh sách đoạn đo theo thứ tự. Gợi ý ghép nguồn, không nói nguồn nào.
+    Luận văn người viết cũng hay có điểm gãy (đo ở hieu-chuan-va-bang-chung.md); dang_xem chỉ bật khi một bên có mặt bằng cao hơn mọi quyển người viết đã đo."""
+    rd = random.Random(7); o = []
+    def lech(v):
+        n = len(v); T = sum(v); a = 0; m = (0, 0); 
+        for i in range(1, n):
+            a += v[i - 1]
+            if i >= it and n - i >= it:
+                z = abs(a / i - (T - a) / (n - i)) * math.sqrt(i * (n - i) / n)
+                if z > m[0]: m = (z, i)
+        return m
+    def chia(a, b):
+        v = [ds[i]['diem'] for i in range(a, b)]
+        if len(v) < 2 * it: return
+        z, i = lech(v)
+        if not i or abs(st.mean(v[:i]) - st.mean(v[i:])) < lech_min: return
+        w = v[:]; hon = 0
+        for _ in range(lan):
+            rd.shuffle(w); hon += lech(w)[0] >= z
+            if hon > max(1, p_max * lan): return
+        o.append(dict(truoc=ds[a + i - 1]['so'], sau=ds[a + i]['so'], chuong=(ds[a + i - 1]['chuong'], ds[a + i]['chuong']), tb_truoc=round(st.mean(v[:i]), 2), tb_sau=round(st.mean(v[i:]), 2), dang_xem=max(st.mean(v[:i]), st.mean(v[i:])) > -2)); chia(a, a + i); chia(a + i, b)
+    chia(0, len(ds)); return sorted(o, key=lambda z: z['sau'])
 
 def tim_cum(vx):
     o = []

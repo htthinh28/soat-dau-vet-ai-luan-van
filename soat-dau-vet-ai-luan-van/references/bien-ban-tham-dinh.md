@@ -1,6 +1,6 @@
 # Kiểm thử và thẩm định
 
-**Trạng thái (cập nhật ở bản 3.2, 26/12/2026): đã qua kiểm thử tự động, CHƯA đạt thẩm định độc lập.** Người chấm ngoài đã tìm ra nhiều lỗi ở bản 3.1, trong đó có lỗi nặng ở cổng hai người đọc và bộ lọc câu kết tội; bản 3.2 sửa các lỗi đó (xem `CHANGELOG.md`) và chưa được chấm lại. Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
+**Trạng thái (cập nhật ở bản 4.0, 26/12/2026): đã qua kiểm thử tự động, CHƯA đạt thẩm định độc lập.** Người chấm ngoài đã tìm ra nhiều lỗi ở bản 3.1; bản 3.2 sửa các lỗi đó, bản 4.0 thêm nhiều quy tắc mới (xem `CHANGELOG.md`). Cả hai chưa được chấm lại, và **chưa bản nào được thử trên luận văn `.docx` thật có nhãn, do hội đồng bên ngoài kiểm**. Dùng được để sàng lọc và chỉ chỗ cần hỏi. Không dùng làm căn cứ duy nhất để kết luận về một người.
 
 Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Claude) tự chấm. Bảng đó đã bỏ: tự chấm không phải bằng chứng. Dưới đây chỉ giữ số đo lặp lại được và lỗi đã tìm ra.
 
@@ -17,6 +17,16 @@ Bản 1.1 và 1.2 có bảng điểm 5 vòng do chính người dựng skill (Cl
 | Tệp xấu | PDF mất nguyên âm, mã "ƣ" | |
 | Cổng chính thức | Thiếu người đọc, trùng tên, AI đứng tên, ngày tương lai, dẫn điều khoản lén, sửa JSON, xóa dòng nhật ký, câu "do AI viết" | Hồ sơ đủ điều kiện; câu phủ định "không chứng minh bài do AI viết" |
 | Mẫu báo cáo | Hai ca mức 0 và mức 3 ra cùng đề mục, số bảng, tên cột, độ rộng cột | |
+
+## Bộ đối kháng tách riêng (bản 4.0)
+`python3 scripts/tu_kiem_doi_khang.py`. Tách khỏi `tu_kiem.py` để không chỉnh mẫu câu cho vừa ca kiểm.
+
+| Đợt | Cách làm | Lần chạy đầu | Hiện nay |
+|---|---|---|---|
+| 1 (42 ca) | Viết và khóa mã băm **trước** khi viết mã 4.0 | Người viết mã đã biết ca nên không có giá trị đo | 42/42 |
+| 2 (24 ca khó hơn) | Viết sau khi xong mã, chạy một lần rồi mới sửa | **13/24** | 22/24 |
+
+**Con số đáng tin là 13/24**, không phải 22/24: sau khi sửa theo ca thì đợt 2 cũng hết độc lập. Cả hai đợt do cùng một AI viết với phần mã, nên không thay được người chấm ngoài. Hai ca còn rớt: câu lệnh mã hóa ROT13; câu lệnh xẻ nhiều đoạn mà đoạn nào cũng có dấu chấm.
 
 ## Kế hoạch thẩm định độc lập
 | Bước | Nội dung | Ai làm | Tiêu chí dừng |

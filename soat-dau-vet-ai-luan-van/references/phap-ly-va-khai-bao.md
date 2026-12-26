@@ -64,6 +64,30 @@ Hai quy chế cũ ban hành trước ChatGPT; các điều ở bảng trên khô
 
 Đây là chuẩn cho **bài báo**. Với luận văn chỉ dùng để tham khảo, trừ khi trường dẫn chiếu.
 
+## Kết luận B theo bốn nhóm hành vi
+Khung của skill để báo cáo dễ đọc, **không phải phân loại của một văn bản duy nhất**. Ba nhóm đầu theo định nghĩa sai phạm nghiên cứu của Hoa Kỳ (42 CFR Part 93: fabrication, falsification, plagiarism). Nhóm thứ tư dựa trên yêu cầu khai báo của ICMJE, COPE, WAME và điểm đ khoản 2 Điều 10 TT 49/2026. ICMJE, COPE, WAME không tự đặt ra bốn nhóm này.
+
+| Nhóm | Dòng kết luận B | Công cụ chỉ ra được | Người phải làm trước khi ghi "Đã xác minh có" |
+|---|---|---|---|
+| Bịa đặt (Fabrication) | Tài liệu, dữ liệu, kết quả không có thật | Tài liệu không tìm thấy, năm ở tương lai | Tra tay lần hai, xin toàn văn, xin số liệu gốc |
+| Làm sai lệch (Falsification) | Số liệu, trích dẫn bị sửa khác nguồn | n/N, GRIM, khoảng tin cậy và p, tập, trang | Chạy lại trên dữ liệu gốc; mở bài gốc |
+| Đạo văn, tự đạo văn, viết lại bằng AI (Plagiarism) | Trùng nguồn, trùng bài cũ, viết lại không ghi nguồn | Mục 5.3, 5.4, 5.5 | Đặt hai đoạn cạnh nhau; xem quy định của trường về dùng lại bài của chính mình |
+| Không khai báo dùng AI (Undisclosed AI use) | Có dấu vết công cụ AI mà không khai báo | Dấu vết trực tiếp ở kết luận A | Kiểm quy định có yêu cầu khai báo không; hỏi tác giả |
+
+Tự đạo văn: nhiều nơi xử lý khác đạo văn, và dùng lại bài đã đăng của chính đề tài thường được phép nếu ghi rõ. Theo quy định của trường.
+
+Lỗi vô ý, khác biệt quan điểm khoa học không phải vi phạm. Công cụ không phân biệt được cố ý với vô ý.
+
+## Trình tự bảo đảm quyền của tác giả
+Khuyến nghị của skill; trường có quy trình riêng thì theo trường.
+
+1. **Báo cho tác giả** bằng văn bản: phát hiện nào, ở đâu, bằng chứng gì. Giao cả báo cáo, không chỉ kết luận.
+2. **Cho thời gian giải trình** và nộp bản nháp, số liệu gốc, nhật ký câu lệnh. Chép nguyên văn lời giải trình vào mục 9.1.
+3. **Người xét không có xung đột lợi ích:** không là người hướng dẫn, không là người tố cáo.
+4. **Giữ kín** tới khi có kết luận; chỉ người có trách nhiệm được xem.
+5. **Kết luận bằng văn bản, nêu lý do,** kể cả khi không có vi phạm. Có lời giải thích hợp lý chưa bị bác bỏ thì không kết luận vi phạm.
+6. **Quyền khiếu nại:** ghi rõ nơi nhận, thời hạn. Giữ hồ sơ tới khi khiếu nại xong.
+
 ## Ma trận 3 tầng sử dụng AI (Đỏ, Vàng, Xanh)
 **Khung tham khảo do skill đề xuất, không phải quy định pháp luật.** Không văn bản nào ở trên chia ba tầng như vậy. Trường có quy định riêng thì theo quy định đó và sửa trạng thái bằng trường `ma_tran_ai`.
 
@@ -93,7 +117,7 @@ Ghi chú tra cứu, **chưa có người đối chiếu bản Công báo**. Khô
 
 1. **Mặc định cục bộ.** Script chạy trên máy của đơn vị.
 2. **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành**, trừ khi đủ cả hai: ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp), và có văn bản cho phép ghi số, ngày, người ký, tên công cụ, phạm vi.
-3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed khi dùng `--tra-mang`. Script dừng danh mục ở đề mục mới đầu tiên, chỉ gửi dòng có năm, DOI hoặc PMID, và giữ lại dòng có dấu hiệu thông tin người bệnh. Đo trên 38 luận văn: giữ lại 58 trên 3.868 dòng, phần lớn là dòng vỡ do PDF. Các dòng gửi đi vẫn cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
+3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed, OpenAlex khi dùng `--tra-mang`. Script dừng danh mục ở đề mục mới đầu tiên, chỉ gửi dòng có năm, DOI hoặc PMID, và giữ lại dòng có dấu hiệu thông tin người bệnh. Đo trên 38 luận văn: giữ lại 58 trên 3.868 dòng, phần lớn là dòng vỡ do PDF. Các dòng gửi đi vẫn cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
 4. **Lưu giữ.** `ket_qua.json`, `nhan_xet.json` và báo cáo sơ bộ lưu tối đa 90 ngày kể từ lúc chạy (`--luu-ngay` đổi được), rồi xóa. Đang khiếu nại, tố cáo thì giữ tới khi có kết luận cuối. `nhat_ky.jsonl` và báo cáo chính thức lưu theo thời hạn hồ sơ bảo vệ của cơ sở. Kiểm tệp quá hạn: `python3 scripts/giam_sat.py --het-han thu_muc` (chỉ liệt kê, người có trách nhiệm tự xóa).
 5. **Quyền truy cập.** Người chạy, hai người đọc độc lập, chủ tịch và thư ký hội đồng. Tác giả được xem báo cáo về bài của mình để giải trình. Không gửi qua nhóm chat. Trên Linux, macOS script tự đặt tệp chỉ chủ sở hữu đọc được; **trên Windows phải tự đặt quyền thư mục**.
 

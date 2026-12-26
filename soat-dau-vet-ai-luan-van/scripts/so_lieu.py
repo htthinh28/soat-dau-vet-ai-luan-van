@@ -85,3 +85,56 @@ def co_mau_khai(d):
         if x['chuong'] in ('BỎ', 'TLTK', 'Tổng quan'): continue
         for m in re.finditer(r'(?:cỡ mẫu|mẫu nghiên cứu|nghiên cứu (?:được thực hiện |thực hiện |tiến hành )?(?:trên|ở|gồm))\s*(?:cuối cùng |cần thiết |tối thiểu |thu được )?(?:là|gồm|có|=|:|n\s*=)?\s*(\d{2,5})(?!\d|[.,/]\d|\s*%| tháng| năm| ngày| tuổi)', x['t'], re.I): c.setdefault(int(m[1]), []).append(f"đoạn {x['i']} ({x['chuong']})")
     return {str(k): v[:5] for k, v in c.items()}
+
+# ---- bản 4.0
+_NGUYEN = r'(?:tuổi|điểm|lần|ngày|năm tuổi|số con|bữa)'
+def grim(d):
+    """GRIM (Brown, Heathers 2017): trung bình của N số nguyên phải là k/N. Chỉ áp khi đại lượng đếm bằng số nguyên và N nhỏ hơn 10^(số lẻ), nếu không phép kiểm luôn đạt.
+    Lệch chưa phải là sai: tuổi tính theo tháng, điểm lấy trung bình nhiều mục, thiếu dữ liệu đều cho kết quả như vậy."""
+    o = []; kiem = 0
+    for x in d['doan']:
+        if x['chuong'] in ('BỎ', 'TLTK', 'Tổng quan'): continue
+        for c in re.split(r'(?<=[.;!?])\s+(?=[A-ZĐÀ-Ỹ])', x['t']):
+            n = [int(z) for z in re.findall(r'(?<![\w])[nN]\s*=\s*(\d{1,4})(?![\d.,]\d)', c)]
+            if len(set(n)) != 1 or n[0] < 5: continue
+            for m in re.finditer(r'(tuổi|điểm|số (?:lần|ngày|con))[^.;=\d]{0,30}trung bình[^.;\d]{0,20}?(\d{1,3}[.,](\d{1,2}))(?!\d)|trung bình[^.;\d]{0,20}?(\d{1,3}[.,](\d{1,2}))(?:\s*±\s*\d+(?:[.,]\d+)?)?\s*' + _NGUYEN, c, re.I):
+                v, le = (m[2], m[3]) if m[2] else (m[4], m[5]); N = n[0]; dec = len(le)
+                if N >= 10 ** dec: continue
+                kiem += 1; g = so(v)
+                if not any(abs(round(k / N + e, dec) - g) < 10 ** -dec / 2 for k in (math.floor(g * N), math.ceil(g * N)) for e in (1e-9, -1e-9)): o.append(dict(vi_tri=f"đoạn {x['i']} ({x['chuong']})", trich=m[0], N=N, gan_nhat=[round(math.floor(g * N) / N, dec), round(math.ceil(g * N) / N, dec)]))
+    khop = lambda g, N, dec: any(abs(round(k / N + e, dec) - g) < 10 ** -dec / 2 for k in (math.floor(g * N), math.ceil(g * N)) for e in (1e-9, -1e-9))
+    for i, b in enumerate(d['bang'], 1):  # bảng có cột n và cột trung bình của đại lượng đếm nguyên
+        if len(b) < 2: continue
+        cn = next((c for c, h in enumerate(b[0]) if re.fullmatch(r'\s*(?:n|N|số (?:người|lượng|ca|NB|BN))\s*', h)), None); ct = [c for c, h in enumerate(b[0]) if re.search(r'trung bình', h, re.I) and re.search(r'tuổi|điểm|số (?:lần|ngày|con)', h, re.I)]
+        for h in b[1:]:
+            if cn is None or cn >= len(h) or not re.fullmatch(r'\s*\d{1,4}\s*', h[cn]) or int(h[cn]) < 5: continue
+            for c in ct:
+                m = re.match(r'\s*(\d{1,3}[.,](\d{1,2}))(?!\d)', h[c]) if c < len(h) else None
+                if not m or int(h[cn]) >= 10 ** len(m[2]): continue
+                kiem += 1; N = int(h[cn]); g = so(m[1]); dec = len(m[2])
+                if not khop(g, N, dec): o.append(dict(vi_tri=f'bảng {i}', trich=f'{b[0][c]}: {h[c].strip()}', N=N, gan_nhat=[round(math.floor(g * N) / N, dec), round(math.ceil(g * N) / N, dec)]))
+    return dict(da_kiem=kiem, lech=o)
+def p_khong(d):
+    """p = 0,000: phần mềm làm tròn, phải ghi p < 0,001. Lỗi trình bày, không phải dấu hiệu vi phạm."""
+    nguon = [(f"đoạn {x['i']} ({x['chuong']})", x['t']) for x in d['doan'] if x['chuong'] not in ('BỎ', 'TLTK')] + [(f'bảng {i}', ' | '.join(c for h in b for c in h)) for i, b in enumerate(d['bang'], 1)]
+    return [dict(vi_tri=a, trich=m[0]) for a, t in nguon for m in re.finditer(r'\bp\s*(?:-?value\s*)?=\s*0?[.,]0{3,}(?!\d)', t, re.I)]
+def co_mau_bang(d):
+    """N ghi ở đầu bảng so với cỡ mẫu lớn nhất nêu bằng lời. Nhỏ hơn là phân tích dưới nhóm, hợp lệ; lớn hơn thì phải hỏi (có thể đếm theo mắt, theo lượt khám)."""
+    k = [int(z) for z in co_mau_khai(d)]; o = []; kiem = 0
+    for i, b in enumerate(d['bang'], 1):
+        v = [int(m) for h in b[:2] for c in h for m in re.findall(r'(?<!\w)[Nn]\s*=\s*(\d{2,5})(?!\d)', c)]
+        if not v or not k: continue
+        kiem += 1
+        noi = ' '.join(x['t'] for x in d['doan'] if x['chuong'] not in ('TLTK', 'BỎ'))  # số này đã được nói tới trong lời (240 mắt, tổng 710 người ở hai đợt) thì không báo
+        if max(v) > max(k) and not re.search(r'(?<![\d.,])' + str(max(v)) + r'(?![\d]|[.,]\d)', noi): o.append(dict(bang=i, N_bang=max(v), N_chung=max(k)))
+    return dict(da_kiem=kiem, lech=o)
+def bang_markdown(t):
+    """Bảng dạng | a | b | trong tệp .md, .txt."""
+    o = []; b = []
+    for l in t.split('\n') + ['']:
+        if re.match(r'\s*\|.*\|\s*$', l):
+            if not re.fullmatch(r'[\s|:-]+', l): b.append([re.sub(r'\*\*', '', c).strip() for c in l.strip().strip('|').split('|')])
+        elif b:
+            if len(b) >= 2: o.append(b)
+            b = []
+    return o

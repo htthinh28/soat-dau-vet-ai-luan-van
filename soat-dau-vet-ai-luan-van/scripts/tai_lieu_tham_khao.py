@@ -1,4 +1,4 @@
-"""Nhóm B: đối chiếu [x] trong bài với danh mục; tra DOI/PMID/tên bài qua Crossref và PubMed (chỉ gửi dòng tham khảo, không gửi nội dung luận văn)."""
+"""Nhóm B: đối chiếu [x] trong bài với danh mục; tra DOI/PMID/tên bài qua Crossref, PubMed, dự phòng OpenAlex (chỉ gửi dòng tham khảo, không gửi nội dung luận văn)."""
 import giam_sat as GS
 import os, re, json, time, urllib.request, urllib.parse, urllib.error, difflib, unicodedata
 def tach(tl):
@@ -48,7 +48,7 @@ def trich_ngoac(d, toi_da):
                 v += [(n, x['i']) for n in (range(z[0], z[1] + 1) if len(z) == 2 and z[0] < z[1] < z[0] + 40 else z) if 0 < n <= toi_da]
     return v
 def doi_chieu(d):
-    ds = tach(d['tltk']); so = [n for n, _ in ds]; tr = trich(d, frozenset(so))
+    ds = tach(d['tltk']); so = [n for n, _ in ds]; tr = trich(d, frozenset(so)); tl = [n for n, t in ds if nam_tuong_lai(t)]
     if ds and len({n for n, _ in tr}) < .35 * len(ds):
         tn = trich_ngoac(d, max(so))
         if len({n for n, _ in tn}) > max(.5 * len(ds), len({n for n, _ in tr})): tr = tn
@@ -62,12 +62,12 @@ def doi_chieu(d):
     tn = [m for x in d['doan'] if x['chuong'] not in ('TLTK', 'BỎ') for m in re.findall(r'([A-ZĐÀ-Ỹ][^\W\d_]+)[^()\d;]{0,40}?,?\s*\(?((?:19|20)\d\d)[a-d]?\s*[;)]', x['t'])]
     if tn and not tr:
         ho = {(h.lower(), y) for h, y in tn}; bo = [n for n, t in ds if not any(h in t.lower() and y in t for h, y in ho)]
-        return dict(kieu='tác giả - năm', so_tai_lieu=len(ds), so_lan_trich=len(tn), khong_co_trong_danh_muc=sorted({f'{h} {y}' for h, y in tn if ds and not any(h.lower() in t.lower() and y in t for _, t in ds)}),
+        return dict(kieu='tác giả - năm', nam_tuong_lai=tl, so_tai_lieu=len(ds), so_lan_trich=len(tn), khong_co_trong_danh_muc=sorted({f'{h} {y}' for h, y in tn if ds and not any(h.lower() in t.lower() and y in t for _, t in ds)}),
                     khong_duoc_trich=[], can_xem_co_the_chua_trich=bo, trung=[v for v in chuan.values() if len(v) > 1], theo_thu_tu_xuat_hien=None)
     if ds and len(co - set(so)) >= 10 and len(co - set(so)) > .2 * len(co):  # phần lớn là do lớp chữ PDF tách số khỏi mục, không phải lỗi của tác giả
-        return dict(kieu='số', so_tai_lieu=len(ds), so_lan_trich=len(tr), khong_co_trong_danh_muc=[], khong_duoc_trich=[], trung=[], theo_thu_tu_xuat_hien=None,
+        return dict(kieu='số', nam_tuong_lai=tl, so_tai_lieu=len(ds), so_lan_trich=len(tr), khong_co_trong_danh_muc=[], khong_duoc_trich=[], trung=[], theo_thu_tu_xuat_hien=None,
                     canh_bao=f'Không ghép được danh mục với số trích ({len(co - set(so))}/{len(co)} số không khớp): tệp có thể tách số thứ tự khỏi tài liệu hoặc danh mục bị thiếu. Đối chiếu tay hoặc dùng tệp .docx.')
-    return dict(kieu='số', so_tai_lieu=len(ds), so_lan_trich=len(tr), khong_co_trong_danh_muc=sorted(co - set(so)) if so else [], khong_duoc_trich=sorted(set(so) - co) if tr else [],
+    return dict(kieu='số', nam_tuong_lai=tl, so_tai_lieu=len(ds), so_lan_trich=len(tr), khong_co_trong_danh_muc=sorted(co - set(so)) if so else [], khong_duoc_trich=sorted(set(so) - co) if tr else [],
                 trung=[v for v in chuan.values() if len(v) > 1], theo_thu_tu_xuat_hien=dau == sorted(dau) if dau else None)
 THU = os.environ.get('CROSSREF_MAILTO', '')  # địa chỉ thư khai với Crossref (polite pool); đặt bằng --email hoặc biến môi trường
 def _j(u, lan=5):
@@ -91,16 +91,29 @@ def _manh(dong):
     x = re.sub(r'https?://\S+|doi:\S+|10\.\d{4,9}/\S+', ' ', dong)
     return [z for z in re.split(r'\.\s+|\?\s+|\(\d{4}\)[,.]?\s*', x) if not re.search(r'\d{4}\s*[;:]', z)]
 def ten_bai(dong): return max(_manh(dong), key=lambda z: len([w for w in kg(z).split() if len(w) > 3]), default='')
+_tu = lambda s: [w for w in kg(s).split() if w not in _BO]
+def _thu_tu(ten, dong):
+    """Phần từ của tên bài xuất hiện trong dòng theo ĐÚNG THỨ TỰ (0 đến 1). Tên ghép từ các từ thật nhưng xáo trộn thì thấp."""
+    a, b = _tu(ten), _tu(dong)
+    return sum(m.size for m in difflib.SequenceMatcher(None, a, b, False).get_matching_blocks()) / max(1, len(a))
+def _doi_tu(ten, dong):
+    """Có từ khóa bị thay bằng từ khác nghĩa ở giữa tên bài không ("metformin" thành "insulin", "type 1" thành "type 2"). Lỗi gõ, khác chính tả Anh - Mỹ không tính."""
+    a, b = _tu(ten), _tu(dong); op = difflib.SequenceMatcher(None, a, b, False).get_opcodes()
+    for k, (loai, i, i2, j, j2) in enumerate(op):
+        if loai != 'replace' or i2 - i != j2 - j or i2 - i > 2 or k == len(op) - 1 or (k == 0 and j > 0): continue
+        for x, y in zip(a[i:i2], b[j:j2]):
+            if x.isdigit() and y.isdigit() or len(x) > 3 and len(y) > 3 and not (x.isdigit() or y.isdigit()) and difflib.SequenceMatcher(None, x, y).ratio() < .7: return True
+    return False
 def _la_bai(ten, tac_gia, dong):
-    """Tên tìm được có phải bài trong dòng không: khớp xuôi, hoặc khớp ngược (tên ghi thiếu, bị cắt) kèm đúng họ tác giả."""
-    if len(kg(ten).split()) < 4: return False
-    if _giong(ten, dong) >= .85: return True
+    """Tên tìm được có phải bài trong dòng không: khớp xuôi, hoặc khớp ngược (tên ghi thiếu, bị cắt) kèm đúng họ tác giả. Cả hai đều xét thứ tự từ và từ khóa bị thay."""
+    if len(kg(ten).split()) < 4 or _doi_tu(ten, dong): return False
+    if _giong(ten, dong) >= .85 and _thu_tu(ten, dong) >= .7: return True
     ho = [h for h in (kg(x).strip() for x in tac_gia) if len(h) > 1]
     if not any(h.split()[-1] in kg(dong).split() for h in ho): return False
     dau = kg(ten); c = set(dau.split())
     for m in _manh(dong):
         t = [w for w in kg(m).split() if w not in _BO]
-        if len(t) >= 4 and sum(w in c or (len(w) > 2 and w == t[-1] and (' ' + w) in dau) for w in t) / len(t) >= .85: return True
+        if len(t) >= 4 and sum(w in c or (len(w) > 2 and w == t[-1] and (' ' + w) in dau) for w in t) / len(t) >= .85 and _thu_tu(m, ten) >= .7: return True
     return False
 def _pubmed(dong):
     t0 = [w for w in kg(ten_bai(dong)).split() if len(w) > 3 and w not in _BO]
@@ -120,7 +133,7 @@ def _pubmed_tim(t, dong):
     if not j: return None, False
     for i in ids:
         z = j['result'].get(i, {}); tg = [a['name'].rsplit(' ', 1)[0] for a in z.get('authors', [])]
-        if _la_bai(z.get('title', ''), tg, dong): return dict(ten=z['title'], nam=z.get('pubdate', '')[:4], ho=tg[0] if tg else '', ma='PMID ' + i, rut=_rut_pm(z)), True
+        if _la_bai(z.get('title', ''), tg, dong): return dict(ten=z['title'], nam=z.get('pubdate', '')[:4], ho=tg[0] if tg else '', ma='PMID ' + i, rut=_rut_pm(z), tap=_tap_pm(z)), True
     return None, True
 _VN = 'ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹàáãèéìíĩòóõùúũý'
 def la_tieng_viet(dong):
@@ -136,14 +149,31 @@ def _rut_cr(z):
         if u.get('type') in ('retraction', 'removal', 'withdrawal'): return f"đã bị rút ({'.'.join(map(str, (u.get('updated', {}).get('date-parts') or [['?']])[0][:1]))})"
     return 'đã bị rút' if re.match(r'\s*(?:RETRACTED|WITHDRAWN)\b', (z.get('title') or [''])[0], re.I) else ''
 _rut_pm = lambda z: 'đã bị rút' if 'Retracted Publication' in (z.get('pubtype') or []) else ''
-def _lech(nam, ho, dong):
-    """Lệch chi tiết khi tên bài đã khớp: năm lệch quá 1, tác giả đầu không có trong dòng."""
+_tap_cr = lambda z: (z.get('volume'), z.get('issue'), z.get('page') or z.get('article-number'))
+_tap_pm = lambda z: (z.get('volume'), z.get('issue'), z.get('pages'))
+def tap_so_trang(dong):
+    """(tập, số, trang đầu) đọc từ "2020;29(3):1-9"; None ở phần không đọc chắc được."""
+    m = re.search(r'(?:19|20)\d\d[a-z]?\s*(?:[A-Z][a-z]{2}(?:\s*\d{1,2})?)?\s*[;,]\s*(?:vol\.?\s*)?(\d{1,4})\s*(?:\(\s*(?:no\.?\s*)?(\d{1,3})[^)]*\))?\s*[:,]\s*(?:pp?\.?\s*)?([eE]?\d{1,7})', dong)
+    return m.groups() if m else (None, None, None)
+def nam_tuong_lai(dong):
+    """Năm xuất bản ở tương lai. Từ tháng 10 cho phép năm kế tiếp, vì tạp chí đăng trước số đầu năm sau."""
+    t = time.localtime(); han = t.tm_year + (t.tm_mon >= 10); s = re.sub(r'https?://\S+|\b10\.\d{4,9}/\S+', ' ', dong)
+    v = [int(m[1] or m[2]) for m in re.finditer(r'\(\s*(20\d\d)[a-z]?\s*\)|(?<![:\d–-])(?:^|[.,;]\s*|\s)(20\d\d)[a-z]?(?=\s*[;.:,]|\s*$)(?!\s*[–-]\s*\d)', s)]
+    if any(1800 <= int(y) <= han for y in re.findall(r'(?<!\d)((?:1[89]|20)\d\d)(?!\d)', s)): return None  # đã có năm hợp lệ: số kia là số trang hoặc "tầm nhìn đến năm 2030"
+    return next((x for x in v if x > han), None)
+def _lech(nam, ho, dong, tap=()):
+    """Lệch chi tiết khi tên bài đã khớp: năm lệch quá 1, tác giả đầu không có trong dòng, tập, số, trang đầu khác."""
     o = []; h = kg(ho or '').split()
     if str(nam).isdigit() and re.search(r'(?:19|20)\d\d', dong) and not any(str(int(nam) + k) in dong for k in (-1, 0, 1)): o.append(f'năm thật {nam}')
     if h and not any(x in kg(dong).split() for x in h if len(x) > 1): o.append(f'tác giả đầu thật: {ho}')
+    c = lambda z: re.sub(r'\W', '', str(z or '')).lower().lstrip('0')
+    for ten, that, ghi in zip(('tập', 'số', 'trang đầu'), tap or (), tap_so_trang(dong)):
+        that = str(that or ''); that = re.split(r'[-–]', that)[0] if ten == 'trang đầu' else that
+        if ten == 'trang đầu' and len(c(ghi)) >= 5 and len(c(that)) < 5: continue  # mã bài điện tử, còn cơ sở dữ liệu ghi trang 1
+        if ghi and re.fullmatch(r'\s*[eE]?\d+\s*', that) and c(ghi) != c(that): o.append(f'{ten} thật: {that.strip()}, ghi {ghi}')
     return o
-def _xong(r, ten, nam, ho, rut, dong, ma='', goc='', theo_ten=False):
-    l = _lech(nam, ho, dong); r['ten_that'] = ten
+def _xong(r, ten, nam, ho, rut, dong, ma='', goc='', theo_ten=False, tap=()):
+    l = _lech(nam, ho, dong, tap); r['ten_that'] = ten
     if ma: r['ma_that'] = ma
     if rut: r['rut'] = rut
     r['kq'] = 'Có bài thật, sai chi tiết' if l or goc else 'Khớp (theo tên bài)' if theo_ten else 'Khớp'
@@ -152,6 +182,20 @@ def _xong(r, ten, nam, ho, rut, dong, ma='', goc='', theo_ten=False):
     return r
 _nam = lambda z: str((z.get('issued', {}).get('date-parts') or [[None]])[0][0])
 def _ho(z): a = (z.get('author') or [{}])[0]; return (a.get('family') or a.get('name') or '') + (' ' + a['given'].split()[0] if a.get('given') and any(c in _VN for c in a.get('family', '').lower()) else '')
+def _openalex(dong):
+    """Dự phòng khi Crossref và PubMed không thấy. -> (bài, tra được không). Có khóa miễn phí thì đặt OPENALEX_API_KEY để có hạn mức cao hơn."""
+    t = _tu(ten_bai(dong))
+    if len(t) < 3: return None, True
+    kh = os.environ.get('OPENALEX_API_KEY', '')
+    j, c = _j('https://api.openalex.org/works?per-page=5&select=display_name,publication_year,authorships,biblio,doi,is_retracted&filter=title.search:' + urllib.parse.quote(' '.join(t[:14])) + (f'&api_key={urllib.parse.quote(kh)}' if kh else '') + (f'&mailto={urllib.parse.quote(THU)}' if THU else ''), 2)
+    if not j: return None, False
+    for z in j.get('results') or []:
+        ten = z.get('display_name') or ''; tg = [(a.get('author') or {}).get('display_name') or '' for a in z.get('authorships') or []]
+        if not _la_bai(ten, tg + [x.split()[0] for x in tg if x.split()], dong): continue
+        dau = tg[0] if tg else ''; ho = dau.split()[-1] if dau.split() else ''; b = z.get('biblio') or {}
+        if kg(ho).strip() not in kg(dong).split(): ho = dau  # tên Việt để họ ở đầu: so cả tên
+        return dict(ten=ten, nam=z.get('publication_year'), ho=ho, ma='doi:' + z['doi'].split('doi.org/')[-1] if z.get('doi') else 'OpenAlex', rut='đã bị rút' if z.get('is_retracted') else '', tap=(b.get('volume'), b.get('issue'), b.get('first_page'))), True
+    return None, True
 def tra(n, dong):
     r = dict(so=n, dong=dong[:300]); m = re.search(r'10\.\d{4,9}/\S*[^\s.,;)\]]', dong)
     if m:
@@ -159,7 +203,7 @@ def tra(n, dong):
         if c == 404: r['kq'] = 'DOI không có trong Crossref'
         elif j:
             z = j['message']; t = (z.get('title') or [''])[0]; tg = [x.get('family', '') for x in z.get('author', [])]
-            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, _nam(z), _ho(z), _rut_cr(z), dong)
+            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, _nam(z), _ho(z), _rut_cr(z), dong, tap=_tap_cr(z))
             r['ten_that'] = t; r['kq'] = 'DOI trỏ tới bài khác'; return r
         else: r['kq'] = 'Lỗi mạng, chưa tra'; return r
     m = re.search(r'PMID:?\s*(\d{6,9})', dong, re.I)
@@ -167,19 +211,23 @@ def tra(n, dong):
         j, c = _j(f'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id={m[1]}'); time.sleep(.4)
         z = (j or {}).get('result', {}).get(m[1]) or {}; t = z.get('title', ''); tg = [x['name'].rsplit(' ', 1)[0] for x in z.get('authors', [])]
         if t:
-            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, z.get('pubdate', '')[:4], tg[0] if tg else '', _rut_pm(z), dong, goc=r.get('kq', ''))
+            if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, z.get('pubdate', '')[:4], tg[0] if tg else '', _rut_pm(z), dong, goc=r.get('kq', ''), tap=_tap_pm(z))
             r['ten_that'] = t; r['kq'] = 'PMID trỏ tới bài khác'; return r
-    if la_tieng_viet(dong) and not r.get('doi'): r['kq'] = 'Tài liệu tiếng Việt: tra tay'; return r
-    j, c = _j('https://api.crossref.org/works?rows=5&select=title,DOI,author,issued,updated-by&query.bibliographic=' + urllib.parse.quote(re.sub(r'https?://\S+|doi:\S+', '', dong)[:350]))
+    if la_tieng_viet(dong) and not r.get('doi'): r['kq'] = VN; return r
+    j, c = _j('https://api.crossref.org/works?rows=5&select=title,DOI,author,issued,updated-by,volume,issue,page,article-number&query.bibliographic=' + urllib.parse.quote(re.sub(r'https?://\S+|doi:\S+', '', dong)[:350]))
     tim = None
     for z in (j or {}).get('message', {}).get('items', []):
         t = (z.get('title') or [''])[0]; tg = [a.get('family', '') for a in z.get('author', [])]
-        if _la_bai(re.sub(r'^\s*(?:RETRACTED|WITHDRAWN)\W*(?:ARTICLE\W*)?', '', t, flags=re.I), tg, dong): tim = dict(ten=t, nam=_nam(z), ho=_ho(z), ma='doi:' + z['DOI'], rut=_rut_cr(z)); break
+        if _la_bai(re.sub(r'^\s*(?:RETRACTED|WITHDRAWN)\W*(?:ARTICLE\W*)?', '', t, flags=re.I), tg, dong): tim = dict(ten=t, nam=_nam(z), ho=_ho(z), ma='doi:' + z['DOI'], rut=_rut_cr(z), tap=_tap_cr(z)); break
     pm_ok = True
     if not tim: tim, pm_ok = _pubmed(dong)
-    if tim: return _xong(r, tim['ten'], tim['nam'], tim['ho'], tim.get('rut', ''), dong, tim['ma'], r.get('kq', ''), True)
+    oa_ok = True
+    if not tim: tim, oa_ok = _openalex(dong)
+    if tim: return _xong(r, tim['ten'], tim['nam'], tim['ho'], tim.get('rut', ''), dong, tim['ma'], r.get('kq', ''), True, tim.get('tap') or ())
     if not j or not pm_ok: r['kq'] = r.get('kq') or 'Lỗi mạng, chưa tra'; return r
-    r['kq'] = 'Không tìm thấy, cần tra tay'; return r
+    r['kq'] = 'Không tìm thấy, cần tra tay'
+    if not oa_ok: r['ghi_chu'] = 'chưa tra được OpenAlex (hết hạn mức hoặc lỗi mạng)'
+    return r
 _RIENG = re.compile(r'\b(?:ngày sinh|sinh ngày|sinh năm|năm sinh|cccd|cmnd|căn cước|hộ chiếu|số (?:hồ sơ|bệnh án|nhập viện|lưu trữ|bhyt|thẻ|điện thoại)|sđt|mã (?:bệnh nhân|người bệnh|hồ sơ|bn|y tế|bệnh án)|bn\s*\d+|(?:bệnh nhân|người bệnh)\s*(?:nam|nữ|tên)?\s*[:,]?\s*(?:nguyễn|trần|lê|phạm|huỳnh|hoàng|phan|vũ|võ|đặng|bùi|đỗ|hồ|ngô|dương|lý)\s+(?:văn|thị|\w\.)|bệnh nhân (?:nam|nữ),|họ (?:và )?tên|(?:địa chỉ|nghề nghiệp|dân tộc|giới|tuổi)\s*:|\d+\s*tuổi,?\s*(?:nam|nữ|vào|nhập)|(?:nam|nữ),?\s*\d+\s*tuổi|ngày (?:vào|ra|nhập) viện|(?:vào|nhập) viện (?:ngày|lúc|vì)|lý do vào viện|tiền sử|bệnh sử|khám lúc|date of birth|patient name|patient id|dob)\b|\b0\d{2}[ .]?\d{3}[ .]?\d{4}\b|(?<![\d./-])\d{9,12}(?![\d/-])', re.I)
 def khong_gui(dong):
     """'' nếu dòng được phép gửi tra; không thì lý do giữ lại. Chỉ dòng có dáng tài liệu tham khảo (năm, DOI, PMID) và không có dấu hiệu thông tin người bệnh mới rời máy."""
@@ -188,6 +236,7 @@ def khong_gui(dong):
     if not re.search(r'\b(?:19|20)\d\d[a-z]?\b|\b10\.\d{4,9}/\S+|PMID', dong) or len(re.findall(r'[^\W\d_]+', dong)) < 5: return 'không có dáng tài liệu tham khảo (thiếu năm, DOI hoặc PMID)'
     if len(dong) > 900: return 'dòng quá dài, có thể dính phần khác'
     return ''
+VN = 'Tài liệu tiếng Việt: chưa xác minh được qua cơ sở dữ liệu quốc tế, bắt buộc đối chiếu VJOL / trang tạp chí / thư viện'
 GIU_LAI = 'Không gửi lên mạng, tra tay'
 def tra_het(d, toi_da=300):
     """-> (kết quả, số tài liệu chưa tra vì vượt giới hạn)."""

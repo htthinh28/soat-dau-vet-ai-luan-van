@@ -2,8 +2,11 @@
 import datetime, re
 from nguoi_ten import loi_nguoi, cung_nguoi, ten_goc, sach, khong_dau
 from ten_ai import TEN
+from tai_lieu_tham_khao import VN
 TLTK = 'Tài liệu tham khảo không xác minh được'; AP = 'Thao túng kỹ thuật cố ý (nhóm A+)'
-B_TEN = ['Tài liệu tham khảo nghi không có thật', 'DOI hoặc PMID trỏ tới bài khác, không tồn tại', 'Nguồn không nói điều được gán', 'Trích bài đã bị rút (retracted)', 'Số trích không có trong danh mục', 'Số liệu, thống kê mâu thuẫn', 'Trùng lặp, đạo văn', 'Thao túng tệp để qua mặt việc kiểm tra']
+B_TEN = ['Tài liệu tham khảo nghi không có thật', 'DOI hoặc PMID trỏ tới bài khác, không tồn tại', 'Nguồn không nói điều được gán', 'Trích bài đã bị rút (retracted)', 'Số trích không có trong danh mục', 'Số liệu, thống kê mâu thuẫn', 'Trùng lặp, đạo văn, viết lại không dẫn nguồn', 'Thao túng tệp để qua mặt việc kiểm tra', 'Dùng lại bài cũ của chính tác giả mà không nêu', 'Không khai báo việc dùng AI khi có yêu cầu']
+# nhóm hành vi để hội đồng đối chiếu quy định; máy không xếp ai vào nhóm nào
+B_NHOM = ['Bịa đặt', 'Bịa đặt', 'Làm sai lệch', 'Khác', 'Khác', 'Bịa đặt hoặc làm sai lệch', 'Đạo văn', 'Khác', 'Đạo văn (tự đạo văn)', 'Không khai báo AI']
 
 def ngay(s):
     try: d = datetime.datetime.strptime(str(s).strip(), '%d/%m/%Y').date()
@@ -31,15 +34,17 @@ def vo_can(k):
     return 'Khả năng vô can: ' + '; '.join(o) + '. Chưa loại trừ được thì không dùng mức này để kết luận.' if o else 'Không áp dụng'
 
 def liem_chinh(k, x):
-    """8 dòng cố định: (tên, trạng thái, căn cứ, người xác minh). Máy chỉ nêu dấu hiệu; 'Đã xác minh có' phải do người ghi."""
+    """10 dòng cố định: (tên, trạng thái, căn cứ, người xác minh). Máy chỉ nêu dấu hiệu; 'Đã xác minh có' phải do người ghi."""
     co = k.get('tra_mang'); t = k.get('tltk', []); c = lambda *a: [z['so'] for z in t if z['kq'] in a]; ds = lambda v: 'tài liệu số ' + ', '.join(map(str, v[:12])) + (f' (tổng {len(v)})' if len(v) > 12 else '')
     mang = lambda v, ghi='': ('Có dấu hiệu, cần xác minh', ds(v) + ghi) if v else ('Chưa ghi nhận', '—') if co else ('Chưa kiểm', 'chưa tra trên mạng'); r = k['trich_dan']; tl = k.get('trung_lap')
     sl = k['tong_hop']['canh_bao_so_lieu']; s = k['so_lieu']; lech = len(s['phan_tram']['sai']) + len(s['ktc_p']['lech']) + len(s['tong_phan_tram']['lech']) + len(s['bang']['lech']); kiem = s['phan_tram']['da_kiem'] + s['ktc_p']['da_kiem'] + s['tong_phan_tram']['da_kiem'] + s['bang']['da_kiem']
-    may = [mang(c('Không tìm thấy, cần tra tay'), '; phải tra tay lần hai'), mang(c('DOI trỏ tới bài khác', 'PMID trỏ tới bài khác', 'DOI không có trong Crossref')), ('Chưa kiểm', 'máy không kiểm được; người đọc mở bài gốc đối chiếu'), mang([z['so'] for z in t if z.get('rut')], '; so ngày rút với ngày viết'),
+    cb = k.get('trung_cuc_bo') or {}; vl = k.get('viet_lai') or {}; vn = len(c(VN)); cbo = lambda ty, loai: (lambda v: ('Có dấu hiệu, cần xác minh', f"trùng {ty:g}% số tiếng với {loai}, dài nhất {max(z['tieng'] for z in v)} tiếng liền; xem mục 5.4".replace('.', ',', 1)) if v and (ty >= 3 and sum(z['tieng'] for z in v) >= 30 or max(z['tieng'] for z in v) >= 30) else ('Chưa ghi nhận', f'trùng {ty:g}% số tiếng với {loai}, toàn chuỗi ngắn dưới 30 tiếng'.replace('.', ',', 1)))([z for z in cb.get('doan', []) if z['loai'] == loai and not z['khuon']])
+    may = [mang(c('Không tìm thấy, cần tra tay'), '; phải tra tay lần hai') if c('Không tìm thấy, cần tra tay') or not vn or not co else ('Chưa kiểm', f'{vn} tài liệu tiếng Việt chưa xác minh được qua cơ sở dữ liệu quốc tế, phải đối chiếu VJOL, trang tạp chí, thư viện'), mang(c('DOI trỏ tới bài khác', 'PMID trỏ tới bài khác', 'DOI không có trong Crossref')), ('Chưa kiểm', 'máy không kiểm được; người đọc mở bài gốc đối chiếu'), mang([z['so'] for z in t if z.get('rut')], '; so ngày rút với ngày viết'),
            ('Có dấu hiệu, cần xác minh', 'số ' + ', '.join(map(str, r['khong_co_trong_danh_muc'][:12]))) if r['khong_co_trong_danh_muc'] else ('Chưa kiểm', r['canh_bao']) if r.get('canh_bao') else ('Chưa kiểm', 'không thấy danh mục') if not r['so_tai_lieu'] else ('Chưa ghi nhận', '—'),
            ('Có dấu hiệu, cần xác minh', '; '.join(sl) + '; xin dữ liệu gốc') if sl else ('Lệch lẻ, cần sửa', f'{lech} chỗ') if lech else ('Chưa ghi nhận', '—') if kiem else ('Chưa kiểm', 'không có chỗ đúng dạng để kiểm tự động'),
-           ('Chưa kiểm', 'chưa có báo cáo trùng lặp') if not tl or tl.get('ty_le_trung_lap') is None else ('Người đọc xem báo cáo', f"trùng lặp {tl['ty_le_trung_lap']:g}%; so với ngưỡng của cơ sở, xem từng nguồn trùng".replace('.', ',')),
-           ('Có dấu hiệu, cần xác minh', k['tong_hop']['nhom'][AP]) if AP in k['tong_hop']['nhom'] else ('Chưa ghi nhận', '—')]
+           cbo(cb['ty_le_nguon'], 'nguồn hội đồng đưa') if cb.get('ty_le_nguon') else ('Có dấu hiệu, cần xác minh', 'hội tụ dấu hiệu viết lại: ' + '; '.join(vl['dau_hieu'])) if vl.get('co') else ('Chưa kiểm', 'chưa có báo cáo trùng lặp') if not tl or tl.get('ty_le_trung_lap') is None else ('Người đọc xem báo cáo', f"trùng lặp {tl['ty_le_trung_lap']:g}%; so với ngưỡng của cơ sở, xem từng nguồn trùng".replace('.', ',')),
+           ('Có dấu hiệu, cần xác minh', k['tong_hop']['nhom'][AP]) if AP in k['tong_hop']['nhom'] else ('Chưa ghi nhận', '—'),
+           cbo(cb['ty_le_bai_cu'], 'bài cũ của tác giả') if cb.get('ty_le_bai_cu') is not None else ('Chưa kiểm', 'chưa có bài cũ để đối chiếu'), ('Chưa kiểm', 'cần quy định nội bộ có yêu cầu khai báo và phiếu khai báo của tác giả; chỉ người đọc kết luận')]
     gd = {z['ma']: z for z in x['liem_chinh']}
     def dong(z):  # "Đã xác minh có" chỉ in khi có tên người và căn cứ; thiếu thì hạ về "cần xác minh"
         l = loi_xac_minh(z)
@@ -169,11 +174,15 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
     if hc['co_quan'].startswith('['): o.append('chưa ghi tên cơ quan, hội đồng')
     if hc['ma_ho_so'] == 'Chưa cấp': o.append('chưa có mã hồ sơ')
     if hc['nganh'] == 'Chưa ghi': o.append('chưa ghi ngành của luận văn (quyết định có dùng được hiệu chuẩn hay không)')
-    dl = x['du_lieu']
+    dl = x['du_lieu']; kn = k.get('nganh', 'Chưa ghi')
+    if hc['nganh'] == 'Ngành khác' and kn != 'Ngành khác': o.append('nhận xét ghi ngành ngoài y khoa nhưng công cụ chạy không khai --nganh khac; chạy lại để khóa phần văn phong')
+    if kn == 'Ngành khác' and hc['nganh'] == 'Y khoa, sức khỏe': o.append('ngành trong nhận xét khác ngành khai khi chạy')
     if dl['ai_dam_may'] == 'Chưa ghi': o.append('chưa khai có đưa nội dung luận văn lên AI đám mây hay không')
     if dl['ai_dam_may'] == 'Có':
         if not (dl['an_danh_hoan_toan'] and dl['van_ban_cho_phep'].strip()): o.append('đã đưa nội dung lên AI đám mây nhưng thiếu ẩn danh hoàn toàn hoặc văn bản cho phép')
         elif not van_ban_hop_le(dl['van_ban_cho_phep']): o.append('đã đưa nội dung lên AI đám mây nhưng văn bản cho phép chưa đủ số hiệu, ngày dd/mm/yyyy và đơn vị ký')
+        b = dl['bam_van_ban_cho_phep'].strip()
+        if b and not re.fullmatch(r'[0-9A-Fa-f]{64}', b): o.append('bam_van_ban_cho_phep không phải mã SHA-256 (64 ký tự hex)')
     ro = sorted(set(k['ky_thuat'].get('dinh_danh') or []) | {z for z in ('creator', 'lastModifiedBy') if str(k['ky_thuat'].get(z) or '').strip()})
     if dl['an_danh_hoan_toan'] and ro: o.append('khai đã ẩn danh hoàn toàn nhưng metadata tệp gốc còn: ' + ', '.join(ro) + '; xóa trong Word (Kiểm tra tài liệu) rồi chạy lại')
     if any('ví dụ' in z.lower() for z in [hc['co_quan'], hc['ma_ho_so']] + [y['ten'] for y in nd]): o.append('còn dữ liệu của tệp ví dụ, chưa thay bằng thông tin thật')

@@ -39,7 +39,7 @@ Các mốc đặt lại ở bản 1.2 theo 25 luận văn, luận án y khoa tr�
 **Được hạ mức** khi đã giải thích được phát hiện bằng tệp `bao-oan-va-cach-loai.md`. **Được nâng mức A** khi đọc bằng mắt thấy thêm dấu vết. Nâng lên mức 3 chỉ khi chỉ ra được dấu vết trực tiếp hoặc thao túng cụ thể: điền `loai`, `muc_do` "nặng" và câu trích. Nguồn không tồn tại hoặc không nói điều được gán thì ghi vào kết luận B, không nâng mức A. Cả hai đều phải ghi lý do.
 
 ## Dấu hiệu viết lại bằng AI (AI paraphrasing)
-Không có dấu hiệu nào đứng một mình là đủ. Đọc kỹ khi có từ ba dấu hiệu ở cùng một phần:
+Không có dấu hiệu nào đứng một mình là đủ. Đọc kỹ khi có từ ba dấu hiệu ở cùng một phần. Công cụ tự đo được dấu hiệu 1 (khi nạp báo cáo trùng lặp), 3 và 5 (khi có `--ban-nhap`), 4; đủ ba **loại** mới nêu, và nêu ở kết luận B dưới dạng "cần xác minh". Trên 38 luận văn trước ChatGPT không quyển nào đủ ba loại; riêng dấu hiệu 4 có ở 5 quyển nên một mình nó vô nghĩa.
 
 1. Báo cáo trùng lặp thấp bất thường ở Tổng quan, nơi phải nhắc lại định nghĩa và kết quả của người khác, trong khi văn phong vượt nền.
 2. Ý và thứ tự ý bám sát một nguồn, nhưng từ nào cũng bị đổi; thuật ngữ chuẩn bị thay bằng từ gần nghĩa ("huyết áp tâm thu" thành "áp lực máu khi tim co").

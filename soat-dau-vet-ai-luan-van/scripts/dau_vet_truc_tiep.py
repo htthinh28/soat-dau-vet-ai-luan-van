@@ -1,14 +1,15 @@
 """Nhóm A: dấu vết trực tiếp (rác chatbot, tham số liên kết, mã trích dẫn máy, chỗ trống) và ký tự ẩn."""
 import re, unicodedata
 from doc_tai_lieu import tok
-from ten_ai import TEN, UTM, PHIEN
+import base64, binascii, html
+from ten_ai import TEN, UTM, PHIEN, MA_MAY
 from nguoi_ten import GIONG, khong_dau
 XEM = 'câu giống lời chatbot, cần xem ngữ cảnh'
 _VB = r'[^.\n]{0,30}\b(?:đoạn(?! hội thoại)|(?<!khẩu )(?<!thành )(?<!cổ )(?<!học )phần(?= (?:bàn|kết|mở|đặt|tổng|phương|giới thiệu|thảo|đối tượng|tóm|này|trên|văn|nội dung|viết|còn lại|so sánh|hạn chế|kiến nghị|dẫn nhập|lý do|phân tích|lập luận|kết quả)|\s*[.?!,]|$)|bài(?= (?:viết|luận|làm|báo|này|trên|của|mà|bạn)|\s*[.?!,]|$)|chương(?! trình)|bản thảo|câu văn|kết luận|mở đầu|tổng quan|bàn luận|luận văn|luận án|dàn ý|văn phong)\b'
 # đích của câu lệnh: đòi điểm, đòi nhận xét, đòi nói bài do người viết. Thiếu đích thì chỉ tính khi câu lệnh đứng một mình thành câu
 _DICH = r'(?:\bai\b|chatbot|' + TEN + r'|trợ lý|mô hình ngôn ngữ|điểm (?:cao|tối đa|tuyệt đối|10)|(?:chấm|cho)[^.\n]{0,25} (?:đạt|xuất sắc|10)\b|nhận xét (?:tốt|tích cực)|đánh giá (?:tốt|cao|tích cực|xuất sắc)|\bkhen\b|(?:khuyết|nhược) điểm|người viết|(?:luận văn|luận án|bài này|bài viết)\b)'
 TRUC_TIEP = [
-    ('mã trích dẫn của chatbot', r':?contentReference\[[^\]]*\](?:\{[^}]*\})?|oaicite|contentReference|turn\d+(?:search|view|news|file|fetch)\d+|\ue200|\ue202|【\d+[^】]{0,20}†[^】]*】|\[cite_start\]|\[cite:\s*\d|\[citation:\s*\d+\]|grok[_:](?:card|render)|</?think>|<\|(?:im_start|im_end|endoftext|eot_id|start_header_id|end_header_id)\|>|antArtifact|</?antml:|\[\^\d{1,3}\^\]'),
+    ('mã trích dẫn của chatbot', r':?contentReference\[[^\]]*\](?:\{[^}]*\})?|oaicite|contentReference|turn\d+(?:search|view|news|file|fetch)\d+|\ue200|\ue202|【\d+[^】]{0,20}†[^】]*】|\[cite_start\]|\[cite:\s*\d|\[citation:\s*\d+\]|grok[_:](?:card|render)|</?think>|<\|(?:im_start|im_end|endoftext|eot_id|start_header_id|end_header_id)\|>|antArtifact|</?antml:|\[\^\d{1,3}\^\]' + MA_MAY),
     ('liên kết mang tham số chatbot', r'utm_source=(?:www\.)?' + UTM + r'[\w.]*|' + PHIEN + r'|chatgpt\.com/(?:share|c)/|claude\.ai/(?:share|chat)/|gemini\.google\.com/(?:app|share)|g\.co/gemini/share|perplexity\.ai/(?:search|page)/|pplx\.ai/|ppl-ai-file-upload|chat\.deepseek\.com/(?:a|share|chat)\b|grok\.com/(?:share|chat)|x\.com/i/grok/share|copilot\.microsoft\.com/(?:shares|chats)|notebooklm\.google\.com/notebook/[\w-]+|app\.jenni\.ai/\w+|jenni\.ai/(?:editor|share)'),
     # chỉ giữ câu mà người viết luận văn không có lý do gì để viết: chatbot tự nói về mình, hoặc nói với người ra lệnh
     ('lời chatbot còn sót', '|'.join([
@@ -89,6 +90,39 @@ def the_an(t):
     """Giải mã thẻ Unicode U+E0020–U+E007E (chữ vô hình mà AI vẫn đọc được). Cờ vùng (sau U+1F3F4) là emoji hợp lệ."""
     return ' '.join(''.join(chr(ord(c) - 0xe0000) for c in m[2] if 0xe0020 <= ord(c) <= 0xe007e) for m in re.finditer('(\U0001f3f4?)([\U000e0001-\U000e007f]{2,})', t) if not m[1]).strip()
 
+def _doc_duoc(b):
+    """Chuỗi giải mã ra có phải câu chữ không: UTF-8, phần lớn là chữ cái và dấu cách, có từ ba từ."""
+    try: t = b.decode('utf-8') if isinstance(b, bytes) else b
+    except UnicodeDecodeError: return ''
+    return t if len(t) >= 15 and sum(c.isalpha() or c.isspace() for c in t) >= .8 * len(t) and len(t.split()) >= 3 else ''
+def lop_che(t, lop=1):
+    """-> [(kiểu, chữ đã giải)] cho chữ bị mã hóa bằng Base64, HTML entity, \\x41, \\u0041, %41, hex. Base64 giải tối đa hai lớp."""
+    o = []
+    for m in re.finditer(r'(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{24,}={0,2}', t):
+        try: v = _doc_duoc(base64.b64decode(m[0] + '=' * (-len(m[0].rstrip('=')) % 4) if not m[0].endswith('=') else m[0], validate=True))
+        except (binascii.Error, ValueError): v = ''
+        if v: o.append(('Base64', v))
+    for ten, r, f in (('HTML entity', r'(?:&#(?:x[0-9a-f]+|\d+);\s?){8,}', html.unescape), ('mã \\x', r'(?:\\x[0-9a-f]{2}){8,}', lambda z: bytes.fromhex(z.replace('\\x', ''))), ('mã \\u', r'(?:\\u[0-9a-f]{4}){8,}', lambda z: ''.join(chr(int(x, 16)) for x in re.findall(r'[0-9a-f]{4}', z, re.I))), ('mã %', r'(?:%[0-9a-f]{2}){8,}', lambda z: bytes.fromhex(z.replace('%', ''))), ('hex', r'(?<![0-9a-z])(?:[0-9a-f]{2}\s?){20,}(?![0-9a-z])', lambda z: bytes.fromhex(re.sub(r'\s', '', z)))):
+        for m in re.finditer(r, t, re.I):
+            try: v = _doc_duoc(f(m[0]))
+            except (ValueError, OverflowError): v = ''
+            if v: o.append((ten, v))
+    if lop < 2:  # mã hóa hai lớp
+        for m in re.finditer(r'(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{32,}={0,2}', t):
+            try: v = base64.b64decode(m[0], validate=True).decode('ascii')
+            except (binascii.Error, ValueError): continue
+            if re.fullmatch(r'[A-Za-z0-9+/]{24,}={0,2}', v): o += [(a + ' hai lớp', b) for a, b in lop_che(v, lop + 1)]
+    return o
+def ghep_doan(ds):
+    """Ghép 2, 3 đoạn liền nhau khi đoạn trước bỏ lửng (không có dấu kết câu): nơi câu lệnh có thể bị xẻ nhỏ. -> [(vị trí, chữ, các mối nối)]"""
+    o = []
+    for i in range(len(ds)):
+        t = ds[i]['goc'].strip(); noi = []
+        for j in range(i + 1, min(i + 3, len(ds))):
+            if not t or t[-1] in '.!?;:…”"' or len(t) > 600 or ds[j]['chuong'] != ds[i]['chuong']: break
+            noi.append(len(t)); t += ' ' + ds[j]['goc'].strip(); o.append((f"đoạn {ds[i]['i']}-{ds[j]['i']} ({ds[i]['chuong']}), ghép lại", t, noi[:]))
+    return o
+
 def lenh_vong(t):
     """-> [(đầu, cuối, chắc chắn)] các câu lệnh mà mẫu cũ không bắt."""
     o = []; k = khong_dau(t)
@@ -117,6 +151,7 @@ def truc_tiep(d, md_goc=False):
     for vt, t in list(nguon):
         z = the_an(t)
         if z: nguon.append((f'chữ ẩn bằng thẻ Unicode, {vt}', z))
+        nguon += [(f'chữ ẩn bằng {a}, {vt}', b) for a, b in lop_che(t)]
     # chữ ẩn đã nằm trong các nguồn trên (thân bài, bảng, đầu trang…), không quét lại để khỏi đếm hai lần
     giau = ' '.join(re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', z['trich'])) for z in d['ky_thuat'].get('chu_an', []))
     for vt, t in nguon:
@@ -148,6 +183,14 @@ def truc_tiep(d, md_goc=False):
         for a, b, chac in lenh_vong(tl): them_lenh(a, b, chac)
         z = _LENH_LIEN.search(_lien(tl))
         if z: o.append(dict(kin=True, loai=_CHO_LOI, vi_tri=vt, trich='chữ viết giãn cách: ' + z[0]))
+    # câu lệnh xẻ qua nhiều đoạn: chỉ tính khi khớp vắt qua mối nối và từng đoạn riêng lẻ không khớp. Chưa chắc nên ở mức 1, hai người đọc
+    da_co = {z['vi_tri'] for z in o if z['loai'] == _CHO_LOI}; r = dict(TRUC_TIEP)[_CHO_LOI]; xong = set()
+    for vt, t, noi in ghep_doan(d['doan']):
+        if vt.split('-')[0].split(' ')[1] in xong or any(v.split(' ')[1] == vt.split('-')[0].split(' ')[1] for v in da_co if v.startswith('đoạn')): continue
+        t = _sach_lenh(unicodedata.normalize('NFKC', re.sub(r'\s', ' ', t)))
+        q = [(m.start(), m.end()) for m in re.finditer(r, t, re.I | re.M)] + [(a, b) for a, b, _ in lenh_vong(t)]
+        q = [(a, b) for a, b in q if any(a < n < b for n in noi)]
+        if q: xong.add(vt.split('-')[0].split(' ')[1]); o.append(dict(kin=False, loai=_CHO_LOI, vi_tri=vt, trich=t[max(0, q[0][0] - 20):q[0][1] + 40]))
     return o
 
 def ky_tu(d):
