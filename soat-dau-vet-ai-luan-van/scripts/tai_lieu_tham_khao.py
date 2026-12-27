@@ -202,7 +202,7 @@ def _openalex(dong):
         if kg(ho).strip() not in kg(dong).split(): ho = dau  # tên Việt để họ ở đầu: so cả tên
         return dict(ten=ten, nam=z.get('publication_year'), ho=ho, ma='doi:' + z['doi'].split('doi.org/')[-1] if z.get('doi') else 'OpenAlex', rut='đã bị rút' if z.get('is_retracted') else '', tap=(b.get('volume'), b.get('issue'), b.get('first_page'))), True
     return None, True
-def tra(n, dong):
+def tra(n, dong, nhanh=False):
     r = dict(so=n, dong=dong[:300]); m = re.search(r'10\.\d{4,9}/\S*[^\s.,;)\]]', dong)
     if m:
         doi = m[0] + ')' * max(0, m[0].count('(') - m[0].count(')')); j, c = _j('https://api.crossref.org/works/' + urllib.parse.quote(doi, safe='/')); r['doi'] = doi
@@ -223,6 +223,10 @@ def tra(n, dong):
             if _giong(t, dong) >= .7 or _la_bai(t, tg, dong): return _xong(r, t, z.get('pubdate', '')[:4], tg[0] if tg else '', _rut_pm(z), dong, goc=r.get('kq', ''), tap=_tap_pm(z))
             r['ten_that'] = t; r['kq'] = 'PMID trỏ tới bài khác'; return r
     if la_tieng_viet(dong) and not r.get('doi'): r['kq'] = VN; return r
+    pm0 = None
+    if nhanh:  # PubMed nhanh hơn Crossref nhiều lần: khớp hẳn tác giả đầu và năm thì khỏi hỏi thêm
+        pm0, _ = _pubmed(dong); nk = re.search(r'["“”]([^"“”]{15,})["“”]', dong)
+        if pm0 and _diem(pm0['ten'], pm0['nam'], pm0['ho'], dong) == 0 and not (nk and _giong(nk[1], pm0['ten']) < .8): return _xong(r, pm0['ten'], pm0['nam'], pm0['ho'], pm0.get('rut', ''), dong, pm0['ma'], r.get('kq', ''), True, pm0.get('tap') or ())
     j, c = _j('https://api.crossref.org/works?rows=5&select=title,DOI,author,issued,updated-by,volume,issue,page,article-number&query.bibliographic=' + urllib.parse.quote(re.sub(r'https?://\S+|doi:\S+', '', dong)[:350]))
     ung = []
     for z in (j or {}).get('message', {}).get('items', []):
@@ -253,11 +257,16 @@ def khong_gui(dong):
     return ''
 VN = 'Tài liệu tiếng Việt: chưa xác minh được qua cơ sở dữ liệu quốc tế, bắt buộc đối chiếu VJOL / trang tạp chí / thư viện'
 GIU_LAI = 'Không gửi lên mạng, tra tay'
-def tra_het(d, toi_da=300):
-    """-> (kết quả, số tài liệu chưa tra vì vượt giới hạn)."""
-    ds = tach(d['tltk']); o = []
-    for n, t in ds[:toi_da]:
-        l = khong_gui(t)
-        if l: o.append(dict(so=n, dong=t[:300], kq=GIU_LAI, ghi_chu=l)); continue
-        o.append(tra(n, t)); time.sleep(.15)
+def tra_het(d, toi_da=300, han=None, luong=1):
+    """-> (kết quả, số tài liệu chưa tra vì vượt giới hạn). han: số giây tối đa; quá hạn thì các dòng còn lại ghi "chưa tra", không bỏ im."""
+    ds = tach(d['tltk']); dau = time.monotonic()
+    def mot(z):
+        n, t = z; l = khong_gui(t)
+        if l: return dict(so=n, dong=t[:300], kq=GIU_LAI, ghi_chu=l)
+        if han is not None and not (la_tieng_viet(t) and not re.search(r'10\.\d{4,9}/|PMID', t)) and time.monotonic() - dau > han: return dict(so=n, dong=t[:300], kq='Lỗi mạng, chưa tra', ghi_chu=f'hết {han} giây dành cho việc tra')
+        r = tra(n, t, True) if han is not None else tra(n, t); time.sleep(.15); return r
+    if luong > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(luong) as ex: o = list(ex.map(mot, ds[:toi_da]))
+    else: o = [mot(z) for z in ds[:toi_da]]
     return o, max(0, len(ds) - toi_da)

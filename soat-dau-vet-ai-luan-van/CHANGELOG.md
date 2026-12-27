@@ -1,5 +1,22 @@
 # Nhật ký thay đổi
 
+## 5.0 (27/12/2026): một câu, một lệnh
+Mô hình, ngưỡng, mức A, quy tắc dò, mẫu 10 mục và cổng báo cáo chính thức **không đổi**.
+
+| Thay đổi | Lý do |
+|---|---|
+| Gõ "soát xét dấu vết AI" kèm tệp là chạy | Yêu cầu của chủ kho |
+| `soat.py` (mới): tự cài thư viện thiếu, tự dò mạng, tự nhận ngành, tự lập báo cáo; soát được nhiều bài một lần | Bỏ các bước cài đặt và khai báo |
+| Chạy từ Python 3.8; đã thử 3.8, 3.9, 3.11, 3.13, 3.14 | Trước đây ghi 3.9 |
+| `SKILL.md` rút còn phần cần cho một lần soát; 12 nguyên tắc và quy trình đầy đủ chuyển nguyên sang `references/quy-trinh-day-du.md` | Dễ dùng |
+| Không hỏi ẩn danh trước khi chạy. Bài chưa ẩn danh thì AI đám mây chỉ dùng số liệu script in ra, không đọc nội dung | Yêu cầu của chủ kho. **Đây là nới một bước hỏi**: tệp người dùng tự tải lên thì đã rời máy trước khi kịp hỏi |
+| Tra tài liệu 4 dòng cùng lúc, hỏi PubMed trước, tối đa 120 giây; dòng chưa kịp tra được ghi rõ | 20 dòng trước mất 129 giây, nay 14 giây, cùng kết quả |
+| README: mục "Hai cửa trước khi dùng" thành "Thẩm định thêm (không bắt buộc)" | Khớp với cách dùng hiện nay |
+
+**Tự nhận ngành:** đếm từ thuộc khối sức khỏe. 49 tài liệu y dược thấp nhất 23,9 trên 1.000 tiếng, một khóa luận tin học 0,6; mốc đặt ở 10. Mới thử một bài ngoài ngành. Dưới mốc thì khóa phần văn phong. Chỉ `soat.py` tự nhận; báo cáo chính thức vẫn cần người ghi ngành.
+
+**Chưa có thẩm định độc lập.**
+
 ## 4.5 (27/12/2026): quy trình rút gọn, bỏ yêu cầu văn bản cho phép
 Mô hình, ngưỡng, mức A, quy tắc dò và mẫu 10 mục **không đổi**.
 

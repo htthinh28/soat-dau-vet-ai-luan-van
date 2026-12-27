@@ -187,7 +187,7 @@ for z in ('word/document.xml', 'word/styles.xml', 'docProps/core.xml'):
 kiem('tệp .docx hỏng một phần: báo rõ, không sập', all(hg) and 'hỏng' in str(hg[0]))
 td = lambda *v: L.doi_chieu(dict(doan=[dict(i=1, chuong='Bàn luận', t=t) for t in v], tltk=[f'{i}. Smith J. Study {i}. J Hyp. 2019.' for i in range(1, 13)]))
 kiem('trích [ 12 ] được nhận, khoảng [18; 72] sau "trung vị" không phải trích thiếu', td('a [1-11]', 'b [ 12 ]')['khong_duoc_trich'] == [] and td('a [1-12]', 'trung vị 45 [18; 72]')['khong_co_trong_danh_muc'] == [] and td('a [1-12]', 'theo tác giả [18; 72]')['khong_co_trong_danh_muc'] == [18, 72])
-ghi(json.loads((pathlib.Path(D0) / '../assets/vi_du_nhan_xet.json').read_text(encoding='utf-8')), j('vd.json')); kiem('tệp ví dụ hợp lệ, và bị chặn nếu chưa thay thông tin thật', N.nap(j('vd.json'))[1] and 'tệp ví dụ' in str(KS.thieu_chinh_thuc(bai('v.docx') | dict(giam_sat=dict(nguoi_chay='A')), N.nap(j('vd.json'))[0], True, B.BAO_OAN, [])))
+ghi(json.loads((pathlib.Path(D0) / '../assets/vi_du_nhan_xet.json').read_text(encoding='utf-8')), j('vd.json')); kiem('tệp ví dụ hợp lệ, và bị chặn nếu chưa thay thông tin thật', N.nap(j('vd.json'))[1] and 'tệp ví dụ' in str(KS.thieu_chinh_thuc(dict(bai('v.docx'), giam_sat=dict(nguoi_chay='A')), N.nap(j('vd.json'))[0], True, B.BAO_OAN, [])))
 kiem('mức 3 luôn kèm khả năng vô can', 'mẫu Word' in KS.vo_can(bai('vc.docx', an('vanish'))) and KS.vo_can(bai('v0.docx')) == 'Không áp dụng')
 kiem('chưa đủ dữ liệu thì không in "Mức 0" ở dòng nào', o[o.index('Mức nếu không tính nhóm tài liệu tham khảo') + 1] == 'Chưa đủ dữ liệu để xếp mức' and 'Mức 0' not in o)
 kiem('thiếu ket_qua.json thì báo rõ, không đổ lỗi máy', 'phan_tich.py' in str(loi_thoat(B.lap, j('khong_co.json'))))
@@ -415,4 +415,29 @@ moi44('--nhan-xet đưa vào báo cáo; đã ẩn danh thì tên tệp báo cáo
 def nx_cam():
     n_ = copy.deepcopy(N.nap()[0]); n_['viec_tiep'] = viec('Bài này do AI viết.'); ghi(n_, j('n45.json')); r_ = chay44('tl4', '--nhan-xet', j('n45.json')); return r_.returncode != 0 and 'CHƯA LẬP ĐƯỢC BÁO CÁO WORD' in r_.stderr and bc44('tl4') == [] and os.path.exists(j('tl4', 'ket_qua.json'))
 moi44('tự lập không vượt bộ lọc câu cấm: báo lỗi rõ, giữ ket_qua.json', nx_cam)
+# ==== bản 5.0: một lệnh ====
+moi50 = lambda ten, f: moi41('(5.0) ' + ten, f); import soat as SO, contextlib
+def im(f, *v):
+    b_ = io.StringIO()
+    with contextlib.redirect_stdout(b_): r_ = f(*v)
+    return r_, b_.getvalue()
+def mot_lenh():
+    cu_ = os.getcwd(); c_ = SO.co_mang; os.makedirs(j('s50'), exist_ok=True); os.chdir(j('s50')); SO.co_mang = lambda: False
+    try: r_, t_ = im(SO.main, [j('muc3.docx'), j('Luận văn (bản 1).docx')])
+    finally: os.chdir(cu_); SO.co_mang = c_
+    v_ = sorted(pathlib.Path(j('s50')).rglob('*.docx')); return r_ == 0 and len(v_) == 2 and all(z in xml(v_[0]) for z in B.MUC) and GS.BANNER in t_ and 'contentReference' not in t_ and t_.count('BÁO CÁO WORD:') == 2 and 'Mức 3' in t_
+moi50('soat.py: chỉ đưa tệp, không khai gì, mỗi bài một báo cáo đủ 10 mục; màn hình không in câu trích', mot_lenh)
+moi50('soat.py: tệp không có, sai loại thì báo rõ, không văng', lambda: (lambda r_: r_[0] == 2 and 'Không thấy tệp' in r_[1])(im(SO.main, ['khong_co.docx'])) and (lambda r_: r_[0] == 2 and '.docx hoặc .pdf' in r_[1])(im(SO.main, [j('q43.json')])))
+def nganh50():
+    ghi_ = lambda t_, p_: pathlib.Path(j(p_)).write_text('\n\n'.join([t_] * 60), encoding='utf-8'); ghi_('Người bệnh nhập viện được chẩn đoán và điều trị theo phác đồ, sau đó chúng tôi theo dõi kết quả xét nghiệm trong ba tháng liên tiếp tại khoa.', 'yk.txt'); ghi_('Hệ thống phân loại văn bản được huấn luyện trên tập dữ liệu báo điện tử, sau đó nhóm so sánh tốc độ của các thuật toán trên cùng một máy chủ.', 'cntt.txt'); pathlib.Path(j('ng.txt')).write_text('Bài rất ngắn.', encoding='utf-8'); return [SO.nhan_nganh(j(z)) for z in ('yk.txt', 'cntt.txt', 'ng.txt')] == ['y-khoa', 'khac', None]
+moi50('tự nhận ngành: y khoa, ngoài y khoa, quá ngắn thì không đoán', nganh50)
+def cai50():
+    goi_ = []; r_, t_ = im(SO.cai_thu_vien, (('khong_co_that_50', 'goi-x'),), lambda v_, **k: (goi_.append(v_), type('R', (), dict(returncode=1)))[1]); return r_ == ['goi-x'] and len(goi_) == 3 and 'tự cài' in t_ and im(SO.cai_thu_vien, (('json', 'json'),))[0] == []
+moi50('thiếu thư viện thì tự cài, cài không được thì báo tên, không dừng', cai50)
+def han50():
+    cu_ = L.tra; L.tra = lambda n, t, nhanh=False: dict(so=n, dong=t, kq='Khớp')
+    try: a_ = L.tra_het(dict(tltk=[f'{i}. Lee A. Rare nocturnal hypoglycemia study. J Y. 2020.' for i in range(1, 6)]), 300, -1, 3)[0]; b_ = L.tra_het(dict(tltk=[f'{i}. Lee A. Rare nocturnal hypoglycemia study. J Y. 2020.' for i in range(1, 6)]), 300, 60, 3)[0]
+    finally: L.tra = cu_
+    return [z['so'] for z in a_] == [1, 2, 3, 4, 5] and all(z['kq'] == 'Lỗi mạng, chưa tra' and 'giây' in z['ghi_chu'] for z in a_) and [z['kq'] for z in b_] == ['Khớp'] * 5
+moi50('hết giờ tra tài liệu: ghi là chưa tra, giữ đúng thứ tự, không bỏ im', han50)
 tam.cleanup(); print(f'TỔNG: {dem - loi}/{dem} ĐẠT'); sys.exit(bool(loi))

@@ -43,7 +43,7 @@ def trung_lap(p):
         if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 100): raise SystemExit(f'{z} phải là số từ 0 đến 100.')
     return r
 
-def phan_tich(tep, doi_chung=(), tra_mang=False, toi_da_tltk=300, bao_cao_trung_lap=None, nguoi_chay='', luu_ngay=GS.LUU_NGAY, nguon=(), ban_nhap=None, nganh='Chưa ghi', hieu_chuan=None, bang_pdf=False):
+def phan_tich(tep, doi_chung=(), tra_mang=False, toi_da_tltk=300, bao_cao_trung_lap=None, nguoi_chay='', luu_ngay=GS.LUU_NGAY, nguon=(), ban_nhap=None, nganh='Chưa ghi', hieu_chuan=None, bang_pdf=False, han_tra=None):
     hc = doc_hieu_chuan(hieu_chuan) if hieu_chuan else None; ng = {a: max(v, (hc or {}).get('nguong', {}).get(a, v)) for a, v in V.NGUONG.items()}; ng_tc = max(V.NGUONG_TC, (hc or {}).get('nguong_tc', V.NGUONG_TC)); xep = lambda s: 'nghiêm' if s > ng['nghiem'] else 'vừa' if s > ng['vua'] else 'rộng' if s > ng['rong'] else ''
     d = D.doc(tep)
     if bang_pdf and tep.lower().endswith('.pdf'): d['bang'] = D.bang_pdf(tep)
@@ -80,7 +80,7 @@ def phan_tich(tep, doi_chung=(), tra_mang=False, toi_da_tltk=300, bao_cao_trung_
     if ban_nhap: kq['ban_nhap'] = TL.so_ban_nhap(vx, ban_nhap)
     kq['so_lieu'] = dict(grim=S.grim(d), p_khong=S.p_khong(d), co_mau_bang=S.co_mau_bang(d), phan_tram=S.phan_tram(d), co_mau=S.co_mau(d), co_mau_khai=S.co_mau_khai(d), bang=S.bang(d), tong_phan_tram=S.tong_phan_tram(d), ktc_p=S.ktc_p(d)); kq['trich_dan'] = L.doi_chieu(d)
     kq['tra_mang'] = tra_mang
-    if tra_mang: kq['tltk'], kq['tltk_chua_tra'] = L.tra_het(d, toi_da_tltk); kq['tltk_gioi_han'] = toi_da_tltk
+    if tra_mang: kq['tltk'], kq['tltk_chua_tra'] = L.tra_het(d, toi_da_tltk, *((han_tra, 4) if han_tra else ())); kq['tltk_gioi_han'] = toi_da_tltk
     if bao_cao_trung_lap: kq['trung_lap'] = trung_lap(bao_cao_trung_lap)
     kq['viet_lai'] = TL.dau_viet_lai(kq, vx)
     kq['tong_hop'] = tong_hop(kq); return kq
@@ -176,8 +176,9 @@ if __name__ == '__main__':
     p.add_argument('--bang-pdf', action='store_true', help='đọc cả bảng có đường kẻ trong PDF để kiểm số liệu (chậm)')
     p.add_argument('--in-trich', action='store_true', help='in cả câu trích và tên trong metadata ra màn hình; mặc định không in, vì màn hình có thể đang do AI đám mây đọc')
     p.add_argument('--khoa-hmac', help='tệp khóa để ký nhật ký; hoặc đặt biến môi trường SOAT_KHOA_HMAC')
+    p.add_argument('--han-tra', type=int, help='số giây tối đa để tra tài liệu tham khảo (tra 4 dòng cùng lúc, hỏi PubMed trước); quá hạn thì ghi là chưa tra')
     p.add_argument('--nhan-xet', help='nhan_xet.json đã điền, đưa luôn vào báo cáo'); p.add_argument('--khong-bao-cao', action='store_true', help='chỉ ra ket_qua.json, không tự lập báo cáo Word')
-    a = p.parse_args(); GS.dat_khoa(a.khoa_hmac); nhac = GS.thu_muc_rieng(a.ra); L.THU = a.email or L.THU; k = phan_tich(a.tep, a.doi_chung, a.tra_mang, a.toi_da_tltk, a.bao_cao_trung_lap, a.nguoi_chay, a.luu_ngay, a.nguon_doi_chieu, a.ban_nhap, {'y-khoa': 'Y khoa, sức khỏe', 'khac': 'Ngành khác', None: 'Chưa ghi'}[a.nganh], a.hieu_chuan, a.bang_pdf); f = os.path.join(a.ra, 'ket_qua.json')
+    a = p.parse_args(); GS.dat_khoa(a.khoa_hmac); nhac = GS.thu_muc_rieng(a.ra); L.THU = a.email or L.THU; k = phan_tich(a.tep, a.doi_chung, a.tra_mang, a.toi_da_tltk, a.bao_cao_trung_lap, a.nguoi_chay, a.luu_ngay, a.nguon_doi_chieu, a.ban_nhap, {'y-khoa': 'Y khoa, sức khỏe', 'khac': 'Ngành khác', None: 'Chưa ghi'}[a.nganh], a.hieu_chuan, a.bang_pdf, a.han_tra); f = os.path.join(a.ra, 'ket_qua.json')
     if os.path.exists(os.path.join(a.ra, GS.TEN_NK)) and GS.kiem_nhat_ky(a.ra)[1]: raise SystemExit('Nhật ký trong thư mục kết quả đã hỏng hoặc bị sửa: ' + '; '.join(GS.kiem_nhat_ky(a.ra)[1]) + '. Giữ nguyên thư mục đó và chạy lại với --ra thư mục mới.')
     try: pathlib.Path(f).write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
     except OSError as e: raise SystemExit(f'Không ghi được {f}: {e.strerror}. Kiểm quyền ghi, hoặc đóng chương trình đang mở tệp.')

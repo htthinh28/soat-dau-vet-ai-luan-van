@@ -1,6 +1,6 @@
 # Soát dấu vết AI và liêm chính học thuật trong luận văn tiếng Việt
 
-Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **4.5**.
+Dùng được với mọi trợ lý AI đọc tệp và chạy được Python (ChatGPT, Gemini, Claude, Grok, DeepSeek, Copilot, Qwen, Cursor…), và dò dấu vết của mọi AI, không riêng hãng nào. Bản hiện tại: **5.0**.
 
 > Đây là kết quả sàng lọc kỹ thuật, không phải kết luận cuối cùng về việc sử dụng AI hay vi phạm liêm chính. Quyết định thuộc về hội đồng sau khi xem xét giải trình của tác giả và bằng chứng gốc.
 
@@ -8,25 +8,28 @@ Dùng được với mọi trợ lý AI đọc tệp và chạy được Python 
 
 **Phạm vi dùng: sàng lọc, chỉ ra chỗ cần xem lại. Đã qua kiểm thử tự động, chưa có thẩm định độc lập.**
 
+## Dùng thế nào
+1. Đưa tệp `.skill` trong `goi/` cho trợ lý AI (cài làm skill, hoặc đính kèm vào cửa sổ chat).
+2. Đính kèm luận văn, gõ câu mẫu:
+
+> **soát xét dấu vết AI**
+
+3. Nhận báo cáo Word 10 mục. Không phải cài gì, không phải khai gì.
+
+AI chưa từng cài skill này thì gõ: *"Giải nén tệp .skill, đọc SKILL.md rồi soát xét dấu vết AI cho tệp đính kèm."*
+
+Tự chạy trên máy (Python 3.8 trở lên, thư viện tự cài): `python3 soat-dau-vet-ai-luan-van/scripts/soat.py "luan_van.docx"`. Cách này văn bản không rời máy, chỉ dòng tài liệu tham khảo được gửi đi tra.
+
+Dùng được với trợ lý AI nào đọc được tệp và chạy được mã Python. Chưa thử cài thật trên từng nền tảng. Bài tải lên cửa sổ chat là đã rời máy: nên bỏ trang bìa, tên người và thông tin người bệnh trước.
+
 | Thư mục | Nội dung |
 |---|---|
 | `soat-dau-vet-ai-luan-van/` | Mã nguồn skill, bắt đầu từ `SKILL.md`; thay đổi ở `CHANGELOG.md` |
 | `goi/` | Gói `.skill` để cài hoặc gửi cho AI thẩm định |
 | `tham-dinh/` | Prompt thẩm định và prompt sửa lỗi, thang điểm 24 mục, script vòng lặp |
 
-## Hai cửa trước khi dùng
-1. **Vòng lặp AI thẩm định:** ba vòng độc lập liên tiếp, ba hãng khác nhau, AI hãng nào cũng được trừ hãng đã dựng bản đang chấm (bản này: Anthropic); vòng nào cũng từ 95/100, không mục liệt. Rớt thì sửa và làm lại từ vòng 1. Qua thì được dùng thử, ra bản sơ bộ. Xem `tham-dinh/PROMPT_THAM_DINH_AI.md`.
-2. **Người thẩm định trên luận văn thật:** theo kế hoạch ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. **Hiện không triển khai bước này**, nên skill chỉ dùng để chỉ ra chỗ cần xem lại, không làm căn cứ kết luận về một người.
-
-## Cách nạp vào từng loại AI
-| Loại | Cách làm |
-|---|---|
-| Có chỗ cài skill | Cài tệp `.skill` trong `goi/` (là tệp ZIP; nơi nào đòi `.zip` thì đổi đuôi) |
-| Trợ lý lập trình trên máy | Tải kho về, mở thư mục; tệp `AGENTS.md` chỉ sang `SKILL.md` |
-| Cửa sổ chat | Đính kèm tệp `.skill`, viết: "Giải nén, đọc SKILL.md rồi làm theo". Luận văn tải lên là đã rời máy, xem nguyên tắc 5 trong SKILL.md |
-| AI không chạy được mã | Người dùng tự chạy script trên máy; AI chỉ giúp đọc phần kết quả được phép gửi |
-
-Chưa thử cài thật trên từng nền tảng.
+## Thẩm định thêm (không bắt buộc)
+Prompt và thang điểm ở `tham-dinh/`, kế hoạch thẩm định trên luận văn thật ở `soat-dau-vet-ai-luan-van/references/bien-ban-tham-dinh.md`. Chưa bản nào đạt thẩm định độc lập, nên skill chỉ dùng để chỉ ra chỗ cần xem lại, không làm căn cứ kết luận về một người.
 
 ## Tự kiểm
 ```bash

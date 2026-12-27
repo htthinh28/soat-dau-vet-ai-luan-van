@@ -1,4 +1,4 @@
-# Mẫu báo cáo chuẩn (áp dụng từ bản 4.5)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 5.0)
 
 Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. Từ bản 4.4, `scripts/phan_tich.py` kiểm xong là tự lập báo cáo `.docx` theo mẫu này (bản sơ bộ), đặt cạnh `ket_qua.json`; `scripts/lap_bao_cao.py` lập lại khi đã có nhận xét của người đọc; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
