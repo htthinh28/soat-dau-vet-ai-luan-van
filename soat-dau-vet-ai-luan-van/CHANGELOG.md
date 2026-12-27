@@ -1,5 +1,17 @@
 # Nhật ký thay đổi
 
+## 4.5 (27/12/2026): quy trình rút gọn, bỏ yêu cầu văn bản cho phép
+Mô hình, ngưỡng, mức A, quy tắc dò và mẫu 10 mục **không đổi**.
+
+| Thay đổi | Lý do |
+|---|---|
+| Không còn hỏi, không còn đòi văn bản cho phép khi có AI đám mây đọc bài. Trường cũ vẫn mở được, có điền thì in, để trống thì báo cáo không nhắc | Yêu cầu của chủ kho. **Đây là nới một điều kiện dữ liệu có từ bản 2.1**, ghi ra để người dùng biết. Đơn vị có quy định phải xin phép thì vẫn theo đơn vị |
+| Giữ nguyên yêu cầu ẩn danh hoàn toàn, kể cả metadata tệp | Bảo vệ thông tin tác giả và người bệnh |
+| Quy trình rút gọn 3 bước là mặc định; quy trình đầy đủ dùng khi cần báo cáo chính thức hoặc mức từ 2 | Yêu cầu của chủ kho |
+| Mục 10.3 bỏ dòng SHA-256 văn bản cho phép | Không còn là điều kiện |
+
+**Ca kiểm đổi kỳ vọng:** 2 ca về văn bản cho phép đổi từ "thiếu thì chặn" sang "không bắt buộc"; cả hai vẫn kiểm việc chặn khi chưa ẩn danh. Tổng 178 ca. Cổng báo cáo chính thức còn lại như cũ. **Chưa có thẩm định độc lập.**
+
 ## 4.4 (27/12/2026): kiểm xong tự ra báo cáo Word
 Mô hình, ngưỡng, mức A, quy tắc dò, mẫu 10 mục và cổng kiểm soát **không đổi**.
 

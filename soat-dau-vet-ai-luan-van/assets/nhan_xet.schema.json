@@ -422,7 +422,7 @@
     "van_ban_cho_phep": {
      "type": "string",
      "default": "",
-     "description": "Số hiệu, ngày dd/mm/yyyy, đơn vị và người ký văn bản cho phép"
+     "description": "KHÔNG BẮT BUỘC. Chỉ ghi khi đơn vị có văn bản cho phép dùng AI đám mây; để trống thì báo cáo không nhắc tới"
     },
     "quyen_truy_cap": {
      "type": "string",
@@ -432,7 +432,7 @@
     "bam_van_ban_cho_phep": {
      "type": "string",
      "default": "",
-     "description": "SHA-256 của tệp văn bản cho phép (sha256sum ten_tep), để sau này đối chiếu đúng văn bản đó"
+     "description": "KHÔNG BẮT BUỘC. SHA-256 của tệp văn bản cho phép, nếu có"
     }
    }
   },

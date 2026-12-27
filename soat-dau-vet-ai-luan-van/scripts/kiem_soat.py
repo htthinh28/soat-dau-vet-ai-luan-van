@@ -200,11 +200,6 @@ def giu_chuan(x):
         return r.sub(GIU_C, v) if isinstance(v, str) and _mien_chuan(noi, x, r) is None else v
     return di(x)
 
-def van_ban_hop_le(t):
-    """Văn bản cho phép đưa lên đám mây phải có số hiệu, ngày ban hành và nơi hoặc người ký."""
-    t = sach(t); n = re.search(r'\b\d{1,2}/\d{1,2}/\d{4}\b', t)
-    return bool(n and ngay('/'.join(z.zfill(2) for z in n[0].split('/'))) and re.search(r'\b\d+\s*/\s*[^\W\d_][\w-]*', t.replace(n[0], ' ')) and len(re.findall(r'[^\W\d_]{2,}', re.sub(r'\b\d+\s*/\s*\S+|\bsố\b|\bngày\b|\bký\b', ' ', t.replace(n[0], ' ')))) >= 2)
-
 def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
     """Danh sách điều kiện còn thiếu để xuất báo cáo chính thức; rỗng là đủ. tu_ngay: ngày chạy đầu tiên của tệp này trong nhật ký."""
     o = []; hc = x['hanh_chinh']; nd = x['nguoi_doc']; may = k['tong_hop']['muc']; mc = x['muc_cuoi']; du, _ = phap_ly(x)
@@ -221,8 +216,7 @@ def thieu_chinh_thuc(k, x, da_doc, bao_oan, loi_nhat_ky, tu_ngay=None):
     if kn == 'Ngành khác' and hc['nganh'] == 'Y khoa, sức khỏe': o.append('ngành trong nhận xét khác ngành khai khi chạy')
     if dl['ai_dam_may'] == 'Chưa ghi': o.append('chưa khai có đưa nội dung luận văn lên AI đám mây hay không')
     if dl['ai_dam_may'] == 'Có':
-        if not (dl['an_danh_hoan_toan'] and dl['van_ban_cho_phep'].strip()): o.append('đã đưa nội dung lên AI đám mây nhưng thiếu ẩn danh hoàn toàn hoặc văn bản cho phép')
-        elif not van_ban_hop_le(dl['van_ban_cho_phep']): o.append('đã đưa nội dung lên AI đám mây nhưng văn bản cho phép chưa đủ số hiệu, ngày dd/mm/yyyy và đơn vị ký')
+        if not dl['an_danh_hoan_toan']: o.append('đã đưa nội dung lên AI đám mây nhưng chưa ẩn danh hoàn toàn')
         b = dl['bam_van_ban_cho_phep'].strip()
         if b and not re.fullmatch(r'[0-9A-Fa-f]{64}', b): o.append('bam_van_ban_cho_phep không phải mã SHA-256 (64 ký tự hex)')
     ro = sorted(set(k['ky_thuat'].get('dinh_danh') or []) | {z for z in ('creator', 'lastModifiedBy') if str(k['ky_thuat'].get(z) or '').strip()})

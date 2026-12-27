@@ -25,7 +25,7 @@ Một kết luận sai ở đây có thể làm một người mất bằng. Vì
 5. **Dữ liệu mặc định cục bộ.** Có hai chế độ:
    - *Cục bộ:* chỉ chạy các script trên máy người dùng. Văn bản không rời máy; `--tra-mang` chỉ gửi dòng có dáng tài liệu tham khảo tới Crossref, PubMed, OpenAlex. Dòng có ngày sinh, mã hồ sơ, tên người bệnh hoặc không có năm, DOI thì giữ lại, người đọc tra tay. Bộ lọc này không bắt được mọi thứ: danh mục có dính bệnh án thì chạy ngoại tuyến.
    - *Có trợ lý AI đám mây* (Claude hoặc AI khác đọc bài ở bước 5): nội dung được đọc **đã được gửi tới nhà cung cấp AI**. Không được gọi là "cục bộ". Ẩn danh hoàn toàn là bỏ bìa, lời cam đoan, lời cảm ơn, tên và mã học viên, người hướng dẫn, tên cơ sở nghiên cứu nếu suy ra được người, mọi thông tin người bệnh, metadata tệp. Khai ở `du_lieu` trong `nhan_xet.json`.
-   **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành,** nhất là y khoa (dữ liệu sức khỏe là dữ liệu cá nhân nhạy cảm) (kể cả chính trợ lý đang đọc skill này, nếu chạy trên đám mây) trừ khi có **đủ cả hai**: đã ẩn danh hoàn toàn, và có văn bản cho phép của đơn vị (số hiệu, ngày, đơn vị ký; script kiểm đủ ba thứ này). Ẩn danh còn tính cả tiêu đề tệp, tên công ty, tên người trong Track Changes và bình luận. Thiếu một trong hai thì dừng, không mở tệp, hướng dẫn người dùng tự chạy script trên máy họ và chỉ gửi lại phần không chứa nội dung luận văn. Nếu tệp đã được gửi lên trước khi hỏi thì nói thẳng là dữ liệu đã rời máy.
+   **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành,** nhất là y khoa (dữ liệu sức khỏe là dữ liệu cá nhân nhạy cảm) (kể cả chính trợ lý đang đọc skill này, nếu chạy trên đám mây) trừ khi **đã ẩn danh hoàn toàn**. Không hỏi, không đòi văn bản cho phép. Ẩn danh còn tính cả tiêu đề tệp, tên công ty, tên người trong Track Changes và bình luận. Chưa ẩn danh thì dừng, không mở tệp, hướng dẫn người dùng tự chạy script trên máy họ và chỉ gửi lại phần không chứa nội dung luận văn. Nếu tệp đã được gửi lên trước khi hỏi thì nói thẳng là dữ liệu đã rời máy.
    **Lưu giữ:** `ket_qua.json` chứa nguyên văn nhiều đoạn luận văn. Mặc định lưu 90 ngày (`--luu-ngay`), rồi xóa; đang khiếu nại thì giữ tới khi xong. Chỉ người chạy, người đọc độc lập, chủ tịch và thư ký hội đồng được mở. Quy định của đơn vị khác thì theo đơn vị.
    Không tự đưa bài lên Pangram, GPTZero, Turnitin hay dịch vụ khác; người dùng muốn thì nêu rõ rủi ro để họ quyết.
 6. **Chỉ soát, không sửa bài.** Tác giả tự soát và muốn sửa thì chỉ ra chỗ cần thêm việc thật, số thật và nhắc khai báo AI. Không giúp lách máy dò, không chèn lỗi giả.
@@ -44,16 +44,25 @@ Một kết luận sai ở đây có thể làm một người mất bằng. Vì
 
 ## Dùng với trợ lý AI nào cũng được
 Skill không phụ thuộc hãng: chỉ gồm hướng dẫn `.md` và script Python. Các nguyên tắc trên áp dụng như nhau cho mọi trợ lý AI.
-- **Chạy được mã trên máy người dùng:** làm đủ quy trình dưới đây.
-- **Chạy mã trên đám mây (cửa sổ chat):** tải tệp lên là dữ liệu đã rời máy. Mọi luận văn phải đủ hai điều kiện ở nguyên tắc 5. Kể cả khi script chạy trên máy người dùng, chữ in ra màn hình vẫn tới trợ lý đám mây: vì vậy mặc định script không in câu trích, chỉ in vị trí. Đừng thêm `--in-trich`, đừng mở `ket_qua.json` khi chưa đủ hai điều kiện.
+- **Chạy được mã trên máy người dùng:** làm theo quy trình rút gọn dưới đây.
+- **Chạy mã trên đám mây (cửa sổ chat):** tải tệp lên là dữ liệu đã rời máy. Mọi luận văn phải ẩn danh trước, theo nguyên tắc 5. Kể cả khi script chạy trên máy người dùng, chữ in ra màn hình vẫn tới trợ lý đám mây: vì vậy mặc định script không in câu trích, chỉ in vị trí. Đừng thêm `--in-trich`, đừng mở `ket_qua.json` khi luận văn chưa ẩn danh.
 - **Không chạy được mã:** nói thẳng là chưa chạy công cụ, hướng dẫn người dùng tự chạy `scripts/phan_tich.py`. Không tự ước lượng điểm máy, mức hay phần trăm.
 
 Phần dò cũng nhắm mọi AI. Tên AI dùng chung nằm ở `scripts/ten_ai.py`; có AI mới thì khai trong `assets/ten_ai_bo_sung.json`, không phải sửa mã. Riêng **điểm văn phong** chỉ học từ GPT, Gemini, DeepSeek, Llama, nên với AI khác càng không được đọc "không có cờ" thành "không dùng AI".
 
-## Quy trình
+## Quy trình rút gọn (mặc định)
+Dùng cho mọi yêu cầu soát thông thường. Không hỏi thêm gì ngoài câu ở bước 1.
+
+1. **Hỏi một câu, chỉ khi chạy trên đám mây và người dùng chưa nói:** "Luận văn đã ẩn danh chưa?" Ngành thì suy từ tên đề tài hoặc lời người dùng; không rõ mới hỏi gộp vào câu này. Chạy trên máy người dùng thì bỏ qua câu hỏi về ẩn danh.
+2. **Chạy một lệnh:** `python3 scripts/phan_tich.py luan_van.docx --ra ket_qua/ --nguoi-chay "Họ tên" --nganh y-khoa --tra-mang`. Lệnh này kiểm và tự lập báo cáo Word 10 mục. Không biết tên người chạy thì bỏ `--nguoi-chay`.
+3. **Giao tệp `Bao_cao_….docx`** kèm vài câu theo mục "Trả lời người dùng". Nói rõ đây là bản sơ bộ, chưa có người đọc bằng mắt, và tài liệu không tra thấy phải tra tay.
+
+Chuyển sang quy trình đầy đủ khi: người dùng cần báo cáo chính thức; mức từ 2; hoặc người dùng muốn đọc kỹ từng đoạn. Mức từ 2 thì vẫn giao bản sơ bộ trước, rồi nói còn việc gì phải làm.
+
+## Quy trình đầy đủ
 
 ### 1. Nhận việc
-**Hỏi trước khi mở tệp:** luận văn ngành gì; có được đưa cho AI đám mây đọc không (đã ẩn danh hoàn toàn chưa, văn bản cho phép số mấy). Theo nguyên tắc 5.
+Chạy trên đám mây thì hỏi đã ẩn danh chưa trước khi mở tệp, theo nguyên tắc 5.
 
 Xác định: ai hỏi (hội đồng, người hướng dẫn, hay chính tác giả tự soát), đơn vị có quy định gì về dùng AI, có bài cũ hoặc bản nháp của chính tác giả để đối chứng không. Thiếu thì vẫn chạy, ghi vào mục "Chưa xác minh". Bài đối chứng tốt nhất: cùng tác giả, cùng thể loại, viết trước 2023, từ 1.000 tiếng trở lên. Có bản nháp trước khi sửa câu chữ thì càng tốt: so hai bản là cách nhạy nhất để thấy việc trau chuốt.
 

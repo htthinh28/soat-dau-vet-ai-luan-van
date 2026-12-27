@@ -129,14 +129,14 @@ Ghi chú tra cứu, **chưa có người đối chiếu bản Công báo**. Khô
 
 - **Luật 91/2025/QH15 và Nghị định 356/2025/NĐ-CP** cùng có hiệu lực từ 01/01/2026; Nghị định 356 thay Nghị định 13/2023/NĐ-CP (Điều 42).
 - **Tình trạng sức khỏe là dữ liệu cá nhân nhạy cảm** (điểm d khoản 1 Điều 4 Nghị định 356). Luận văn y khoa có bệnh án minh họa, danh sách người bệnh là chứa loại dữ liệu này; họ tên, mã học viên của tác giả là dữ liệu cá nhân.
-- **Xử lý bằng AI, xử lý tự động** (Điều 10), **điện toán đám mây** (Điều 12), **chuyển dữ liệu ra nước ngoài** (Điều 17, 18: phải lập hồ sơ đánh giá tác động) đều có nghĩa vụ riêng. Phần lớn AI đám mây đặt máy chủ ở nước ngoài: đây là lý do skill cấm đưa luận văn lên đó nếu chưa ẩn danh và chưa có văn bản cho phép.
+- **Xử lý bằng AI, xử lý tự động** (Điều 10), **điện toán đám mây** (Điều 12), **chuyển dữ liệu ra nước ngoài** (Điều 17, 18: phải lập hồ sơ đánh giá tác động) đều có nghĩa vụ riêng. Phần lớn AI đám mây đặt máy chủ ở nước ngoài: đây là lý do skill cấm đưa luận văn lên đó nếu chưa ẩn danh.
 - Việc cơ sở đào tạo soát luận văn dựa trên căn cứ nào (đồng ý của người học, quy chế, hợp đồng đào tạo) do pháp chế của cơ sở xác định trước khi dùng.
 
 ## Chính sách dữ liệu
 Đây là mặc định của skill, không phải quy định pháp luật. Đơn vị có quy định riêng thì theo đơn vị.
 
 1. **Mặc định cục bộ.** Script chạy trên máy của đơn vị.
-2. **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành**, trừ khi đủ cả hai: ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp), và có văn bản cho phép ghi số, ngày, người ký, tên công cụ, phạm vi.
+2. **Cấm đưa nội dung luận văn lên AI đám mây, mọi ngành**, trừ khi đã ẩn danh hoàn toàn (tác giả, người hướng dẫn, người bệnh, địa danh suy ra được người, metadata tệp). Từ bản 4.5 skill không đòi văn bản cho phép; đơn vị nào có quy định phải xin phép thì theo quy định đó.
 3. **Dòng tài liệu tham khảo** gửi Crossref, PubMed, OpenAlex khi dùng `--tra-mang`. Script dừng danh mục ở đề mục mới đầu tiên, chỉ gửi dòng có năm, DOI hoặc PMID, và giữ lại dòng có dấu hiệu thông tin người bệnh. Đo trên 38 luận văn: giữ lại 58 trên 3.868 dòng, phần lớn là dòng vỡ do PDF. Các dòng gửi đi vẫn cho thấy đề tài; đơn vị cấm thì chạy ngoại tuyến.
 4. **Lưu giữ.** `ket_qua.json`, `nhan_xet.json` và báo cáo sơ bộ lưu tối đa 90 ngày kể từ lúc chạy (`--luu-ngay` đổi được), rồi xóa. Đang khiếu nại, tố cáo thì giữ tới khi có kết luận cuối. `nhat_ky.jsonl` và báo cáo chính thức lưu theo thời hạn hồ sơ bảo vệ của cơ sở. Kiểm tệp quá hạn: `python3 scripts/giam_sat.py --het-han thu_muc` (chỉ liệt kê, người có trách nhiệm tự xóa).
 5. **Quyền truy cập.** Người chạy, hai người đọc độc lập, chủ tịch và thư ký hội đồng. Tác giả được xem báo cáo về bài của mình để giải trình. Không gửi qua nhóm chat. Trên Linux, macOS script tự đặt tệp chỉ chủ sở hữu đọc được; **trên Windows phải tự đặt quyền thư mục**.
