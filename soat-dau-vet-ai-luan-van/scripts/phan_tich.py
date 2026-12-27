@@ -156,6 +156,18 @@ def tong_hop(k):
            ('Số liệu và thống kê', 'Cảnh báo' if sl or lech_sl else 'Cần đối chiếu' if len(s['co_mau_khai']) > 1 else 'Chưa kiểm' if not kiem_sl else 'Không ghi nhận lỗi', '; '.join(sl) + (' (yêu cầu giải trình bằng dữ liệu gốc)' if sl else '') if sl else f'{lech_sl} chỗ lệch lẻ, cần sửa' if lech_sl else f"nêu {len(s['co_mau_khai'])} cỡ mẫu khác nhau: " + ', '.join(map(str, s['co_mau_khai'])) if len(s['co_mau_khai']) > 1 else 'Không ghi nhận' if kiem_sl else 'Không có chỗ nào đúng dạng để kiểm tự động')]
     return dict(tltk_nghi=tl_nghi, canh_bao_so_lieu=sl, sau_nhom=[dict(ten=x, trang_thai=y, ghi_chu=z) for x, y, z in sau], muc=m, ten=ten, nhom=nhom, diem_may=may, chi_so_van_phong=ct + (['nhịp câu đều (CV < 0,30)'] if cv is not None and cv < .30 else []) + (['mật độ cụm sáo > 150/100.000 tiếng'] if k['mat_do_cum'] > 150 else []))
 
+def ten_bao_cao(thu_muc, tep, an=False):
+    """Bao_cao_<tên tệp>.docx trong thư mục kết quả. Không ghi đè báo cáo đã có (có thể đã sửa tay hoặc đã ký): thêm _2, _3."""
+    g = 'da_an_danh' if an else re.sub(r'[^\w.-]+', '_', os.path.splitext(os.path.basename(tep))[0]).strip('._')[:80] or 'luan_van'
+    return next(f for i in range(1, 10000) if not os.path.exists(f := os.path.join(thu_muc, f"Bao_cao_{g}{'' if i == 1 else f'_{i}'}.docx")))
+def tu_lap_bao_cao(kq, tep, nx=None):
+    """Lập báo cáo Word 10 mục ngay sau khi kiểm, luôn là bản sơ bộ. -> (đường dẫn, '') hoặc ('', lý do); lỗi ở đây không làm mất ket_qua.json."""
+    try:
+        import lap_bao_cao, nhan_xet
+        return lap_bao_cao.lap(kq, nx, ten_bao_cao(os.path.dirname(os.path.abspath(kq)), tep, bool(nx) and nhan_xet.nap(nx)[0]['du_lieu']['an_danh_hoan_toan'])), ''
+    except ImportError as e: return '', f'thiếu thư viện {e.name}; cài python-docx rồi chạy lap_bao_cao.py'
+    except SystemExit as e: return '', str(e)
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('tep'); p.add_argument('--ra', default='.'); p.add_argument('--doi-chung', nargs='*', default=[]); p.add_argument('--tra-mang', action='store_true')
     p.add_argument('--toi-da-tltk', type=int, default=300, help='số tài liệu tối đa đem tra (mặc định 300)'); p.add_argument('--email', help='thư khai với Crossref theo quy ước polite pool'); p.add_argument('--bao-cao-trung-lap', help='.json hoặc báo cáo Turnitin/DoIT')
@@ -164,6 +176,7 @@ if __name__ == '__main__':
     p.add_argument('--bang-pdf', action='store_true', help='đọc cả bảng có đường kẻ trong PDF để kiểm số liệu (chậm)')
     p.add_argument('--in-trich', action='store_true', help='in cả câu trích và tên trong metadata ra màn hình; mặc định không in, vì màn hình có thể đang do AI đám mây đọc')
     p.add_argument('--khoa-hmac', help='tệp khóa để ký nhật ký; hoặc đặt biến môi trường SOAT_KHOA_HMAC')
+    p.add_argument('--nhan-xet', help='nhan_xet.json đã điền, đưa luôn vào báo cáo'); p.add_argument('--khong-bao-cao', action='store_true', help='chỉ ra ket_qua.json, không tự lập báo cáo Word')
     a = p.parse_args(); GS.dat_khoa(a.khoa_hmac); nhac = GS.thu_muc_rieng(a.ra); L.THU = a.email or L.THU; k = phan_tich(a.tep, a.doi_chung, a.tra_mang, a.toi_da_tltk, a.bao_cao_trung_lap, a.nguoi_chay, a.luu_ngay, a.nguon_doi_chieu, a.ban_nhap, {'y-khoa': 'Y khoa, sức khỏe', 'khac': 'Ngành khác', None: 'Chưa ghi'}[a.nganh], a.hieu_chuan, a.bang_pdf); f = os.path.join(a.ra, 'ket_qua.json')
     if os.path.exists(os.path.join(a.ra, GS.TEN_NK)) and GS.kiem_nhat_ky(a.ra)[1]: raise SystemExit('Nhật ký trong thư mục kết quả đã hỏng hoặc bị sửa: ' + '; '.join(GS.kiem_nhat_ky(a.ra)[1]) + '. Giữ nguyên thư mục đó và chạy lại với --ra thư mục mới.')
     try: pathlib.Path(f).write_text(json.dumps(k, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -197,3 +210,7 @@ if __name__ == '__main__':
     if 'tltk' in k: print('TLTK:', dict(collections.Counter(r['kq'] for r in k['tltk'])), '| bị rút:', [r['so'] for r in k['tltk'] if r.get('rut')], '| chưa tra vì vượt giới hạn:', k['tltk_chua_tra'])
     print('Đoạn cần đọc trước:'); [print(f"  #{x['so']} {x['chuong']} đoạn {x['tu']}-{x['den']} điểm {x['diem']} ({x['muc']}): {che(x['trich'], 110)}") for x in sorted(k['doan_do'], key=lambda z: -z['diem'])[:8] if x['muc']]
     print(f"Giám sát: bản {g['phien_ban']} | tệp gốc {g['bam_tep_goc'][:12]} | mô hình {g['bam_mo_hinh'][:12]} | người chạy: {g['nguoi_chay']} | {g['thoi_diem']} | xóa trước {g['xoa_truoc']}"); print('->', f)
+    if not a.khong_bao_cao:
+        bc, loi_bc = tu_lap_bao_cao(f, a.tep, a.nhan_xet)
+        if loi_bc: raise SystemExit(f'CHƯA LẬP ĐƯỢC BÁO CÁO WORD (ket_qua.json vẫn dùng được): {loi_bc}')
+        print('BÁO CÁO WORD (bản sơ bộ, đủ 10 mục):', bc); print('Có câu trích nguyên văn: giao người có quyền xem, không đưa lên kho công khai.' + ('' if a.nhan_xet else ' Chưa có phần đọc bằng mắt; điền nhan_xet.json rồi chạy lap_bao_cao.py để bổ sung.'))

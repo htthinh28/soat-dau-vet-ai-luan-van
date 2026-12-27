@@ -1,5 +1,18 @@
 # Nhật ký thay đổi
 
+## 4.4 (27/12/2026): kiểm xong tự ra báo cáo Word
+Mô hình, ngưỡng, mức A, quy tắc dò, mẫu 10 mục và cổng kiểm soát **không đổi**.
+
+| Thay đổi | Lý do |
+|---|---|
+| `phan_tich.py` kiểm xong tự lập báo cáo `.docx` theo mẫu 10 mục, đặt cạnh `ket_qua.json` | Trước đây phải gõ thêm lệnh, dễ bị thay bằng bản tóm tắt không đúng mẫu |
+| Báo cáo tự lập luôn là bản sơ bộ. `--chinh-thuc` chỉ có ở `lap_bao_cao.py`, đủ điều kiện như cũ | Chưa có người đọc thì không thể là bản chính thức |
+| Chạy lại không ghi đè báo cáo cũ; hồ sơ khai đã ẩn danh thì tên tệp báo cáo không mang tên tệp gốc | Tránh mất bản đã sửa tay, tránh lộ tên |
+| Ngành đã khai bằng `--nganh` được ghi vào báo cáo tự lập | Trước đây vẫn ghi "Chưa ghi" |
+| Thêm `--nhan-xet`, `--khong-bao-cao` | Đưa nhận xét vào ngay; hoặc chỉ lấy dữ liệu |
+
+**Kiểm:** thêm 5 ca, tổng 178. **Chưa có thẩm định độc lập.**
+
 ## 4.3 (26/12/2026): chọn đúng bài khi tra tài liệu tham khảo
 Mô hình, ngưỡng, mức A, quy tắc dò và cổng kiểm soát **không đổi**. Chỉ sửa phần tra Crossref, PubMed, OpenAlex.
 

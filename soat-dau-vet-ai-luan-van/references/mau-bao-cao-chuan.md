@@ -1,6 +1,6 @@
-# Mẫu báo cáo chuẩn (áp dụng từ bản 4.3)
+# Mẫu báo cáo chuẩn (áp dụng từ bản 4.4)
 
-Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. `scripts/lap_bao_cao.py` xuất tự động; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
+Mọi báo cáo dùng đúng mẫu này, dù mức 0 hay 3, có hay không có `nhan_xet.json`, có mạng hay ngoại tuyến. Từ bản 4.4, `scripts/phan_tich.py` kiểm xong là tự lập báo cáo `.docx` theo mẫu này (bản sơ bộ), đặt cạnh `ket_qua.json`; `scripts/lap_bao_cao.py` lập lại khi đã có nhận xét của người đọc; `scripts/tu_kiem.py` kiểm hai ca đối lập ra cùng mẫu. Muốn đổi mẫu thì sửa script, tệp này và ca kiểm cùng lúc.
 
 ## Thể thức
 - A4; lề trái 3 cm, phải 2 cm, trên 2 cm, dưới 2 cm. Times New Roman toàn bộ: thân 12 pt, bảng 10,5 pt, chân trang 9 pt.

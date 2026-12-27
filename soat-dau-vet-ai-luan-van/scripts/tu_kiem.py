@@ -3,7 +3,7 @@
 import sys
 for _s in (sys.stdout, sys.stderr):  # cửa sổ lệnh Windows mặc định không in được tiếng Việt
     if hasattr(_s, 'reconfigure'): _s.reconfigure(encoding='utf-8', errors='replace')
-import pathlib, os, sys, tempfile, json, re, zlib, io, zipfile
+import pathlib, os, shutil, sys, tempfile, json, re, zlib, io, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import phan_tich as P, van_phong as V, doc_tai_lieu as D, tai_lieu_tham_khao as L
 NG = "Chúng tôi phỏng vấn 295 người bệnh. Có 173 người ngủ kém theo thang PSQI. Nhóm này lớn tuổi hơn, mắc bệnh lâu hơn và tiểu đêm nhiều hơn nhóm còn lại. Khi hỏi kỹ, phần lớn nói thức giấc vì đi tiểu chứ không phải vì khó vào giấc. Một số người uống lợi tiểu vào buổi chiều, và chúng tôi không tách được ảnh hưởng của thuốc này. Ba người bỏ dở phỏng vấn vì đến lượt khám, chúng tôi không thay thế nên cỡ mẫu cuối cùng ít hơn dự kiến. Kết quả ở nhóm trên 70 tuổi cần đọc thận trọng vì chỉ có 31 người, một nửa phải nhờ người nhà trả lời giúp."
@@ -399,4 +399,20 @@ moi43('Crossref ghi ngày lên mạng: PubMed xác nhận năm thì bỏ báo; P
 def bc43():
     k_ = json.load(open(q2, encoding='utf-8')); k_.update(tra_mang=True, tltk=[dict(so=7, dong='Dòng thử 43', kq=L.KHAC, ghi_chu='năm thật 2003', ten_that='T')], tltk_chua_tra=0); ghi(k_, j('q43.json')); t_ = B.lap(j('q43.json'), None, j('b43.docx')); t_ = xml(j('b43.docx')); return 'có thể là bài khác, phải tra tay' in t_ and 'năm thật 2003' in t_
 moi43('nhãn mới có dòng riêng ở mục 5.2 và được liệt kê', bc43)
+# ==== bản 4.4: tự lập báo cáo Word sau khi kiểm ====
+moi44 = lambda ten, f: moi41('(4.4) ' + ten, f); PT_ = os.path.join(D0, 'phan_tich.py'); shutil.copy(j('muc3.docx'), j('Luận văn (bản 1).docx'))
+chay44 = lambda ra_, *v: py(PT_, j('Luận văn (bản 1).docx'), '--ra', j(ra_), '--nguoi-chay', 'Nguyễn Văn Thử', *v); bc44 = lambda ra_: sorted(z.name for z in pathlib.Path(j(ra_)).glob('*.docx'))
+def tu_lap():
+    r_ = chay44('tl', '--nganh', 'y-khoa'); t_ = xml(j('tl', 'Bao_cao_Luận_văn_bản_1.docx')); return r_.returncode == 0 and bc44('tl') == ['Bao_cao_Luận_văn_bản_1.docx'] and 'Bao_cao_Luận_văn_bản_1.docx' in r_.stdout and all(z in t_ for z in B.MUC) and GS.BANNER in t_ and GS.MUC_DICH in t_ and 'BẢN SƠ BỘ' in t_ and 'ngành: Y khoa, sức khỏe' in t_ and 'BÁO CÁO CHÍNH THỨC' not in t_ and GS.kiem_nhat_ky(j('tl'))[1] == [] and 'contentReference' not in r_.stdout
+moi44('một lệnh ra luôn báo cáo Word đủ 10 mục, là bản sơ bộ, nhật ký khớp, màn hình không in câu trích', tu_lap)
+def khong_de():
+    f_ = pathlib.Path(j('tl', 'Bao_cao_Luận_văn_bản_1.docx')); c_ = f_.read_bytes(); r_ = chay44('tl'); return r_.returncode == 0 and f_.read_bytes() == c_ and len(bc44('tl')) == 2 and 'Bao_cao_Luận_văn_bản_1_2.docx' in r_.stdout
+moi44('chạy lại không ghi đè báo cáo cũ', khong_de)
+moi44('--khong-bao-cao: chỉ có ket_qua.json', lambda: chay44('tl2', '--khong-bao-cao').returncode == 0 and bc44('tl2') == [] and os.path.exists(j('tl2', 'ket_qua.json')))
+def co_nx():
+    n_ = copy.deepcopy(N.nap()[0]); n_['hanh_chinh']['ma_ho_so'] = 'HS-44'; n_['du_lieu']['an_danh_hoan_toan'] = True; ghi(n_, j('n44.json')); r_ = chay44('tl3', '--nhan-xet', j('n44.json')); return r_.returncode == 0 and bc44('tl3') == ['Bao_cao_da_an_danh.docx'] and 'HS-44' in xml(j('tl3', 'Bao_cao_da_an_danh.docx'))
+moi44('--nhan-xet đưa vào báo cáo; đã ẩn danh thì tên tệp báo cáo không lộ tên gốc', co_nx)
+def nx_cam():
+    n_ = copy.deepcopy(N.nap()[0]); n_['viec_tiep'] = viec('Bài này do AI viết.'); ghi(n_, j('n45.json')); r_ = chay44('tl4', '--nhan-xet', j('n45.json')); return r_.returncode != 0 and 'CHƯA LẬP ĐƯỢC BÁO CÁO WORD' in r_.stderr and bc44('tl4') == [] and os.path.exists(j('tl4', 'ket_qua.json'))
+moi44('tự lập không vượt bộ lọc câu cấm: báo lỗi rõ, giữ ket_qua.json', nx_cam)
 tam.cleanup(); print(f'TỔNG: {dem - loi}/{dem} ĐẠT'); sys.exit(bool(loi))

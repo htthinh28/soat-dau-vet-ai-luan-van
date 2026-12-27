@@ -288,6 +288,7 @@ def lap(kq, nx=None, ra='Bao_cao.docx', chinh_thuc=False, tep_goc=None):
     thu_muc = os.path.dirname(os.path.abspath(kq)); nk, loi_nk = GS.kiem_nhat_ky(thu_muc)
     if loi_nk and any(os.path.exists(os.path.join(thu_muc, z)) for z in (GS.TEN_NK, GS.TEN_CHOT)): raise SystemExit('Nhật ký giám sát không dùng được: ' + '; '.join(loi_nk) + '. Chạy lại phan_tich.py vào một thư mục mới (--ra).')
     x, da_doc, nhac = N.nap(nx)
+    if not nx and x['hanh_chinh']['nganh'] == 'Chưa ghi' and k.get('nganh'): x['hanh_chinh']['nganh'] = k['nganh']  # đã khai --nganh lúc chạy
     if x['hanh_chinh']['nganh'] == 'Ngành khác' and k.get('nganh') != 'Ngành khác' and 'mặc định' in k['giam_sat']['tuy_chon'].get('hieu_chuan', 'mặc định'):
         import phan_tich; k['khoa_van_phong'] = 'Chưa hiệu chuẩn cho ngành này: không kết luận phần văn phong'; k['tong_hop'] = phan_tich.tong_hop(k)
     [print('nhắc:', z, file=sys.stderr) for z in nhac]

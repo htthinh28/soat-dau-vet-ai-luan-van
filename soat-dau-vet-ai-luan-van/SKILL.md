@@ -64,6 +64,8 @@ Xác định: ai hỏi (hội đồng, người hướng dẫn, hay chính tác 
 python3 scripts/phan_tich.py luan_van.docx --ra ket_qua/ --nguoi-chay "Họ tên" --nganh y-khoa --tra-mang \
   [--doi-chung bai_cu1.docx bai_cu2.docx] [--nguon-doi-chieu nguon1.pdf nguon2.docx] [--ban-nhap ban_nhap.docx]
 ```
+**Kiểm xong là có báo cáo Word.** Lệnh trên tự lập `Bao_cao_<tên tệp>.docx` trong thư mục `--ra`, đủ 10 mục theo `references/mau-bao-cao-chuan.md`, luôn là bản sơ bộ. Giao tệp đó cho người dùng, đừng tự viết báo cáo theo mẫu khác, đừng tóm tắt thay cho tệp. Chạy lại không ghi đè báo cáo cũ mà thêm `_2`. Có `nhan_xet.json` thì thêm `--nhan-xet nhan_xet.json`; không cần báo cáo thì `--khong-bao-cao`. Script báo "CHƯA LẬP ĐƯỢC BÁO CÁO WORD" thì sửa đúng lý do nó nêu rồi chạy `lap_bao_cao.py`, không phải chạy lại từ đầu. Soát nhiều đề tài thì mỗi đề tài một thư mục `--ra` riêng, mỗi đề tài một báo cáo.
+
 `--nguoi-chay` ghi tên người chạy vào chuỗi giám sát; báo cáo chính thức bắt buộc có. Mỗi lần chạy và mỗi lần lập báo cáo được ghi vào `nhat_ky.jsonl` cạnh `ket_qua.json`; đừng sửa bằng tay. `python3 scripts/giam_sat.py --kiem ket_qua/` băm lại nhật ký, tệp gốc, mô hình, script, báo cáo. **Mặc định chuỗi băm không có khóa bí mật:** người có quyền ghi thư mục vẫn dựng lại được cả chuỗi mà không lộ. Muốn kiểm lại được về sau thì làm một trong hai:
 - **Phiếu biên nhận:** `python3 scripts/giam_sat.py --phieu ket_qua/ -o noi_khac/phieu_kiem_chung.txt`, giao thư ký hội đồng giữ. Kiểm lại bằng `--kiem ket_qua/ --doi-phieu noi_khac/phieu_kiem_chung.txt`.
 - **Khóa HMAC:** `python3 scripts/giam_sat.py --tao-khoa khoa.key`, rồi thêm `--khoa-hmac khoa.key` (hoặc biến môi trường `SOAT_KHOA_HMAC`) khi chạy, lập báo cáo, xuất phiếu và khi kiểm. Người giữ khóa không nên là người chạy. HMAC không phải chữ ký số cá nhân.
@@ -133,7 +135,7 @@ Mức sơ bộ, mức cuối hoặc mức của bất kỳ người đọc nào 
 Không viết: "bài này do AI viết", "gian lận", "X% AI", "chắc chắn".
 
 ### 7. Lập báo cáo
-Tạo khuôn trống, điền nhận xét, kiểm hợp lệ rồi xuất báo cáo. Khuôn trường: `assets/nhan_xet.schema.json`. Bản điền mẫu, ca mức 3 được hai người đọc hạ xuống mức 1: `assets/vi_du_nhan_xet.json` (có chữ VÍ DỤ, script chặn nếu chưa thay).
+Bản sơ bộ đã có sẵn từ bước 2, phần đọc bằng mắt còn trống. Đọc xong thì tạo khuôn, điền nhận xét, kiểm hợp lệ rồi lập lại báo cáo. Khuôn trường: `assets/nhan_xet.schema.json`. Bản điền mẫu, ca mức 3 được hai người đọc hạ xuống mức 1: `assets/vi_du_nhan_xet.json` (có chữ VÍ DỤ, script chặn nếu chưa thay).
 ```bash
 python3 scripts/nhan_xet.py --mau nhan_xet.json
 python3 scripts/nhan_xet.py nhan_xet.json
